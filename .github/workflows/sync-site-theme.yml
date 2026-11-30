@@ -1,0 +1,42 @@
+name: Sync site theme
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-site-theme
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: newwby/newwby.github.io
+          ref: main
+          path: .upstream-theme
+          persist-credentials: false
+
+      - name: Sync shared theme tokens
+        run: cp .upstream-theme/tokens.css tokens.css
+
+      - name: Commit theme update
+        run: |
+          git add tokens.css
+          if git diff --cached --quiet -- tokens.css; then
+            echo "Theme tokens are up to date."
+            exit 0
+          fi
+
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Sync site theme tokens"
+          git push
