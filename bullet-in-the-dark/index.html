@@ -4,18 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bullet In The Dark</title>
+  <meta name="description" content="Everyone on the plaza looks the same. You get one bullet. Browser party game: host a room and send friends the link.">
   <!-- Open Graph: link previews (WhatsApp, Discord, LinkedIn) -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Daniel Newby's Portfolio">
+  <meta property="og:site_name" content="Dan Does Gamedev">
   <meta property="og:title" content="Bullet In The Dark">
-  <meta property="og:description" content="Daniel Newby's software development portfolio.">
+  <meta property="og:description" content="Everyone on the plaza looks the same. You get one bullet. Browser party game: host a room and send friends the link.">
   <meta property="og:url" content="https://dandoesgamedev.github.io/bullet-in-the-dark/">
-  <meta property="og:image" content="https://dandoesgamedev.github.io/assets/og-preview.jpg">
+  <meta property="og:image" content="https://dandoesgamedev.github.io/assets/og/bullet-in-the-dark.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Daniel Newby's portfolio homepage">
+  <meta property="og:image:alt" content="Bullet In The Dark main menu">
   <meta name="twitter:card" content="summary_large_image">
 <style>
+  /* Quit: back to the Dan Does Gamedev landing page */
+  #quit { position: fixed; right: 16px; bottom: 10px; z-index: 5; font-size: 12px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; cursor: pointer; }
+  #quit:hover, #quit:focus-visible { color: var(--accent); border-color: var(--accent); }
   :root {
     --ground: #17201b; --surface: #0f1512; --line: #2c3a32;
     --text: #e8e4d8; --muted: #8d998f; --accent: #e0a526; --accent-ink: #14110a; --danger: #ff5a43;
@@ -86,6 +90,7 @@
 </head>
 <body>
 <canvas id="cv"></canvas>
+<a id="quit" href="/">Quit</a>
 
 <main id="menu" class="panel">
   <h1>Bullet In The Dark</h1>

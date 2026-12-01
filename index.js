@@ -1,0 +1,306 @@
+/* Home carousel: DESIGN.md §9.1. Upgrades the static card grid (§10) in place: no markup is
+   injected, cards are only positioned. Layout comes from index.css (html.js, set by shell.js).
+   Keys (§8.2): ←/→ switch instantly, Enter opens the focused card. They stand down while the
+   nav menu is open or the search box has text, so they never fight shell.js. */
+(() => {
+  const deck = document.querySelector('.deck');
+  if (!deck) return;
+
+  const root = document.documentElement;
+  const items = [...deck.querySelectorAll('.deck-item')];
+  const cards = items.map(it => it.querySelector('.deck-card'));
+  const N = items.length;
+  const autoBox = deck.querySelector('.deck-auto input');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const STEP_RATIO = 1.1;      // = --step / --cw in index.css
+  const EDGE = 0.1;            // autoscroll zone: left/right 10% of the window
+  const AUTO_MIN = 0.3;        // cards/s at the inner edge of the zone
+  const AUTO_MAX = 3;          // cards/s at the window edge
+  const SPRING_K = 180;        // settle spring: "drag, then flick" into the centre
+  const SPRING_C = 22;
+
+  let pos = 0;                 // continuous, unbounded; card i is centred when pos ≡ i (mod N)
+  let vel = 0;                 // cards/s
+  let target = 0;
+  let mode = 'idle';           // idle | spring | auto
+  let focus = -1;
+  let step = 1;                // px per card
+  let raf = 0;
+  let last = 0;
+
+  const mod = (a, n) => ((a % n) + n) % n;
+  const wrap = o => mod(o + N / 2, N) - N / 2;  // offset in [-N/2, N/2)
+  const navOpen = () => !!document.querySelector('.shell-nav[open]');
+  const searching = () => root.classList.contains('shell-searching');
+
+  function measure() {
+    step = cards[0].offsetWidth * STEP_RATIO || 1;
+  }
+
+  function render() {
+    items.forEach((it, i) => {
+      const o = wrap(i - pos);
+      const d = Math.abs(o);
+      // Fade with distance; reaches 0 at 2 cards out, where a card wraps to the other side
+      const a = d <= 1 ? 1 - 0.45 * d : Math.max(0, 0.55 * (2 - d));
+      it.style.setProperty('--o', o.toFixed(4));
+      it.style.setProperty('--d', d.toFixed(4));
+      it.style.setProperty('--a', a.toFixed(3));
+      it.style.zIndex = String(100 - Math.round(d * 10));
+      it.style.pointerEvents = a < 0.05 ? 'none' : '';
+    });
+    const f = mod(Math.round(pos), N);
+    if (f !== focus) setFocus(f);
+    deck.classList.toggle('is-off-centre', Math.abs(pos - Math.round(pos)) > 0.12);
+  }
+
+  function setFocus(f) {
+    focus = f;
+    items.forEach((it, i) => {
+      const on = i === f;
+      it.classList.toggle('is-focus', on);
+      cards[i].classList.toggle('ring-signature', on); // signature ring: focused card only
+      it.setAttribute('aria-label', `${i + 1} of ${N}`);
+    });
+  }
+
+  /* ---------- Motion ---------- */
+  function stop() {
+    mode = 'idle';
+    vel = 0;
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (mode === 'spring') {
+      vel += (SPRING_K * (target - pos) - SPRING_C * vel) * dt;
+      pos += vel * dt;
+      if (Math.abs(target - pos) < 0.001 && Math.abs(vel) < 0.02) {
+        pos = target;
+        stop();
+      }
+    } else if (mode === 'auto') {
+      const want = autoSpeed();
+      if (want === 0) {
+        settle();
+      } else {
+        vel += (want - vel) * Math.min(1, dt * 8); // ease into the ramp, no jolt
+        pos += vel * dt;
+      }
+    }
+    render();
+    raf = mode === 'idle' ? 0 : requestAnimationFrame(tick);
+  }
+
+  function run() {
+    if (raf) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function springTo(t) {
+    target = t;
+    if (reduce.matches) {
+      pos = t;
+      stop();
+      render();
+      return;
+    }
+    mode = 'spring';
+    run();
+  }
+
+  // Off-centre: carry current momentum (capped at one extra card), then spring into the middle
+  // `from`: where a drag started; a deliberate drag (> 20% of a card) always moves on one card
+  // unless the release flicks back against it.
+  function settle(from) {
+    const push = Math.max(-0.6, Math.min(0.6, vel * 0.2));
+    let t = Math.round(pos + push);
+    if (from !== undefined) {
+      const moved = pos - from;
+      const home = Math.round(from);
+      if (t === home && Math.abs(moved) > 0.2 && vel * moved >= 0) t = home + Math.sign(moved);
+    }
+    springTo(t);
+  }
+
+  // Shortest way round to card i
+  function goTo(i) {
+    const base = Math.round(pos);
+    springTo(base + wrap(i - base));
+  }
+
+  // ←/→: instant switch
+  function jump(dir) {
+    const base = mode === 'spring' ? target : Math.round(pos);
+    pos = base + dir;
+    stop();
+    render();
+  }
+
+  function jumpTo(i) {
+    const base = Math.round(pos);
+    pos = base + wrap(i - base);
+    stop();
+    render();
+  }
+
+  /* ---------- Drag / swipe (pointer events; touch-action: pan-y keeps vertical scroll) ---------- */
+  let drag = null;
+  let dragged = false;
+
+  deck.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || navOpen() || e.target.closest('.deck-auto')) return;
+    dragged = false;
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, pos0: pos, lastX: e.clientX, lastT: e.timeStamp, v: 0, on: false };
+  });
+
+  deck.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.on) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(e.clientY - drag.y0) > Math.abs(dx)) { drag = null; return; }
+      drag.on = dragged = true;
+      drag.pos0 = pos; // catch the carousel where it is
+      stop();
+      deck.classList.add('is-dragging');
+      try { deck.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
+      return;
+    }
+    pos = drag.pos0 - (e.clientX - drag.x0) / step;
+    const dt = (e.timeStamp - drag.lastT) / 1000;
+    if (dt > 0) drag.v = drag.v * 0.5 + (-(e.clientX - drag.lastX) / step / dt) * 0.5;
+    drag.lastX = e.clientX;
+    drag.lastT = e.timeStamp;
+    render();
+  });
+
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    if (!d.on) return;
+    deck.classList.remove('is-dragging');
+    vel = e.timeStamp - d.lastT > 80 ? 0 : d.v; // paused before release = no flick
+    settle(d.pos0);
+  }
+  deck.addEventListener('pointerup', endDrag);
+  deck.addEventListener('pointercancel', endDrag);
+  deck.addEventListener('dragstart', e => e.preventDefault()); // no native link/image drag
+  // Mouse presses don't move focus to a card, so search keeps focus and ←/→/Enter keep working
+  deck.addEventListener('mousedown', e => {
+    if (!e.target.closest('.deck-auto')) e.preventDefault();
+  });
+
+  // Click: after a drag, swallow it; on a side card, bring it to the centre instead of opening it
+  deck.addEventListener('click', e => {
+    if (dragged) {
+      dragged = false;
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    const it = e.target.closest('.deck-item');
+    if (!it || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    const i = items.indexOf(it);
+    if (i !== focus) {
+      e.preventDefault();
+      goTo(i);
+    }
+  }, true);
+
+  /* ---------- Touchpad: horizontal wheel = controlled scroll ---------- */
+  let wheelTimer = 0;
+  let wheelV = 0;
+  let wheelT = 0;
+  deck.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // vertical: leave to the page
+    e.preventDefault(); // also stops browser back/forward swipe
+    const px = e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX;
+    const dc = px / step;
+    const dt = (e.timeStamp - wheelT) / 1000;
+    wheelV = dt > 0 && dt < 0.1 ? dc / dt : 0;
+    wheelT = e.timeStamp;
+    if (mode !== 'idle') stop();
+    pos += dc;
+    render();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { vel = wheelV * 0.5; settle(); }, 120);
+  }, { passive: false });
+
+  /* ---------- Autoscroll (toggle; mouse only) ---------- */
+  let cursor = null;
+
+  function autoSpeed() {
+    if (!autoBox || !autoBox.checked || !cursor || drag || reduce.matches || navOpen() || searching()) return 0;
+    const r = deck.getBoundingClientRect();
+    const top = r.top + items[0].offsetTop + cards[0].offsetTop; // card band (layout, not transformed)
+    if (cursor.y < top || cursor.y > top + cards[0].offsetHeight) return 0;
+    const w = window.innerWidth;
+    const zone = w * EDGE;
+    let t;
+    let dir;
+    if (cursor.x < zone) { t = 1 - cursor.x / zone; dir = -1; }
+    else if (cursor.x > w - zone) { t = 1 - (w - cursor.x) / zone; dir = 1; }
+    else return 0;
+    return dir * (AUTO_MIN + (AUTO_MAX - AUTO_MIN) * t ** 3); // only fast right at the edge
+  }
+
+  function maybeAuto() {
+    if (mode !== 'auto' && autoSpeed() !== 0) {
+      mode = 'auto';
+      run();
+    }
+  }
+
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    cursor = { x: e.clientX, y: e.clientY };
+    maybeAuto();
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { cursor = null; });
+  window.addEventListener('blur', () => { cursor = null; });
+
+  if (autoBox) {
+    autoBox.checked = new URLSearchParams(location.search).get('autoscroll') === 'true';
+    autoBox.addEventListener('change', maybeAuto);
+  }
+
+  /* ---------- Keyboard ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Enter') return;
+    if (navOpen() || searching()) return;
+    const t = e.target;
+    const inSearch = t.matches && t.matches('.shell-search input');
+    if (inSearch && t.value) return;                       // typing a query: arrows move the caret
+    const onPage = t === document.body || t === root;
+    const inDeck = t.closest && t.closest('.deck');
+    if (!inSearch && !onPage) {
+      if (e.key === 'Enter' || !inDeck) return;            // links/buttons keep native Enter
+    }
+    e.preventDefault();
+    if (e.key === 'Enter') {
+      location.href = cards[focus].href;
+      return;
+    }
+    jump(e.key === 'ArrowRight' ? 1 : -1);
+    if (t.closest && t.closest('.deck-card')) cards[focus].focus({ preventScroll: true });
+  });
+
+  // Tabbing onto a card centres it
+  deck.addEventListener('focusin', e => {
+    const card = e.target.closest('.deck-card');
+    if (!card || !card.matches(':focus-visible')) return;
+    const i = cards.indexOf(card);
+    if (i !== focus) jumpTo(i);
+  });
+
+  window.addEventListener('resize', () => { measure(); render(); });
+
+  measure();
+  render();
+  deck.classList.add('is-ready');
+})();

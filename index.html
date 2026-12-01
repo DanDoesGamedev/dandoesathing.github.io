@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browser games and Godot games by Dan.">
+  <meta name="theme-color" content="#070b18">
+  <title>Dan Does Gamedev</title>
+  <!-- Open Graph: link previews (WhatsApp, Discord, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dan Does Gamedev">
+  <meta property="og:title" content="Dan Does Gamedev">
+  <meta property="og:description" content="Browser games and Godot games by Dan.">
+  <meta property="og:url" content="https://dandoesgamedev.github.io/">
+  <meta property="og:image" content="https://dandoesgamedev.github.io/assets/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dan Does Gamedev games carousel">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/index.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- html.js switches index.css from the no-JS grid to the carousel -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/index.js" defer></script>
+</head>
+
+<body class="circuit-bg">
+<header class="gd-top">
+  <nav class="gd-bar" aria-label="Site">
+    <a class="gd-home" href="https://newwby.github.io/">HOME</a>
+    <div class="gd-fill" aria-hidden="true"></div>
+  </nav>
+</header>
+
+<!-- Same carousel as newwby.github.io's home page. Without JS this is a plain grid of links. -->
+<main class="home">
+  <h1 class="home-name">Dan Does Gamedev</h1>
+
+  <section class="deck" aria-roledescription="carousel" aria-label="Games">
+    <ul class="deck-list">
+      <li class="deck-item">
+        <a class="deck-card card" href="/bullet-in-the-dark/" draggable="false">
+          <span class="deck-meta" aria-hidden="true"><span>01 / 05</span><span>/bullet-in-the-dark/</span></span>
+          <h2 class="deck-title">Bullet In The Dark</h2>
+        </a>
+        <div class="deck-info">
+          <p class="deck-tag">Online party game · browser</p>
+          <p class="deck-detail">Blend into a crowd of NPCs. One bullet each. Play with friends.</p>
+        </div>
+      </li>
+      <li class="deck-item">
+        <a class="deck-card card" href="/tumbits/" draggable="false">
+          <span class="deck-meta" aria-hidden="true"><span>02 / 05</span><span>/tumbits/</span></span>
+          <h2 class="deck-title">Tumbits</h2>
+        </a>
+        <div class="deck-info">
+          <p class="deck-tag">Walker puzzle · browser</p>
+          <p class="deck-detail">Give each burrower a job and steer the crowd home.</p>
+        </div>
+      </li>
+      <li class="deck-item">
+        <a class="deck-card card" href="https://dandoesathing.itch.io/masquercarde" draggable="false">
+          <span class="deck-meta" aria-hidden="true"><span>03 / 05</span><span>itch.io</span></span>
+          <h2 class="deck-title">Masquercarde</h2>
+        </a>
+        <div class="deck-info">
+          <p class="deck-tag">Card game · OGAM jam</p>
+          <p class="deck-detail">Triple Triad-style card battle at a noble ball. Charm, deceive and intimidate to control the party.</p>
+        </div>
+      </li>
+      <li class="deck-item">
+        <a class="deck-card card" href="https://dandoesathing.itch.io/the-great-train-defence" draggable="false">
+          <span class="deck-meta" aria-hidden="true"><span>04 / 05</span><span>itch.io</span></span>
+          <h2 class="deck-title">The Great Train Defence</h2>
+        </a>
+        <div class="deck-info">
+          <p class="deck-tag">Tower defence · Windows</p>
+          <p class="deck-detail">What if tower defence, but train? Build towers on carriages and drive them where they're needed.</p>
+        </div>
+      </li>
+      <li class="deck-item">
+        <a class="deck-card card" href="https://dandoesathing.itch.io/gobz-ogam" draggable="false">
+          <span class="deck-meta" aria-hidden="true"><span>05 / 05</span><span>itch.io</span></span>
+          <h2 class="deck-title">Gobz</h2>
+        </a>
+        <div class="deck-info">
+          <p class="deck-tag">Collect-a-thon · OGAM jam</p>
+          <p class="deck-detail">Grab every gem before the timer runs out. New random map every run.</p>
+        </div>
+      </li>
+    </ul>
+    <label class="deck-auto" title="Scroll when the cursor is near the left or right edge">
+      <input type="checkbox" autocomplete="off"><span>auto</span>
+    </label>
+    <p class="deck-keys" aria-hidden="true"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> browse <kbd>Enter</kbd> open</p>
+  </section>
+</main>
+
+<footer class="gd-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Dan Does Gamedev: top bar + empty footer.
+   Mimics newwby.github.io's unified shell (its DESIGN.md §8), minus search:
+   [HOME] links back to the portfolio; the rest of the bar is a faint, darker placeholder. */
+@import url("tokens.css");
+
+/* Footer sits at the bottom of short pages */
+body {
+  display: flex;
+  flex-direction: column;
+}
+body > * { flex-shrink: 0; }
+
+/* ---------- Top bar ---------- */
+.gd-top {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 20px var(--gutter) 0;
+}
+
+.gd-bar {
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+  border: 1px solid rgba(27, 42, 92, 0.55);  /* --line, faded */
+  border-radius: var(--radius-ui);
+  background: rgba(7, 11, 24, 0.7);           /* darker than the portfolio's search bar */
+  overflow: hidden;
+}
+
+.gd-home {
+  display: flex;
+  align-items: center;
+  padding: 0 40px 0 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text);
+  /* faded boundary into the placeholder: no hard divider */
+  background: linear-gradient(90deg, #1b2a5c 0%, rgba(27, 42, 92, 0.6) 55%, rgba(27, 42, 92, 0) 100%);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.gd-home:hover { color: var(--cyan); text-decoration: none; }
+.gd-home:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+/* Placeholder where the search would be: empty, no icon */
+.gd-fill { flex: 1; }
+
+/* ---------- Footer (intentionally empty) ---------- */
+.gd-footer {
+  margin-top: auto;
+  min-height: 64px;
+}
+
+/* ---------- Carousel resting layout for 5 cards (index.css covers 4) ---------- */
+.js .deck-item:nth-child(3) { --o: 2; --d: 2; --a: 0; }
+.js .deck-item:nth-child(4) { --o: -2; --d: 2; --a: 0; }
+.js .deck-item:nth-child(5) { --o: -1; --d: 1; --a: 0.55; }
+
+/* Long game paths: keep the card meta on one line */
+.deck-meta > span { white-space: nowrap; }
+.deck-meta > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

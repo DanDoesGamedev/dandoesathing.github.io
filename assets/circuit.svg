@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+  <!-- Circuit-line texture from the Connect page (DESIGN.md 6). Colours: line, line-strong, bg tokens. -->
+  <g fill="none" stroke="#1b2a5c" stroke-width="1.2">
+    <path d="M0 120h70l30 30h60"/><path d="M390 90h-80l-26 26h-50"/>
+    <path d="M0 300h40l24-24h40"/><path d="M390 330h-50l-20 20h-46"/>
+    <path d="M30 0v60l20 20"/><path d="M360 0v40l-24 24"/>
+    <path d="M0 560h56l28 28v60"/><path d="M390 600h-64l-22-22h-40"/>
+    <path d="M60 844v-70l26-26h50"/><path d="M330 844v-60l-30-30h-40"/>
+    <path d="M195 844v-40"/><path d="M0 700h30l20-20"/><path d="M390 720h-36l-18 18"/>
+  </g>
+  <g fill="#070b18" stroke="#2a3f7f" stroke-width="1.4">
+    <circle cx="160" cy="150" r="4"/><circle cx="234" cy="116" r="4"/>
+    <circle cx="104" cy="276" r="4"/><circle cx="274" cy="350" r="4"/>
+    <circle cx="50" cy="80" r="3"/><circle cx="336" cy="64" r="3"/>
+    <circle cx="84" cy="648" r="4"/><circle cx="264" cy="578" r="4"/>
+    <circle cx="136" cy="748" r="4"/><circle cx="260" cy="754" r="4"/>
+    <circle cx="195" cy="804" r="3"/><circle cx="50" cy="680" r="3"/><circle cx="336" cy="738" r="3"/>
+  </g>
+</svg>

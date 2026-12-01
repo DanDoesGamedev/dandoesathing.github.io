@@ -1,0 +1,140 @@
+/* Base element styles for rebuilt pages (DESIGN.md §5–§7).
+   Usage in <head>, before /shell.css:
+     <link rel="stylesheet" href="/base.css">
+   Pre-rebuild pages only use tokens.css (via shell.css) and are unaffected. */
+@import url("tokens.css");
+
+html {
+  color-scheme: dark;        /* dark only */
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(120% 70% at 50% 0%, var(--bg-2) 0%, var(--bg) 70%) fixed, var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Type ---------- */
+h1, h2, h3, h4 {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); font-weight: 600; }
+h4 { font-size: var(--text-lg); font-weight: 600; }
+
+p, ul, ol { margin: 0 0 var(--s-2); }
+small { font-size: var(--text-sm); }
+strong { font-weight: 600; }
+
+code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.92em; }
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover { color: var(--cyan-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+::selection { background: rgba(34, 211, 238, 0.25); color: var(--text); }
+
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-4) 0; }
+
+img, svg, video { max-width: 100%; }
+
+/* ---------- Utilities ---------- */
+
+/* Mono uppercase data label ("carbon telemetry") */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Wordmark: name/logo only, ≤ 3 words */
+.wordmark {
+  font-family: var(--font-wordmark);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Page content column */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Card: 14px radius, 1px line border; hover → line-strong */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.card:hover { border-color: var(--line-strong); }
+
+/* Signature gradient ring: ONE element per view. Pair with .card or any rounded box. */
+.ring-signature {
+  position: relative;
+  box-shadow: var(--glow);
+}
+.ring-signature::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--gradient-signature);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Circuit-line page texture (assets/circuit.svg). Add to any positioned container or body. */
+.circuit-bg { position: relative; isolation: isolate; }
+.circuit-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/assets/circuit.svg") center / cover no-repeat;
+  opacity: 0.45;
+  pointer-events: none;
+}
+body.circuit-bg::before { position: fixed; }
+
+/* Fade in/out helper: toggle .is-hidden */
+.fade {
+  transition: opacity var(--dur) var(--ease-out), visibility var(--dur) var(--ease-out);
+}
+.fade.is-hidden { opacity: 0; visibility: hidden; }
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
