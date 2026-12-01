@@ -25,18 +25,23 @@ jobs:
           path: .upstream-theme
           persist-credentials: false
 
-      - name: Sync shared theme tokens
-        run: cp .upstream-theme/tokens.css tokens.css
+      # Theme only (tokens, base styles, fonts, circuit art). index.css/index.js (carousel)
+      # are local copies on purpose, so upstream changes can't break this landing page.
+      - name: Sync shared theme files
+        run: |
+          cp .upstream-theme/tokens.css .upstream-theme/base.css .
+          cp .upstream-theme/assets/circuit.svg assets/
+          cp .upstream-theme/assets/fonts/* assets/fonts/
 
       - name: Commit theme update
         run: |
-          git add tokens.css
-          if git diff --cached --quiet -- tokens.css; then
+          git add tokens.css base.css assets/circuit.svg assets/fonts
+          if git diff --cached --quiet; then
             echo "Theme tokens are up to date."
             exit 0
           fi
 
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git commit -m "Sync site theme tokens"
+          git commit -m "Sync site theme"
           git push

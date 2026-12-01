@@ -1,0 +1,250 @@
+/* Home: master navpage (DESIGN.md §9.1) + no-JS grid fallback (§10).
+   Default (no JS): plain grid of link cards.
+   html.js (set by shell.js in <head>): looping carousel driven by index.js. */
+
+.home {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-5);
+  width: 100%;
+  padding-block: var(--s-5) 0;
+}
+
+/* Above: name only */
+.home-name {
+  margin: 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Cards (shared by grid + carousel) ---------- */
+.deck {
+  --cw: clamp(248px, 26vw, 368px);   /* card width */
+  --ch: calc(var(--cw) * 0.66);      /* card height */
+  --step: calc(var(--cw) * 1.1);     /* distance between card centres; = STEP_RATIO in index.js */
+  position: relative;
+}
+
+.deck-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-4) var(--s-3);
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.deck-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.deck-card {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 168px;
+  padding: var(--s-2) var(--s-3) var(--s-3);
+  color: var(--text);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.deck-card:hover { color: var(--text); text-decoration: none; }
+.deck-card:focus-visible { outline-offset: 4px; border-radius: var(--radius-card); }
+
+/* Circuit texture inside the card, fading out toward the title */
+.deck-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url("/assets/circuit.svg") center / cover no-repeat;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 65%);
+          mask-image: linear-gradient(200deg, #000 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.deck-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.deck-title {
+  margin: 0;
+  font-size: var(--text-3xl);
+  letter-spacing: 0.02em;
+}
+
+.deck-info p { margin: 0; }
+.deck-tag {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deck-info .deck-detail {
+  margin-top: var(--s-1);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* JS-only controls */
+.deck-auto,
+.deck-keys { display: none; }
+
+/* ---------- Carousel (JS) ---------- */
+.js .deck {
+  height: calc(var(--ch) + var(--s-3) + 5.5rem + var(--s-3));
+  overflow-x: clip;
+  touch-action: pan-y;               /* vertical page scroll stays native; horizontal = carousel */
+  -webkit-user-select: none;
+          user-select: none;
+}
+.js .deck.is-dragging { cursor: grabbing; }
+
+.js .deck-list {
+  display: block;
+  position: relative;
+  height: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* --o: signed offset from centre (in cards), --d: |offset|, --a: opacity. Set per frame by index.js;
+   the nth-child values are the resting layout before index.js runs. */
+.js .deck-item {
+  --o: 0; --d: 0; --a: 1;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--cw);
+  margin-left: calc(var(--cw) / -2);
+  gap: var(--s-3);
+  opacity: var(--a);
+  transform: translateX(calc(var(--o) * var(--step))) scale(calc(1 - var(--d) * 0.08));
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+}
+.js .deck-item:nth-child(2) { --o: 1; --d: 1; --a: 0.55; }
+.js .deck-item:nth-child(3) { --o: -2; --d: 2; --a: 0; }
+.js .deck-item:nth-child(4) { --o: -1; --d: 1; --a: 0.55; }
+
+.js .deck-card {
+  height: var(--ch);
+  min-height: 0;
+  filter: blur(calc(var(--d) * 0.7px));   /* side cards soften with distance */
+}
+.js .deck-item:not(.is-focus) .deck-card { cursor: pointer; }
+.js .deck-card.ring-signature::before { animation: deck-fade var(--dur-slow) var(--ease-out); }
+
+/* Below: tagline for every card; full detail for the focused card only. Rapid fades. */
+.js .deck-info { padding-inline: var(--s-half); }
+.js .deck-tag { transition: color var(--dur) var(--ease-out); }
+.js .deck-item.is-focus .deck-tag { color: var(--text); }
+.js .deck-detail {
+  transition: opacity var(--dur) var(--ease-out), visibility var(--dur) var(--ease-out);
+}
+.js .deck-item:not(.is-focus) .deck-detail { opacity: 0; visibility: hidden; }
+.js .deck:not(.is-ready) .deck-item:first-child .deck-detail { opacity: 1; visibility: visible; }
+
+/* Autoscroll toggle: faint, small, bottom-right of the centre card */
+.js .deck-auto {
+  position: absolute;
+  z-index: 200;
+  top: calc(var(--ch) + var(--s-half));
+  left: calc(50% + var(--cw) / 2);
+  transform: translateX(-100%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--faint);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.js .deck-auto:hover,
+.js .deck-auto:focus-within { opacity: 1; color: var(--muted); }
+.js .deck.is-off-centre .deck-auto { opacity: 0; } /* clear of side taglines while cards move */
+.deck-auto input {
+  -webkit-appearance: none;
+          appearance: none;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.deck-auto input:checked { background: var(--cyan); border-color: var(--cyan); }
+
+/* Key hints (keyboard users) */
+.js .deck-keys {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+.deck-keys kbd {
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+}
+
+/* Touch: no cursor (no autoscroll), no keyboard (no hints) */
+@media (hover: none) {
+  .js .deck-auto,
+  .js .deck-keys { display: none; }
+}
+/* Reduced motion: no autoscroll; snaps are instant (index.js) */
+@media (prefers-reduced-motion: reduce) {
+  .js .deck-auto { display: none; }
+}
+
+@media (max-width: 600px) {
+  .home { gap: var(--s-4); padding-block: var(--s-4) 0; }
+  .home-name { font-size: var(--text-3xl); }
+  .deck { --cw: min(72vw, 320px); }
+}
+
+@keyframes deck-fade { from { opacity: 0; } }
