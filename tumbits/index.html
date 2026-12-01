@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tumbits</title>
+  <!-- Open Graph: link previews (WhatsApp, Discord, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daniel Newby's Portfolio">
+  <meta property="og:title" content="Tumbits">
+  <meta property="og:description" content="Daniel Newby's software development portfolio.">
+  <meta property="og:url" content="https://dandoesgamedev.github.io/tumbits/">
+  <meta property="og:image" content="https://dandoesgamedev.github.io/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daniel Newby's portfolio homepage">
+  <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, chunky, toy-like arcade
+   IDEA: a pocket arcade cabinet carved out of loam
+   PICTURE: the live level canvas, edge to edge
+   COLOUR+TYPE: loam brown, coral critters, lemon highlights; Silkscreen for HUD, Rubik for reading
+   LAYOUT: title strip, game screen, status row, skill tray, how-to-play */
+:root{color-scheme:dark;--bg:#1d130e;--panel:#2b1d15;--panel2:#3a2719;--hover:#4a3222;--edge:#0b0705;--ink:#f3e9dc;--muted:#cdb79c;--coral:#ff6b4a;--lemon:#ffd23f;--pix:'Silkscreen',ui-monospace,monospace;--read:'Rubik',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--read);overflow-x:clip}
+.cab{max-width:1040px;margin:0 auto;padding:clamp(12px,3vw,28px)}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+h1{font:700 clamp(34px,6vw,52px)/1.05 var(--pix);margin:0;color:var(--coral);text-shadow:3px 3px 0 var(--edge),6px 6px 0 #3a2219}
+.tag{margin:8px 0 0;color:var(--muted);font-size:15px}
+.topbtns{display:flex;gap:6px}
+button{font:400 13px/1.2 var(--pix);color:var(--ink);background:var(--panel2);border:3px solid var(--edge);border-radius:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.07);min-height:44px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--hover)}
+button:active{box-shadow:inset 0 3px 0 rgba(0,0,0,.35);transform:translateY(1px)}
+button:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button[aria-pressed=true]{background:var(--coral);color:var(--edge)}
+.primary{background:var(--coral);color:var(--edge)}
+.primary:hover{background:#ff8466}
+.screen{position:relative;aspect-ratio:2/1;background:#000;border:6px solid var(--edge);box-shadow:0 0 0 3px #5f3b22,8px 8px 0 3px var(--edge)}
+#game{display:block;width:100%;height:100%;image-rendering:crisp-edges;image-rendering:pixelated;cursor:crosshair;touch-action:manipulation}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:12px;overflow:auto;background:repeating-conic-gradient(rgba(11,7,5,.86) 0 25%,rgba(11,7,5,.6) 0 50%) 0 0/4px 4px}
+.ov[hidden]{display:none}
+.card{background:var(--panel);border:4px solid var(--edge);box-shadow:6px 6px 0 var(--edge);padding:clamp(14px,3vw,24px);width:100%;max-width:500px}
+.card.wide{max-width:720px}
+.card h2{font:700 clamp(22px,4vw,32px)/1.05 var(--pix);margin:0 0 10px;color:var(--lemon);text-wrap:balance}
+.card p{margin:0 0 12px}
+.lvlno{font:400 13px/1 var(--pix);color:var(--muted);margin:0 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;padding:0;list-style:none;font:400 13px/1.4 var(--pix);color:var(--muted)}
+.facts b{color:var(--ink);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-bottom:12px}
+.lv{display:grid;justify-items:start;text-align:left;gap:3px;padding:8px 10px}
+.lv .n{font-size:22px;color:var(--coral)}
+.lv .t{font-size:13px}
+.lv .b{font-size:13px;color:var(--muted)}
+.lv.done .b{color:var(--lemon)}
+.small{font-size:14px;color:var(--muted);margin:0}
+.status{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;padding:16px 2px 12px;font-family:var(--pix)}
+.stat .k{color:var(--muted);font-size:13px;margin-right:6px}
+.stat .v{font-size:20px;color:var(--lemon);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .v.met{color:#8be36a}
+.stat.hov{margin-left:auto}
+.stat.hov .v{font-size:13px;color:var(--ink)}
+.skills{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.sk{position:relative;display:grid;justify-items:center;gap:2px;padding:20px 2px 6px;min-height:86px}
+.sk canvas{width:27px;height:36px;image-rendering:crisp-edges;image-rendering:pixelated}
+.sk .key{position:absolute;top:4px;left:6px;color:var(--muted)}
+.sk .ct{position:absolute;top:3px;right:6px;font-size:15px;color:var(--lemon)}
+.sk[aria-pressed=true] .key,.sk[aria-pressed=true] .ct{color:var(--edge)}
+.sk.empty{opacity:.45}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rate{display:flex}
+.rate span{display:grid;place-items:center;min-width:76px;padding:0 8px;background:var(--panel);border-block:3px solid var(--edge);font:400 13px/1.1 var(--pix);color:var(--muted)}
+.rate b{font-size:17px;font-weight:400;color:var(--lemon)}
+.armed{background:#c2412b;color:var(--ink)}
+.help{margin-top:22px;background:var(--panel);border:3px solid var(--edge);padding:4px 16px}
+.help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:400 15px var(--pix);color:var(--lemon)}
+.help table{border-collapse:collapse;width:100%;margin:4px 0 14px}
+.help td{padding:6px 10px 6px 0;border-top:1px solid #4a3222;vertical-align:top}
+.help td:first-child{font-family:var(--pix);font-size:13px;color:var(--coral);white-space:nowrap;width:1%}
+.help p{margin:0 0 12px;max-width:68ch}
+kbd{font:400 13px var(--pix);background:var(--panel2);border:2px solid var(--edge);padding:0 5px}
+@media(max-width:760px){.ov{position:fixed;z-index:10}}
+@media(max-width:600px){.skills{grid-template-columns:repeat(4,minmax(0,1fr))}.stat.hov{margin-left:0;flex-basis:100%}.ctrls>*{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main class="cab">
+  <header class="top">
+    <div>
+      <h1>Tumbits</h1>
+      <p class="tag">Give each burrower a job and steer the crowd home.</p>
+    </div>
+    <div class="topbtns">
+      <button id="btnLevels" type="button">Levels</button>
+      <button id="btnMute" type="button" aria-pressed="false">Sound on</button>
+    </div>
+  </header>
+
+  <div class="screen">
+    <canvas id="game" width="400" height="200" aria-label="Game area: click a Tumbit to give it the selected skill"></canvas>
+
+    <div class="ov" id="ovMenu" hidden>
+      <div class="card wide">
+        <h2>Pick a burrow</h2>
+        <div class="grid" id="lvlGrid"></div>
+        <p class="small">Clear a level to open the next. Progress is kept in this browser.</p>
+      </div>
+    </div>
+
+    <div class="ov" id="ovCard" hidden>
+      <div class="card">
+        <p class="lvlno" id="cNum"></p>
+        <h2 id="cName"></h2>
+        <p id="cHint"></p>
+        <ul class="facts">
+          <li>Goal <b id="cGoal"></b></li>
+          <li>Time <b id="cTime"></b></li>
+          <li>Skills <b id="cSkills"></b></li>
+        </ul>
+        <div class="row">
+          <button class="primary" id="cStart" type="button">Start</button>
+          <button id="cBack" type="button">Levels</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ov" id="ovResult" hidden>
+      <div class="card">
+        <p class="lvlno" id="rNum"></p>
+        <h2 id="rTitle"></h2>
+        <p id="rBody"></p>
+        <div class="row">
+          <button class="primary" id="rNext" type="button">Next level</button>
+          <button id="rRetry" type="button">Retry</button>
+          <button id="rMenu" type="button">Levels</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status" aria-live="off">
+    <div class="stat"><span class="k">Level</span><span class="v" id="sLevel">1</span></div>
+    <div class="stat"><span class="k">Out</span><span class="v" id="sOut">0</span></div>
+    <div class="stat"><span class="k">Home</span><span class="v" id="sHome">0/0</span></div>
+    <div class="stat"><span class="k">Time</span><span class="v" id="sTime">0:00</span></div>
+    <div class="stat hov"><span class="k">Pointing at</span><span class="v" id="sHover">nobody</span></div>
+  </div>
+
+  <div class="tray">
+    <div class="skills" id="skills"></div>
+    <div class="ctrls">
+      <div class="rate">
+        <button id="rateDn" type="button" aria-label="Slower release">−</button>
+        <span>Rate <b id="rateV">50</b></span>
+        <button id="rateUp" type="button" aria-label="Faster release">+</button>
+      </div>
+      <button id="btnPause" type="button" aria-pressed="false">Pause</button>
+      <button id="btnFast" type="button" aria-pressed="false">Fast ×3</button>
+      <button id="btnNuke" type="button">Pop all</button>
+      <button id="btnRestart" type="button">Retry</button>
+    </div>
+  </div>
+
+  <details class="help">
+    <summary>How to play</summary>
+    <p>Tumbits drop from the hatch and walk until they meet a wall, then turn around. Pick a skill from the tray, then click or tap a Tumbit to give it that job. Get enough of them into the glowing burrow before time runs out. A drop that's too high will flatten them.</p>
+    <table>
+      <tr><td>Climb</td><td>Scales any wall it meets. Stays with that Tumbit for the rest of the level.</td></tr>
+      <tr><td>Float</td><td>Spins a leaf rotor on long drops. Stays with that Tumbit for the rest of the level.</td></tr>
+      <tr><td>Pop</td><td>Bursts after five seconds and blasts a hole. Steel won't break.</td></tr>
+      <tr><td>Block</td><td>Plants its feet and turns everyone else back.</td></tr>
+      <tr><td>Build</td><td>Lays a twelve-step stair. Its antenna flashes red near the last steps.</td></tr>
+      <tr><td>Bash</td><td>Tunnels straight ahead through dirt.</td></tr>
+      <tr><td>Mine</td><td>Tunnels down at a slant.</td></tr>
+      <tr><td>Dig</td><td>Tunnels straight down.</td></tr>
+    </table>
+    <p>Keys: <kbd>1</kbd>–<kbd>8</kbd> pick a skill, <kbd>Space</kbd> pause, <kbd>F</kbd> fast, <kbd>−</kbd> <kbd>+</kbd> release rate, <kbd>N</kbd> twice to pop everyone, <kbd>R</kbd> retry, <kbd>M</kbd> sound, <kbd>Esc</kbd> levels.</p>
+  </details>
+</main>
+
+<script>
+{
+'use strict';
+
+/* ================= TUNABLES (every feel constant lives here) ================= */
+const TUN = {
+  W: 400, H: 200,
+  tickHz: 20, fastMult: 3, maxTicksPerFrame: 12,
+  bodyH: 8, stepUp: 4, stepDown: 3,
+  fallSpeed: 3, floatSpeed: 1, floatOpenAt: 14, maxFall: 52,
+  climbEvery: 2,
+  buildEvery: 4, bricks: 12, brickW: 6, brickWarn: 3,
+  bashEvery: 2, bashW: 4, bashReach: 10,
+  mineEvery: 3, mineR: 5,
+  digEvery: 3, digHalf: 4,
+  fuseSec: 5, bombR: 12, nukeStagger: 2,
+  blockR: 5, exitR: 3, pickR: 9,
+  doorTicks: 24, exitTicks: 12, dieTicks: 16, endDelay: 30,
+  releaseBase: 53, releaseScale: 0.5, releaseMin: 3, rateMax: 99,
+  shake: 3, particles: 28, nukeConfirmMs: 2000
+};
+const W = TUN.W, H = TUN.H;
+
+/* ================= DATA: themes, skills, levels ================= */
+const THEMES = {
+  loam:    {dirt:['#6b4226','#764a2b','#5f3b22','#82532f'], top:['#8be36a','#5fae45'], bg:['#120c09','#2a1a11'], far:'#24170f', far2:'#1c120c', speck:'#3d2a1d'},
+  clay:    {dirt:['#a4552f','#b4623a','#924a28','#c07045'], top:['#f0c070','#d49a45'], bg:['#160c08','#331a10'], far:'#2c170e', far2:'#22120b', speck:'#4a2818'},
+  crystal: {dirt:['#3d4c6e','#47587e','#35425f','#56688f'], top:['#9af2ff','#5bc7e0'], bg:['#0a0d16','#18203a'], far:'#141a2c', far2:'#10152a', speck:'#2a3658'},
+  ash:     {dirt:['#4b4141','#574c4b','#403737','#625554'], top:['#ff8a3d','#c8582a'], bg:['#100a0a','#2a1414'], far:'#241414', far2:'#1c0f0f', speck:'#40201a'}
+};
+const STEEL = ['#7d8794','#58616d','#c3cad3'];
+const BRICK = ['#e8b25c','#cf9440'];
+
+const SKILLS = [
+  {id:'climb', name:'Climb', kind:'perk', flag:'climber', tip:'Scales any wall it meets'},
+  {id:'float', name:'Float', kind:'perk', flag:'floater', tip:'Spins a leaf rotor on long drops'},
+  {id:'bomb',  name:'Pop',   kind:'fuse', tip:'Bursts after 5 seconds, blasting a hole'},
+  {id:'block', name:'Block', kind:'job', state:'block', tip:'Plants its feet and turns others back'},
+  {id:'build', name:'Build', kind:'job', state:'build', tip:'Lays a 12-step stair'},
+  {id:'bash',  name:'Bash',  kind:'job', state:'bash',  tip:'Tunnels straight ahead'},
+  {id:'mine',  name:'Mine',  kind:'job', state:'mine',  tip:'Tunnels down at a slant'},
+  {id:'dig',   name:'Dig',   kind:'job', state:'dig',   tip:'Tunnels straight down'}
+];
+const SKILL_BY = Object.fromEntries(SKILLS.map(s => [s.id, s]));
+
+const LEVELS = [
+  {name:'First steps', theme:'loam', count:10, need:7, rate:50, time:180,
+   hint:'Tumbits wander on their own. Pick a skill below, then click a Tumbit to give it that job. This one only needs walking.',
+   entrance:{x:50,y:115}, exit:{x:340,y:149}, skills:{block:1, dig:1},
+   shapes:[{t:'rect',x:0,y:150,w:400,h:50},{t:'oval',x:200,y:150,rx:34,ry:9}], hazards:[]},
+  {name:'Dig down', theme:'loam', count:12, need:9, rate:50, time:180,
+   hint:'The shelf has no way off. Choose Dig and click a Tumbit standing on it.',
+   entrance:{x:60,y:100}, exit:{x:320,y:169}, skills:{dig:3},
+   shapes:[{t:'rect',x:0,y:120,w:400,h:15},{t:'rect',x:0,y:170,w:400,h:30}], hazards:[]},
+  {name:'Hold the line', theme:'loam', count:20, need:14, rate:40, time:200,
+   hint:'Water waits to the right. Plant a Blocker to send the crowd back to the burrow.',
+   entrance:{x:170,y:115}, exit:{x:40,y:149}, skills:{block:1},
+   shapes:[{t:'rect',x:0,y:150,w:300,h:50}], hazards:[{t:'water',x:300,y:172,w:100,h:28}]},
+  {name:'Mind the gap', theme:'clay', count:20, need:12, rate:30, time:240,
+   hint:'Stair over the water. A Blocker behind your builder keeps the crowd back; Pop it once the bridge is done.',
+   entrance:{x:40,y:115}, exit:{x:350,y:149}, skills:{build:6, block:1, bomb:2},
+   shapes:[{t:'rect',x:0,y:150,w:170,h:50},{t:'rect',x:230,y:150,w:170,h:50}], hazards:[{t:'water',x:170,y:176,w:60,h:24}]},
+  {name:'Up and over', theme:'crystal', count:12, need:9, rate:20, time:240,
+   hint:'Steel cannot be dug. Climbers can scale it, but the far side is a long way down.',
+   entrance:{x:60,y:115}, exit:{x:330,y:149}, skills:{climb:12, float:12},
+   shapes:[{t:'rect',x:0,y:150,w:400,h:50},{t:'steel',x:190,y:60,w:14,h:90}], hazards:[]},
+  {name:'Tunnel vision', theme:'clay', count:15, need:12, rate:40, time:240,
+   hint:'Three earth walls stand between the hatch and home. Bash through them.',
+   entrance:{x:40,y:115}, exit:{x:350,y:149}, skills:{bash:5},
+   shapes:[{t:'rect',x:0,y:150,w:400,h:50},{t:'rect',x:120,y:110,w:12,h:40},{t:'rect',x:200,y:100,w:14,h:50},{t:'rect',x:280,y:115,w:12,h:35}], hazards:[]},
+  {name:'Mine shaft', theme:'clay', count:15, need:11, rate:35, time:240,
+   hint:'The cliff is too tall to drop. Mine a slanted tunnel, and start late enough to come out near the bottom.',
+   entrance:{x:40,y:80}, exit:{x:360,y:169}, skills:{mine:3, block:1, bash:2},
+   shapes:[{t:'rect',x:0,y:100,w:300,h:70},{t:'steel',x:0,y:170,w:400,h:30}], hazards:[]},
+  {name:'Countdown', theme:'crystal', count:15, need:10, rate:40, time:200,
+   hint:'A thin earth wall seals the way. Time a Pop so it bursts right beside the wall.',
+   entrance:{x:60,y:120}, exit:{x:320,y:149}, skills:{bomb:4},
+   shapes:[{t:'steel',x:0,y:150,w:400,h:50},{t:'rect',x:160,y:112,w:8,h:38},{t:'steel',x:150,y:104,w:28,h:8}], hazards:[]},
+  {name:'Float on', theme:'crystal', count:10, need:8, rate:30, time:180,
+   hint:'The shelf ends in a long drop. Give each Tumbit a Float before it walks off.',
+   entrance:{x:40,y:40}, exit:{x:330,y:169}, skills:{float:10},
+   shapes:[{t:'rect',x:0,y:60,w:150,h:12},{t:'rect',x:0,y:170,w:400,h:30}], hazards:[]},
+  {name:'Stairway', theme:'loam', count:15, need:10, rate:30, time:240,
+   hint:'The burrow sits on a high ledge. Chain builders so the stair meets the top.',
+   entrance:{x:40,y:140}, exit:{x:362,y:133}, skills:{build:6, block:2},
+   shapes:[{t:'rect',x:0,y:170,w:400,h:30},{t:'rect',x:300,y:134,w:100,h:36}], hazards:[]},
+  {name:'Underpass', theme:'crystal', count:20, need:15, rate:40, time:240,
+   hint:'Only the soft patch of the shelf can be dug. Below it, another wall stands in the way.',
+   entrance:{x:40,y:80}, exit:{x:350,y:149}, skills:{dig:2, bash:2, block:1},
+   shapes:[{t:'steel',x:0,y:100,w:120,h:14},{t:'rect',x:120,y:100,w:80,h:14},{t:'steel',x:200,y:100,w:200,h:14},{t:'steel',x:0,y:150,w:400,h:50},{t:'rect',x:260,y:114,w:14,h:36}], hazards:[]},
+  {name:'Grand tour', theme:'ash', count:25, need:17, rate:35, time:300,
+   hint:'A wall, a lava pit, a stump, then home. Every trick you have learned is on the tray.',
+   entrance:{x:30,y:115}, exit:{x:360,y:149}, skills:{climb:4, float:4, bomb:2, block:2, build:6, bash:3, mine:2},
+   shapes:[{t:'rect',x:0,y:150,w:170,h:50},{t:'rect',x:100,y:106,w:12,h:44},{t:'rect',x:240,y:150,w:160,h:50},{t:'rect',x:280,y:128,w:10,h:22}], hazards:[{t:'lava',x:170,y:180,w:70,h:20}]}
+];
+
+/* ================= SPRITES (original critter, drawn facing right) ================= */
+const PAL = {o:'#ff6b4a', d:'#c2412b', h:'#ffb39a', w:'#fff4e0', p:'#1d130e', a:'#ffd23f', s:'#8a4a30', f:'#3a2219', t:'#d6dde5', b:'#e8b25c', l:'#8be36a', r:'#ff2e2e'};
+const FRAMES = {
+  walkA: ['...a...','...s...','..ooo..','.ohwwo.','.oowpo.','.ooooo.','..ddd..','..f.f..'],
+  walkB: ['...a...','...s...','..ooo..','.ohwwo.','.oowpo.','.ooooo.','..ddd..','.f...f.'],
+  fall:  ['...a...','o..s..o','o.ooo.o','.ohwwo.','.oowpo.','.ooooo.','..ddd..','...f...'],
+  climbA:['...a...','...s...','..ooo.f','.ohwwo.','.oowpof','.ooooo.','..ddd.f','..f....'],
+  climbB:['...a...','...s..f','..ooo..','.ohwwof','.oowpo.','.oooo.f','..ddd..','...f...'],
+  block: ['...a...','...s...','..ooo..','.owwwo.','oowpwoo','.ooooo.','..ddd..','.f...f.'],
+  build: ['...a...','...s...','..ooo..','.ohwwo.','.oowpob','.oooobb','..ddd..','..f.f..'],
+  bashA: ['...a..t','...s.t.','..ooot.','.ohwwo.','.oowpo.','.ooooo.','..ddd..','..f.f..'],
+  bashB: ['...a...','...s...','..ooo..','.ohwwo.','.oowpot','.ooooot','..ddd.t','.f...f.'],
+  mineA: ['...a...','..ts...','..too..','.ohwwo.','.oowpo.','.ooooo.','..ddd..','.f...f.'],
+  mineB: ['...a...','...s...','..ooo..','.ohwwo.','.oowpo.','.oooooo','..ddd.t','..f.f.t'],
+  digA:  ['...a...','...s...','..ooo..','.owwwo.','.owpwo.','.ooooo.','t.ddd.t','.f...f.'],
+  digB:  ['...a...','...s...','..ooo..','.owwwo.','.owpwo.','tooooot','.tdddt.','.f...f.'],
+  splat: ['.......','.......','.......','.......','.......','...a...','o.ooo.o','oodwpdo']
+};
+function mkSprite(rows, flip){
+  const c = document.createElement('canvas'); c.width = rows[0].length; c.height = rows.length;
+  const g = c.getContext('2d');
+  rows.forEach((row, y) => { for (let x = 0; x < row.length; x++){ const ch = row[x]; if (ch === '.') continue; g.fillStyle = PAL[ch]; g.fillRect(flip ? row.length - 1 - x : x, y, 1, 1); } });
+  return c;
+}
+const SPR = {};
+for (const k in FRAMES) SPR[k] = [mkSprite(FRAMES[k], true), mkSprite(FRAMES[k], false)];
+const sprite = (k, w) => SPR[k][w.dir > 0 ? 1 : 0];
+const DIGITS = ['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001001001','111101111101111','111101111001111'];
+
+/* ================= TERRAIN ================= */
+const cv = document.getElementById('game'), ctx = cv.getContext('2d');
+const terr = document.createElement('canvas'); terr.width = W; terr.height = H; const tctx = terr.getContext('2d');
+const bgc = document.createElement('canvas'); bgc.width = W; bgc.height = H; const bctx = bgc.getContext('2d');
+const mask = new Uint8Array(W * H);           // 0 air, 1 dirt, 2 steel, 3 brick
+const timg = tctx.createImageData(W, H);
+let tdirty = true;
+const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const BRICK_RGB = BRICK.map(hex), STEEL_RGB = STEEL.map(hex);
+function paint(i, c){ const d = timg.data; d[i*4] = c[0]; d[i*4+1] = c[1]; d[i*4+2] = c[2]; d[i*4+3] = 255; }
+const cell = (x, y) => (x < 0 || x >= W || y < 0 || y >= H) ? 0 : mask[y*W + x];
+const solid = (x, y) => cell(x, y) !== 0;
+function clearPx(x, y){
+  if (x < 0 || x >= W || y < 0 || y >= H) return 0;
+  const i = y*W + x, v = mask[i];
+  if (v === 0 || v === 2) return 0;
+  mask[i] = 0; timg.data[i*4+3] = 0; tdirty = true; return 1;
+}
+function setBrick(x, y){
+  if (x < 0 || x >= W || y < 0 || y >= H) return;
+  const i = y*W + x; if (mask[i]) return;
+  mask[i] = 3; paint(i, BRICK_RGB[((x >> 1) + y) & 1]); tdirty = true;
+}
+function clearDisc(cx, cy, r){ let n = 0; for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++){ const dx = x - cx, dy = y - cy; if (dx*dx + dy*dy <= r*r) n += clearPx(x, y); } return n; }
+function discHasSteel(cx, cy, r){ for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++){ const dx = x - cx, dy = y - cy; if (dx*dx + dy*dy <= r*r && cell(x, y) === 2) return true; } return false; }
+function hash(x, y){ let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; }
+
+function genTerrain(L){
+  mask.fill(0);
+  for (const s of L.shapes){
+    const v = s.t === 'steel' ? 2 : (s.t === 'cut' || s.t === 'cutOval') ? 0 : 1;
+    if (s.t === 'oval' || s.t === 'cutOval'){
+      for (let y = Math.max(0, s.y - s.ry); y <= Math.min(H - 1, s.y + s.ry); y++)
+        for (let x = Math.max(0, s.x - s.rx); x <= Math.min(W - 1, s.x + s.rx); x++){
+          const dx = (x - s.x) / s.rx, dy = (y - s.y) / s.ry; if (dx*dx + dy*dy <= 1) mask[y*W + x] = v;
+        }
+    } else {
+      for (let y = Math.max(0, s.y); y < Math.min(H, s.y + s.h); y++)
+        for (let x = Math.max(0, s.x); x < Math.min(W, s.x + s.w); x++) mask[y*W + x] = v;
+    }
+  }
+  const th = THEMES[L.theme], dirt = th.dirt.map(hex), top = th.top.map(hex);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = y*W + x, v = mask[i];
+    if (!v){ timg.data[i*4+3] = 0; continue; }
+    if (v === 2){ const gx = x % 10, gy = y % 8; paint(i, (gx === 0 || gy === 0) ? STEEL_RGB[1] : (gx === 2 && gy === 2) ? STEEL_RGB[2] : STEEL_RGB[0]); continue; }
+    if (!cell(x, y - 1)) paint(i, top[0]);
+    else if (!cell(x, y - 2)) paint(i, top[1]);
+    else paint(i, dirt[hash(x >> 1, y >> 1) & 3]);
+  }
+  tdirty = true;
+}
+
+function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function genBg(L, seed){
+  const th = THEMES[L.theme], r = rng(seed * 977 + 13);
+  const g = bctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]);
+  bctx.fillStyle = g; bctx.fillRect(0, 0, W, H);
+  bctx.fillStyle = th.far2;
+  for (let i = 0; i < 9; i++){
+    const cx = r() * W, rx = 30 + r() * 60, hg = 30 + r() * 70;
+    for (let x = Math.floor(cx - rx); x <= cx + rx; x++){ const hh = Math.round(hg * (1 - ((x - cx) / rx) ** 2) / 2) * 2; if (hh > 0) bctx.fillRect(x, H - hh, 1, hh); }
+  }
+  bctx.fillStyle = th.far;
+  for (let i = 0; i < 16; i++){
+    const cx = Math.floor(r() * W), len = 8 + r() * 45, w0 = 3 + r() * 5;
+    for (let y = 0; y < len; y += 2){ const ww = Math.max(1, Math.round(w0 * (1 - y / len))); bctx.fillRect(cx - (ww >> 1), y, ww, 2); }
+  }
+  bctx.fillStyle = th.speck;
+  for (let i = 0; i < 90; i++) bctx.fillRect(Math.floor(r() * W), Math.floor(r() * H), 1, 1);
+}
+
+/* ================= GAME STATE ================= */
+const G = { li:0, L:null, walkers:[], parts:[], released:0, saved:0, dead:0, tick:0, timeLeft:0, rate:50, releaseCd:1,
+            skills:{}, sel:'climb', paused:false, fast:false, nuked:false, endT:0, shake:0, hover:null, mode:'menu', hold:false, nukeArmUntil:0 };
+const DYING = new Set(['exit','splat','drown']);
+const JOBABLE = new Set(['walk','build','bash','mine','dig']);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const SAVE_KEY = 'tumbits.v1';
+let prog = {unlocked:1, best:{}, muted:false};
+try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.unlocked) prog = Object.assign(prog, s); } catch (e) {}
+function saveProg(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(prog)); } catch (e) {} }
+
+/* Walker factory: every Tumbit is built from one definition */
+const WALKER_DEF = {dir:1, state:'fall', climber:false, floater:false, fuse:-1};
+let nextId = 1;
+const Walkers = {
+  spawn(x, y){ const w = Object.assign({id:nextId++, x, y, t:0, n:0, anim:0, fallDist:0, floating:false, alive:true}, WALKER_DEF); G.walkers.push(w); return w; }
+};
+
+/* ================= AUDIO (synthesised, no files) ================= */
+let AC = null;
+function ac(){
+  if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (AC.state === 'suspended') AC.resume().catch(() => {});
+  return AC;
+}
+function tone(f, d, type = 'square', v = 0.05, f2 = 0, delay = 0){
+  if (prog.muted) return; const a = ac(); if (!a) return;
+  const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + 0.02);
+}
+function noise(d, v, lp){
+  if (prog.muted) return; const a = ac(); if (!a) return;
+  const n = Math.floor(a.sampleRate * d), buf = a.createBuffer(1, n, a.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = a.createBufferSource(); s.buffer = buf;
+  const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp;
+  const g = a.createGain(); g.gain.value = v;
+  s.connect(f).connect(g).connect(a.destination); s.start();
+}
+const SFX = {
+  select: () => tone(880, .05, 'square', .035),
+  assign: () => { tone(660, .06, 'square', .045); tone(990, .08, 'square', .045, 0, .05); },
+  nope:   () => tone(150, .12, 'sawtooth', .04),
+  door:   () => tone(140, .45, 'triangle', .08, 60),
+  pop:    () => { noise(.35, .22, 900); tone(220, .3, 'square', .05, 40); },
+  splat:  () => noise(.15, .16, 500),
+  drown:  () => tone(520, .25, 'sine', .06, 140),
+  saved:  () => { tone(784, .06, 'square', .03); tone(1175, .09, 'square', .03, 0, .05); },
+  brick:  () => tone(1500, .02, 'square', .012),
+  warn:   () => tone(520, .06, 'square', .035),
+  nuke:   () => tone(300, .6, 'sawtooth', .05, 1200),
+  win:    () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .16, 'square', .05, 0, i * .12)),
+  lose:   () => [392, 330, 262, 196].forEach((f, i) => tone(f, .2, 'triangle', .06, 0, i * .15))
+};
+
+/* ================= LEVEL LIFECYCLE ================= */
+const relInt = () => Math.max(TUN.releaseMin, Math.round(TUN.releaseBase - G.rate * TUN.releaseScale));
+function loadLevel(i){
+  const L = LEVELS[i]; G.li = i; G.L = L;
+  genTerrain(L); genBg(L, i + 1);
+  Object.assign(G, {walkers:[], parts:[], released:0, saved:0, dead:0, tick:0, timeLeft:L.time * TUN.tickHz, rate:L.rate, releaseCd:1,
+                    paused:false, fast:false, nuked:false, endT:0, shake:0, hover:null, nukeArmUntil:0});
+  for (const s of SKILLS) G.skills[s.id] = L.skills[s.id] || 0;
+  G.sel = (SKILLS.find(s => G.skills[s.id] > 0) || SKILLS[0]).id;
+  updateTray();
+}
+
+/* ================= SIMULATION ================= */
+function setState(w, s){ w.state = s; w.t = 0; w.n = 0; }
+function toFall(w){ setState(w, 'fall'); w.fallDist = 0; }
+function die(w){ w.alive = false; G.dead++; }
+const every = (w, n) => w.t % n === 0;
+const atExit = w => Math.abs(w.x - G.L.exit.x) <= TUN.exitR && Math.abs(w.y - G.L.exit.y) <= 3;
+function inHazard(x, y){ for (const z of G.L.hazards) if (x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h) return z; return null; }
+function blockedBy(w, nx){
+  for (const b of G.walkers){
+    if (b === w || !b.alive || b.state !== 'block') continue;
+    if (Math.abs(b.y - w.y) >= TUN.bodyH) continue;
+    if (Math.sign(b.x - w.x) === w.dir && Math.abs(nx - b.x) <= TUN.blockR) return true;
+  }
+  return false;
+}
+/* after moving sideways: step down small drops, or start falling. Returns true if now falling */
+function settle(w){
+  let d = 0; while (d <= TUN.stepDown && !solid(w.x, w.y + 1 + d)) d++;
+  if (d > TUN.stepDown){ toFall(w); return true; }
+  w.y += d; return false;
+}
+
+function stepWalk(w){
+  if (atExit(w)) return setState(w, 'exit');
+  const nx = w.x + w.dir;
+  if (nx < 0 || nx >= W || blockedBy(w, nx)){ w.dir = -w.dir; return; }
+  if (solid(nx, w.y)){
+    let up = 0; for (let k = 1; k <= TUN.stepUp; k++) if (!solid(nx, w.y - k)){ up = k; break; }
+    if (!up){ if (w.climber) setState(w, 'climb'); else w.dir = -w.dir; return; }
+    w.x = nx; w.y -= up;
+  } else {
+    w.x = nx; if (settle(w)) return;
+  }
+  if (atExit(w)) setState(w, 'exit');
+}
+function land(w){
+  const hard = w.fallDist > TUN.maxFall && !w.floating;
+  w.floating = false; w.fallDist = 0;
+  if (hard){ setState(w, 'splat'); w.fuse = -1; SFX.splat(); burst(w.x, w.y - 2, 10, [PAL.o, PAL.d, PAL.h], 1.4, 0.15); }
+  else setState(w, 'walk');
+}
+function stepFall(w){
+  const spd = w.floating ? TUN.floatSpeed : TUN.fallSpeed;
+  for (let i = 0; i < spd; i++){
+    if (solid(w.x, w.y + 1)) return land(w);
+    w.y++; w.fallDist++;
+    if (w.y >= H) return die(w);
+    if (w.floater && !w.floating && w.fallDist >= TUN.floatOpenAt){ w.floating = true; break; }
+  }
+}
+function stepClimb(w){
+  if (solid(w.x, w.y - TUN.bodyH)){ w.dir = -w.dir; toFall(w); return; }
+  w.y--;
+  if (!solid(w.x + w.dir, w.y)){ w.x += w.dir; setState(w, 'walk'); }
+}
+function stepBuild(w){
+  for (let i = 0; i < TUN.brickW; i++) setBrick(w.x + w.dir * i, w.y);
+  w.n++;
+  if (w.n === TUN.bricks - TUN.brickWarn + 1) SFX.warn(); else SFX.brick();
+  const nx = w.x + w.dir * 2, ny = w.y - 1;
+  if (nx < 0 || nx >= W || solid(w.x + w.dir, ny) || solid(nx, ny) || solid(nx, ny - TUN.bodyH + 1)){ setState(w, 'walk'); return; }
+  w.x = nx; w.y = ny;
+  if (w.n >= TUN.bricks) setState(w, 'walk');
+}
+function stepBash(w){
+  const d = w.dir, top = w.y - TUN.bodyH + 1;
+  for (let k = 1; k <= 3; k++) for (let y = top; y <= w.y; y++) if (cell(w.x + d * k, y) === 2){ w.dir = -d; setState(w, 'walk'); return; }
+  let any = false;
+  for (let k = 1; k <= TUN.bashReach && !any; k++) for (let y = top; y < w.y; y++){ const v = cell(w.x + d * k, y); if (v === 1 || v === 3){ any = true; break; } }
+  if (!any){ setState(w, 'walk'); return; }
+  for (let k = 1; k <= TUN.bashW; k++) for (let y = top; y <= w.y; y++) clearPx(w.x + d * k, y);
+  const nx = w.x + d;
+  if (nx < 0 || nx >= W){ w.dir = -d; setState(w, 'walk'); return; }
+  w.x = nx; settle(w);
+}
+function stepMine(w){
+  const d = w.dir, cx = w.x + d * 2, cy = w.y - 3;
+  if (discHasSteel(cx, cy, TUN.mineR)){ setState(w, 'walk'); return; }
+  clearDisc(cx, cy, TUN.mineR);
+  const nx = w.x + d;
+  if (nx < 0 || nx >= W){ w.dir = -d; setState(w, 'walk'); return; }
+  w.x = nx; w.y += 1;
+  if (w.y >= H) return die(w);
+  if (!solid(w.x, w.y + 1)) settle(w);
+}
+function stepDig(w){
+  const row = w.y + 1;
+  if (row >= H) return die(w);
+  if (cell(w.x, row) === 2){ setState(w, 'walk'); return; }
+  let n = 0; for (let dx = -TUN.digHalf; dx <= TUN.digHalf; dx++) n += clearPx(w.x + dx, row);
+  if (!n){ toFall(w); return; }
+  w.y = row;
+}
+function explode(w){
+  clearDisc(w.x, w.y - 4, TUN.bombR);
+  burst(w.x, w.y - 4, TUN.particles, [PAL.a, PAL.o, '#ffffff', PAL.d], 2.4, 0.12);
+  w.alive = false; G.dead++; G.shake = REDUCED ? 0 : TUN.shake * 3; SFX.pop();
+}
+
+const STATES = {
+  walk: stepWalk,
+  fall: stepFall,
+  climb: w => { if (every(w, TUN.climbEvery)) stepClimb(w); },
+  block: w => { if (!solid(w.x, w.y + 1)) toFall(w); },
+  build: w => { if (!solid(w.x, w.y + 1)) return toFall(w); if (every(w, TUN.buildEvery)) stepBuild(w); },
+  bash:  w => { if (every(w, TUN.bashEvery)) stepBash(w); },
+  mine:  w => { if (every(w, TUN.mineEvery)) stepMine(w); },
+  dig:   w => { if (every(w, TUN.digEvery)) stepDig(w); },
+  exit:  w => { if (w.t >= TUN.exitTicks){ w.alive = false; G.saved++; SFX.saved(); } },
+  splat: w => { if (w.t >= TUN.dieTicks) die(w); },
+  drown: w => { if (w.t % 3 === 0) w.y++; if (w.t >= TUN.dieTicks) die(w); }
+};
+
+function burst(x, y, n, cols, spd, grav){
+  for (let i = 0; i < n; i++) G.parts.push({x, y, vx:(Math.random() - .5) * spd, vy:(Math.random() - .75) * spd, life:16 + (Math.random() * 20 | 0), c:cols[i % cols.length], g:grav});
+}
+
+function tick(){
+  const L = G.L; G.tick++;
+  if (G.tick === 2) SFX.door();
+  if (G.timeLeft > 0) G.timeLeft--;
+  if (!G.nuked && G.released < L.count && G.tick > TUN.doorTicks && --G.releaseCd <= 0){
+    Walkers.spawn(L.entrance.x, L.entrance.y); G.released++; G.releaseCd = relInt();
+  }
+  for (const w of G.walkers){
+    if (!w.alive) continue;
+    w.t++; w.anim++;
+    if (w.fuse > 0 && !DYING.has(w.state) && --w.fuse === 0){ explode(w); continue; }
+    STATES[w.state](w);
+    if (w.alive && !DYING.has(w.state)){
+      const z = inHazard(w.x, w.y);
+      if (z){ setState(w, 'drown'); w.fuse = -1; SFX.drown(); burst(w.x, w.y, 8, z.t === 'lava' ? [PAL.a, '#ff7a2a'] : ['#9fdcff', '#ffffff'], 0.8, -0.04); }
+    }
+  }
+  G.walkers = G.walkers.filter(w => w.alive);
+  for (const p of G.parts){ p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life--; }
+  G.parts = G.parts.filter(p => p.life > 0);
+  if (G.shake > 0) G.shake--;
+  checkEnd();
+}
+function checkEnd(){
+  const busy = G.walkers.some(w => w.state !== 'block' || w.fuse > 0);
+  const done = (G.nuked || G.released >= G.L.count) && !busy;
+  if (G.timeLeft <= 0 || done){ if (++G.endT > TUN.endDelay) finish(); } else G.endT = 0;
+}
+
+/* ================= SKILL ASSIGNMENT ================= */
+function canAssign(w, s){
+  if (!w.alive || DYING.has(w.state)) return false;
+  if (s.kind === 'perk') return !w[s.flag];
+  if (s.kind === 'fuse') return w.fuse < 0;
+  return JOBABLE.has(w.state) && w.state !== s.state;
+}
+function tryAssign(w, id){
+  const s = SKILL_BY[id];
+  if (!w || !s || G.skills[id] <= 0 || !canAssign(w, s)){ SFX.nope(); return false; }
+  if (s.kind === 'perk') w[s.flag] = true;
+  else if (s.kind === 'fuse') w.fuse = TUN.fuseSec * TUN.tickHz;
+  else setState(w, s.state);
+  G.skills[id]--; updateTray(); SFX.assign(); return true;
+}
+function pick(px, py, s){
+  let best = null, bd = Infinity, any = null, ad = Infinity; const R2 = TUN.pickR * TUN.pickR;
+  for (const w of G.walkers){
+    if (!w.alive || DYING.has(w.state)) continue;
+    const dx = w.x - px, dy = w.y - 4 - py, d = dx*dx + dy*dy;
+    if (d > R2) continue;
+    if (d < ad){ ad = d; any = w; }
+    if (s && canAssign(w, s) && d < bd){ bd = d; best = w; }
+  }
+  return best || any;
+}
+function nuke(){
+  if (G.nuked || G.mode !== 'play') return;
+  G.nuked = true; let i = 0;
+  for (const w of G.walkers) if (!DYING.has(w.state) && w.fuse < 0){ w.fuse = TUN.fuseSec * TUN.tickHz + i * TUN.nukeStagger; i++; }
+  SFX.nuke();
+}
+const STATE_NAME = {walk:'Walker', fall:'Faller', climb:'Climber', block:'Blocker', build:'Builder', bash:'Basher', mine:'Miner', dig:'Digger', exit:'Home', splat:'Flattened', drown:'Sinking'};
+function describe(w){
+  const parts = [STATE_NAME[w.state]];
+  if (w.climber && w.state !== 'climb') parts.push('climbs');
+  if (w.floater) parts.push('floats');
+  if (w.fuse > 0) parts.push('pops in ' + Math.ceil(w.fuse / TUN.tickHz));
+  if (w.state === 'build') parts.push((TUN.bricks - w.n) + ' steps left');
+  return parts.join(' · ');
+}
+
+/* ================= RENDERING ================= */
+function drawHazards(t){
+  for (const z of G.L.hazards){
+    const lava = z.t === 'lava';
+    ctx.fillStyle = lava ? '#b8360f' : '#1d4aa8'; ctx.fillRect(z.x, z.y + 2, z.w, z.h - 2);
+    ctx.fillStyle = lava ? '#ff6a1f' : '#3474d8'; ctx.fillRect(z.x, z.y + 2, z.w, 3);
+    ctx.fillStyle = lava ? PAL.a : '#9fdcff';
+    for (let x = 0; x < z.w; x++){ const s = Math.sin((x + t * (lava ? 0.4 : 0.8)) / 5); if (s > 0.2) ctx.fillRect(z.x + x, z.y + (s > 0.7 ? 0 : 1), 1, 1); }
+    if (lava){ ctx.fillStyle = '#ffe08a'; for (let i = 0; i < 4; i++){ const bx = (hash(i, Math.floor(t / 9)) % z.w); ctx.fillRect(z.x + bx, z.y + 4 + (i * 3) % (z.h - 6), 1, 1); } }
+  }
+}
+function drawEntrance(){
+  const {x, y} = G.L.entrance, open = G.mode === 'menu' || G.mode === 'card' ? 0 : Math.min(1, G.tick / TUN.doorTicks), top = y - 19;
+  ctx.fillStyle = '#2a170f'; ctx.fillRect(x - 11, top, 23, 11);
+  ctx.fillStyle = '#7a4b2b'; ctx.fillRect(x - 10, top + 1, 21, 9);
+  ctx.fillStyle = '#5f3b22'; ctx.fillRect(x - 10, top + 4, 21, 1); ctx.fillRect(x - 10, top + 7, 21, 1);
+  ctx.fillStyle = '#a8703f'; ctx.fillRect(x - 10, top + 1, 21, 1);
+  ctx.fillStyle = PAL.a; ctx.fillRect(x - 1, top - 2, 3, 2);
+  ctx.fillStyle = '#0b0705'; ctx.fillRect(x - 6, top + 10, 13, 1);
+  ctx.fillStyle = '#c08a52';
+  const a = open * Math.PI / 2;
+  for (let i = 0; i < 6; i++){ const px = Math.round(i * Math.cos(a)), py = Math.round(i * Math.sin(a)); ctx.fillRect(x - 6 + px, top + 10 + py, 1, 1); ctx.fillRect(x + 6 - px, top + 10 + py, 1, 1); }
+}
+function drawExit(t){
+  const {x, y} = G.L.exit, top = y - 14, outer = [4, 6, 7], inner = [3, 5];
+  ctx.fillStyle = '#8a7a66'; for (let r = 0; r <= 14; r++){ const hw = r < 3 ? outer[r] : 8; ctx.fillRect(x - hw, top + r, hw * 2 + 1, 1); }
+  ctx.fillStyle = '#b8a68f'; ctx.fillRect(x - 4, top, 9, 1); ctx.fillRect(x - 8, top + 3, 1, 12);
+  ctx.fillStyle = '#0b0705'; for (let r = 3; r <= 14; r++){ const hw = r < 5 ? inner[r - 3] : 6; ctx.fillRect(x - hw, top + r, hw * 2 + 1, 1); }
+  ctx.fillStyle = '#5a2a14'; ctx.fillRect(x - 5, y, 11, 1);
+  ctx.fillStyle = '#7a3a18'; ctx.fillRect(x - 3, y - 1, 7, 1);
+  for (const s of [-11, 11]){
+    const f = Math.floor(t / 3 + (s > 0 ? 1 : 0)) % 3;
+    ctx.fillStyle = '#5a3a22'; ctx.fillRect(x + s, y - 7, 1, 8);
+    ctx.fillStyle = f ? PAL.a : PAL.o; ctx.fillRect(x + s - (f === 2 ? 1 : 0), y - 9, 1 + (f === 2 ? 1 : 0), 2);
+    ctx.fillStyle = PAL.o; ctx.fillRect(x + s, y - 10 + (f ? 0 : 1), 1, 1);
+  }
+}
+function drawDigit(n, x, y){ const g = DIGITS[n]; for (let i = 0; i < 15; i++) if (g[i] === '1') ctx.fillRect(x + i % 3, y + (i / 3 | 0), 1, 1); }
+function drawWalker(w){
+  const a = w.anim; let k = 'walkA', alpha = 1, oy = 0;
+  switch (w.state){
+    case 'walk':  k = (a >> 1) & 1 ? 'walkB' : 'walkA'; break;
+    case 'fall':  k = 'fall'; break;
+    case 'climb': k = (a >> 2) & 1 ? 'climbB' : 'climbA'; break;
+    case 'block': k = 'block'; break;
+    case 'build': k = (w.t % TUN.buildEvery) < 2 ? 'build' : 'walkA'; break;
+    case 'bash':  k = (a >> 1) & 1 ? 'bashB' : 'bashA'; break;
+    case 'mine':  k = (a >> 1) & 1 ? 'mineB' : 'mineA'; break;
+    case 'dig':   k = (a >> 1) & 1 ? 'digB' : 'digA'; break;
+    case 'exit':  alpha = 1 - w.t / TUN.exitTicks; oy = -(w.t >> 1); break;
+    case 'splat': k = 'splat'; alpha = 1 - w.t / TUN.dieTicks; break;
+    case 'drown': k = 'fall'; alpha = 1 - w.t / TUN.dieTicks; break;
+  }
+  ctx.globalAlpha = Math.max(0, alpha);
+  ctx.drawImage(sprite(k, w), w.x - 3, w.y - 7 + oy);
+  ctx.globalAlpha = 1;
+  if (w.floating){
+    ctx.fillStyle = PAL.s; ctx.fillRect(w.x, w.y - 8, 1, 1);
+    ctx.fillStyle = PAL.l;
+    if ((a >> 1) & 1){ ctx.fillRect(w.x - 3, w.y - 9, 3, 1); ctx.fillRect(w.x + 1, w.y - 9, 3, 1); }
+    else { ctx.fillRect(w.x - 1, w.y - 10, 3, 1); ctx.fillRect(w.x, w.y - 9, 1, 1); }
+  }
+  const warn = w.state === 'build' && w.n >= TUN.bricks - TUN.brickWarn;
+  if ((w.fuse > 0 || warn) && (a >> 1) & 1){ ctx.fillStyle = PAL.r; ctx.fillRect(w.x, w.y - 7 + oy, 1, 1); }
+  if (w.fuse > 0){ ctx.fillStyle = PAL.a; drawDigit(Math.min(9, Math.ceil(w.fuse / TUN.tickHz)), w.x - 1, w.y - 14); }
+}
+function drawBracket(w){
+  const x0 = w.x - 5, x1 = w.x + 5, y0 = w.y - 11, y1 = w.y + 1;
+  ctx.fillStyle = PAL.a;
+  ctx.fillRect(x0, y0, 3, 1); ctx.fillRect(x0, y0, 1, 3); ctx.fillRect(x1 - 2, y0, 3, 1); ctx.fillRect(x1, y0, 1, 3);
+  ctx.fillRect(x0, y1, 3, 1); ctx.fillRect(x0, y1 - 2, 1, 3); ctx.fillRect(x1 - 2, y1, 3, 1); ctx.fillRect(x1, y1 - 2, 1, 3);
+}
+function render(now){
+  if (!G.L) return;
+  const t = now / 50;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  if (G.shake > 0) ctx.translate(Math.round((Math.random() * 2 - 1) * G.shake), Math.round((Math.random() * 2 - 1) * G.shake));
+  ctx.drawImage(bgc, 0, 0);
+  drawHazards(t);
+  if (tdirty){ tctx.putImageData(timg, 0, 0); tdirty = false; }
+  ctx.drawImage(terr, 0, 0);
+  drawEntrance(); drawExit(t);
+  for (const w of G.walkers) drawWalker(w);
+  for (const p of G.parts){ ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+  if (G.hover) drawBracket(G.hover);
+  ctx.restore();
+  if (G.paused && G.mode === 'play'){ ctx.fillStyle = 'rgba(11,7,5,.35)'; ctx.fillRect(0, 0, W, H); }
+}
+
+/* ================= UI ================= */
+const $ = id => document.getElementById(id);
+const skillsEl = $('skills'), sLevel = $('sLevel'), sOut = $('sOut'), sHome = $('sHome'), sTime = $('sTime'), sHover = $('sHover'), rateV = $('rateV');
+const btnPause = $('btnPause'), btnFast = $('btnFast'), btnNuke = $('btnNuke'), btnMute = $('btnMute');
+const OVS = ['ovMenu', 'ovCard', 'ovResult'];
+function show(id){ for (const o of OVS) $(o).hidden = o !== id; }
+
+function skillIcon(id){
+  const c = document.createElement('canvas'); c.width = 9; c.height = 12; c.setAttribute('aria-hidden', 'true');
+  const g = c.getContext('2d');
+  const f = {climb:'climbA', float:'fall', bomb:'walkA', block:'block', build:'build', bash:'bashB', mine:'mineB', dig:'digA'}[id];
+  g.fillStyle = '#6b4226'; g.fillRect(0, 11, 9, 1);
+  if (id === 'climb'){ g.fillStyle = '#8a7a66'; g.fillRect(8, 0, 1, 12); }
+  g.drawImage(SPR[f][1], 1, 3);
+  if (id === 'float'){ g.fillStyle = PAL.s; g.fillRect(4, 2, 1, 1); g.fillStyle = PAL.l; g.fillRect(1, 1, 3, 1); g.fillRect(5, 1, 3, 1); g.fillRect(3, 0, 3, 1); }
+  if (id === 'bomb'){ g.fillStyle = PAL.r; g.fillRect(4, 3, 1, 1); g.fillStyle = PAL.a; g.fillRect(3, 1, 1, 1); g.fillRect(5, 1, 1, 1); g.fillRect(4, 0, 1, 1); }
+  return c;
+}
+const skillBtns = {};
+SKILLS.forEach((s, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'sk'; b.title = s.tip;
+  const key = document.createElement('span'); key.className = 'key'; key.textContent = String(i + 1);
+  const ct = document.createElement('span'); ct.className = 'ct';
+  const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = s.name;
+  b.append(key, ct, skillIcon(s.id), nm);
+  b.addEventListener('click', () => select(s.id));
+  skillsEl.append(b); skillBtns[s.id] = {b, ct};
+});
+function updateTray(){
+  for (const s of SKILLS){
+    const {b, ct} = skillBtns[s.id], n = G.skills[s.id] || 0;
+    ct.textContent = String(n);
+    b.classList.toggle('empty', n === 0);
+    b.setAttribute('aria-pressed', String(s.id === G.sel));
+    b.setAttribute('aria-label', `${s.name}, ${n} left. ${s.tip}`);
+  }
+}
+function select(id){ G.sel = id; SFX.select(); updateTray(); }
+
+function changeRate(d){
+  if (!G.L) return;
+  G.rate = Math.max(G.L.rate, Math.min(TUN.rateMax, G.rate + d));
+  if (G.releaseCd > relInt()) G.releaseCd = relInt();
+}
+function holdRepeat(btn, fn){
+  let t = null, iv = null;
+  const stop = () => { clearTimeout(t); clearInterval(iv); t = iv = null; };
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); fn(); stop(); t = setTimeout(() => { iv = setInterval(fn, 60); }, 350); });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(ev, stop);
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(); } });
+}
+holdRepeat($('rateDn'), () => changeRate(-1));
+holdRepeat($('rateUp'), () => changeRate(1));
+
+function togglePause(){ if (G.mode !== 'play') return; G.paused = !G.paused; }
+function toggleFast(){ if (G.mode !== 'play') return; G.fast = !G.fast; }
+function pressNuke(){
+  if (G.mode !== 'play' || G.nuked) return;
+  const now = performance.now();
+  if (now < G.nukeArmUntil){ G.nukeArmUntil = 0; nuke(); }
+  else { G.nukeArmUntil = now + TUN.nukeConfirmMs; SFX.warn(); }
+}
+function toggleMute(){ prog.muted = !prog.muted; saveProg(); syncMute(); if (!prog.muted) SFX.select(); }
+function syncMute(){ btnMute.textContent = prog.muted ? 'Sound off' : 'Sound on'; btnMute.setAttribute('aria-pressed', String(prog.muted)); }
+function restart(){ loadLevel(G.li); startPlay(); }
+
+btnPause.addEventListener('click', togglePause);
+btnFast.addEventListener('click', toggleFast);
+btnNuke.addEventListener('click', pressNuke);
+$('btnRestart').addEventListener('click', () => { if (G.mode === 'play' || G.mode === 'result') restart(); });
+btnMute.addEventListener('click', toggleMute);
+$('btnLevels').addEventListener('click', openMenu);
+$('cStart').addEventListener('click', startPlay);
+$('cBack').addEventListener('click', openMenu);
+$('rRetry').addEventListener('click', restart);
+$('rMenu').addEventListener('click', openMenu);
+$('rNext').addEventListener('click', () => openCard(G.li + 1));
+
+function fmtTime(sec){ return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }
+function openMenu(){
+  G.mode = 'menu'; G.hover = null;
+  const grid = $('lvlGrid'); grid.textContent = '';
+  LEVELS.forEach((L, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'lv';
+    const locked = i >= prog.unlocked, best = prog.best[i];
+    b.disabled = locked;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
+    const t = document.createElement('span'); t.className = 't'; t.textContent = locked ? 'Locked' : L.name;
+    const s = document.createElement('span'); s.className = 'b';
+    s.textContent = best != null ? `Best ${best}/${L.count}${best >= L.need ? ' ✓' : ''}` : `Save ${L.need} of ${L.count}`;
+    if (best >= L.need) b.classList.add('done');
+    b.append(n, t, s); b.addEventListener('click', () => openCard(i)); grid.append(b);
+  });
+  show('ovMenu');
+  const first = grid.querySelector('button:not(:disabled)'); if (first) first.focus({preventScroll:true});
+}
+function openCard(i){
+  if (i >= LEVELS.length) return openMenu();
+  loadLevel(i); G.mode = 'card';
+  const L = LEVELS[i];
+  $('cNum').textContent = `Level ${i + 1} of ${LEVELS.length}`;
+  $('cName').textContent = L.name;
+  $('cHint').textContent = L.hint;
+  $('cGoal').textContent = `${L.need} of ${L.count} home`;
+  $('cTime').textContent = fmtTime(L.time);
+  const list = SKILLS.filter(s => L.skills[s.id]).map(s => `${s.name} ×${L.skills[s.id]}`);
+  $('cSkills').textContent = list.length ? list.join(', ') : 'none';
+  show('ovCard'); $('cStart').focus({preventScroll:true});
+}
+function startPlay(){ G.mode = 'play'; show(null); ac(); }
+function finish(){
+  if (G.mode !== 'play') return;
+  G.mode = 'result'; G.hover = null;
+  const L = G.L, win = G.saved >= L.need, last = G.li === LEVELS.length - 1;
+  prog.best[G.li] = Math.max(prog.best[G.li] || 0, G.saved);
+  if (win) prog.unlocked = Math.max(prog.unlocked, Math.min(LEVELS.length, G.li + 2));
+  saveProg();
+  win ? SFX.win() : SFX.lose();
+  $('rNum').textContent = `Level ${G.li + 1}: ${L.name}`;
+  $('rTitle').textContent = win ? (last ? 'Every burrow cleared' : 'Home safe') : 'Not enough made it';
+  $('rBody').textContent = `${G.saved} of ${L.count} reached the burrow. You needed ${L.need}.` + (win ? '' : ' Try a different order of jobs.');
+  const next = $('rNext'); next.hidden = !win || last;
+  show('ovResult'); (win && !last ? next : $('rRetry')).focus({preventScroll:true});
+}
+
+/* pointer: hover + assign */
+let ptr = null;
+function toLogical(e){ const r = cv.getBoundingClientRect(); return {x:Math.floor((e.clientX - r.left) / r.width * W), y:Math.floor((e.clientY - r.top) / r.height * H)}; }
+cv.addEventListener('pointermove', e => { ptr = toLogical(e); });
+cv.addEventListener('pointerleave', () => { ptr = null; });
+cv.addEventListener('pointerdown', e => {
+  if (G.mode !== 'play') return;
+  ptr = toLogical(e);
+  const w = pick(ptr.x, ptr.y, SKILL_BY[G.sel]);
+  if (w) tryAssign(w, G.sel);
+});
+
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+  const k = e.key;
+  if (k === 'm' || k === 'M') return toggleMute();
+  if (G.mode === 'card' && k === 'Enter') return startPlay();
+  if (k === 'Escape'){ if (G.mode !== 'menu') openMenu(); return; }
+  if (G.mode !== 'play') return;
+  if (k >= '1' && k <= '8') select(SKILLS[+k - 1].id);
+  else if (k === ' ' || k === 'p' || k === 'P'){ e.preventDefault(); togglePause(); }
+  else if (k === 'f' || k === 'F') toggleFast();
+  else if (k === 'r' || k === 'R') restart();
+  else if (k === 'n' || k === 'N') pressNuke();
+  else if (k === '-' || k === '_') changeRate(-1);
+  else if (k === '+' || k === '=') changeRate(1);
+});
+
+/* HUD: only touch the DOM when a value changes */
+const hudCache = new Map();
+function setText(el, v){ if (hudCache.get(el) !== v){ hudCache.set(el, v); el.textContent = v; } }
+function updateHud(now){
+  if (!G.L) return;
+  setText(sLevel, String(G.li + 1));
+  setText(sOut, String(G.walkers.filter(w => !DYING.has(w.state)).length));
+  setText(sHome, `${G.saved}/${G.L.need}`);
+  sHome.classList.toggle('met', G.saved >= G.L.need);
+  setText(sTime, fmtTime(Math.ceil(G.timeLeft / TUN.tickHz)));
+  setText(rateV, String(G.rate));
+  setText(sHover, G.hover ? describe(G.hover) : 'nobody');
+  const armed = now < G.nukeArmUntil;
+  setText(btnNuke, armed ? 'Sure? Again' : 'Pop all');
+  btnNuke.classList.toggle('armed', armed);
+  btnNuke.disabled = G.nuked;
+  setText(btnPause, G.paused ? 'Resume' : 'Pause');
+  btnPause.setAttribute('aria-pressed', String(G.paused));
+  btnFast.setAttribute('aria-pressed', String(G.fast));
+}
+
+/* main loop: fixed-step simulation, render every frame */
+let last = performance.now(), acc = 0;
+function frame(now){
+  const dt = Math.min(250, now - last); last = now;
+  if (G.mode === 'play' && !G.paused && !G.hold){
+    acc += dt * (G.fast ? TUN.fastMult : 1);
+    const step = 1000 / TUN.tickHz; let n = 0;
+    while (acc >= step && n < TUN.maxTicksPerFrame && G.mode === 'play'){ tick(); acc -= step; n++; }
+    if (n >= TUN.maxTicksPerFrame) acc = 0;
+  } else acc = 0;
+  G.hover = (ptr && G.mode === 'play') ? pick(ptr.x, ptr.y, SKILL_BY[G.sel]) : null;
+  render(now); updateHud(now);
+  requestAnimationFrame(frame);
+}
+
+/* test hook (harmless in production) */
+window.__tumbits = {G, LEVELS, cell, start(i){ loadLevel(i); G.mode = 'play'; show(null); }, tick(n = 1){ for (let i = 0; i < n && G.mode === 'play'; i++) tick(); }, assign: tryAssign, hold(v){ G.hold = v; }};
+
+syncMute();
+loadLevel(Math.min(prog.unlocked, LEVELS.length) - 1);
+openMenu();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
