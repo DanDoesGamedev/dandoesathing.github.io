@@ -1,0 +1,44 @@
+name: Sync games
+
+# Rebuilds the landing page cards from every DanDoesGamedev repo that has a ddgd.json
+# (see the DDGD.io template), plus games.static.json.
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [games.static.json, .github/scripts/build-games.mjs]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-games
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/build-games.mjs
+      - name: Commit card update
+        run: |
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "Cards are up to date."
+            exit 0
+          fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Sync game cards"
+          git pull --rebase
+          git push
