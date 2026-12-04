@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:23:06.926Z",
- "total": 197,
+ "updated": "2026-12-04T04:23:46.413Z",
+ "total": 190,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -1500,39 +1500,8 @@
    "name": "Pawnbuilder",
    "repo": "dandoesgamedev.github.io",
    "home": "hub",
-   "epic": {
-    "n": 15,
-    "title": "[Epic] Pawnbuilder",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/15",
-    "status": "Do first",
-    "epic": true,
-    "updated": "2026-12-03T23:15:11Z"
-   },
+   "epic": null,
    "issues": [
-    {
-     "n": 16,
-     "title": "Pawnbuilder: Card mods: Light, Heavy, Echo, Shatter (Qicotta)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/16",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:14:55Z"
-    },
-    {
-     "n": 17,
-     "title": "Pawnbuilder: Initiative bar (Qicotta energy rule)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/17",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:14:57Z"
-    },
-    {
-     "n": 18,
-     "title": "Pawnbuilder: Peasant/Noble alternative character",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/18",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:14:59Z"
-    },
     {
      "n": 19,
      "title": "Pawnbuilder: Dicebuilder character: dice pool, draw 3, choose which to roll, burned dice",
@@ -1540,33 +1509,9 @@
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:15:02Z"
-    },
-    {
-     "n": 20,
-     "title": "Pawnbuilder: One enemy piece per issue: first 3 extra enemies",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/20",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:04Z"
-    },
-    {
-     "n": 21,
-     "title": "Pawnbuilder: Slay the Spire-style map between rooms",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/21",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:06Z"
-    },
-    {
-     "n": 22,
-     "title": "Pawnbuilder: Shop and remove-a-card",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/22",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:08Z"
     }
    ],
-   "status": "Do first"
+   "status": "Unsorted"
   },
   {
    "name": "Puzzle Clash",
