@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:24:57.197Z",
- "total": 180,
+ "updated": "2026-12-04T04:25:42.369Z",
+ "total": 169,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -525,45 +525,21 @@
    "status": "Next"
   },
   {
-   "name": "Draft Chess",
+   "name": "Dicebuilder",
    "repo": "dandoesgamedev.github.io",
    "home": "hub",
    "epic": null,
    "issues": [
     {
-     "n": 36,
-     "title": "Draft Chess: AI opponent: random legal move, then 1-ply greedy, then 2-ply",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/36",
-     "status": null,
+     "n": 19,
+     "title": "Dicebuilder: dice pool, draw 3, choose which to roll, burned dice",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/19",
+     "status": "Next",
      "epic": false,
-     "updated": "2026-12-04T04:24:49Z"
-    },
-    {
-     "n": 37,
-     "title": "Draft Chess: PeerJS online match with room code",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/37",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-04T04:24:52Z"
-    },
-    {
-     "n": 38,
-     "title": "Draft Chess: Tarot major arcana variant (6x6, 1 of each)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/38",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-04T04:24:54Z"
-    },
-    {
-     "n": 39,
-     "title": "Draft Chess: Demon's mirror board (breaks everything, so last)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/39",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:54Z"
+     "updated": "2026-12-04T04:25:36Z"
     }
    ],
-   "status": "Unsorted"
+   "status": "Next"
   },
   {
    "name": "Escape Pods",
@@ -990,70 +966,6 @@
    "status": "Later"
   },
   {
-   "name": "KiLLBOB",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": {
-    "n": 40,
-    "title": "[Epic] KiLLBOB",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/40",
-    "status": "Do first",
-    "epic": true,
-    "updated": "2026-12-03T23:16:16Z"
-   },
-   "issues": [
-    {
-     "n": 41,
-     "title": "KiLLBOB: Bob unlocks rope-swing",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/41",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:03Z"
-    },
-    {
-     "n": 42,
-     "title": "KiLLBOB: Bob unlocks smash",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/42",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:05Z"
-    },
-    {
-     "n": 43,
-     "title": "KiLLBOB: Bob unlocks double jump",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/43",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:07Z"
-    },
-    {
-     "n": 44,
-     "title": "KiLLBOB: Visible Bob stats panel",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/44",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:10Z"
-    },
-    {
-     "n": 45,
-     "title": "KiLLBOB: Level editor",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/45",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:12Z"
-    },
-    {
-     "n": 46,
-     "title": "KiLLBOB: 2p: human Bob vs human god over PeerJS",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/46",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:14Z"
-    }
-   ],
-   "status": "Do first"
-  },
-  {
    "name": "Kitten Bubble Rescue",
    "repo": "dandoesgamedev.github.io",
    "home": "hub",
@@ -1417,23 +1329,6 @@
     }
    ],
    "status": "Next"
-  },
-  {
-   "name": "Pawnbuilder",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": null,
-   "issues": [
-    {
-     "n": 19,
-     "title": "Pawnbuilder: Dicebuilder character: dice pool, draw 3, choose which to roll, burned dice",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/19",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:02Z"
-    }
-   ],
-   "status": "Unsorted"
   },
   {
    "name": "Puzzle Clash",
