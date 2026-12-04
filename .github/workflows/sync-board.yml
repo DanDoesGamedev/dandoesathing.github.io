@@ -28,19 +28,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Build board.json
+      - name: Build and commit board.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node .github/scripts/build-board.mjs
-      - name: Commit board update
         run: |
-          git add board/board.json
-          if git diff --cached --quiet -I '"updated"'; then
-            echo "Board is up to date."
-            exit 0
-          fi
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git commit -m "Sync issue board"
-          git pull --rebase
-          git push
+          # Another run may push between our checkout and our push: rebuild on the
+          # newest main and retry rather than rebasing a conflicting board.json.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            node .github/scripts/build-board.mjs
+            git add board/board.json
+            if git diff --cached --quiet -I '"updated"'; then
+              echo "Board is up to date."
+              exit 0
+            fi
+            git commit --quiet -m "Sync issue board"
+            if git push --quiet origin HEAD:main; then exit 0; fi
+            echo "Push raced another run; retrying ($attempt)."
+            sleep $((attempt * 5))
+          done
+          exit 1
