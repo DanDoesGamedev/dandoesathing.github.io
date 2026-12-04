@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:25:42.369Z",
- "total": 169,
+ "updated": "2026-12-04T04:26:31.713Z",
+ "total": 166,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -643,39 +643,6 @@
     }
    ],
    "status": "Next"
-  },
-  {
-   "name": "Giant Lob",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": null,
-   "issues": [
-    {
-     "n": 27,
-     "title": "Giant Lob: Arm control before release (the note wants full arm movement)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/27",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-04T04:24:18Z"
-    },
-    {
-     "n": 30,
-     "title": "Giant Lob: Angry Birds mode: single-use objects vs a target",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/30",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:30Z"
-    },
-    {
-     "n": 31,
-     "title": "Giant Lob: Hedgehog Launch mode: upgrade shop between throws",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/31",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:33Z"
-    }
-   ],
-   "status": "Unsorted"
   },
   {
    "name": "Gobz (Mazeing Puckman)",
