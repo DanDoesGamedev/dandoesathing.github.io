@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:26:31.713Z",
- "total": 166,
+ "updated": "2026-12-04T04:27:06.617Z",
+ "total": 162,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -1030,23 +1030,8 @@
    "name": "Mage Pool",
    "repo": "dandoesgamedev.github.io",
    "home": "hub",
-   "epic": {
-    "n": 47,
-    "title": "[Epic] Mage Pool",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/47",
-    "status": "Do first",
-    "epic": true,
-    "updated": "2026-12-03T23:16:34Z"
-   },
+   "epic": null,
    "issues": [
-    {
-     "n": 48,
-     "title": "Mage Pool: Spell table to 15 cards",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/48",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:22Z"
-    },
     {
      "n": 49,
      "title": "Mage Pool: Deckbuilding between frames",
@@ -1061,26 +1046,10 @@
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/50",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:16:27Z"
-    },
-    {
-     "n": 51,
-     "title": "Mage Pool: Table surfaces left by spells (slick, sticky)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/51",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:29Z"
-    },
-    {
-     "n": 52,
-     "title": "Mage Pool: About box crediting /u/Ninwa",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/52",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:31Z"
+     "updated": "2026-12-04T04:27:03Z"
     }
    ],
-   "status": "Do first"
+   "status": "Unsorted"
   },
   {
    "name": "Mage Resource Puzzlelunky",
