@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:22:49.820Z",
- "total": 200,
+ "updated": "2026-12-04T04:23:06.926Z",
+ "total": 197,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -412,39 +412,6 @@
     }
    ],
    "status": "Next"
-  },
-  {
-   "name": "Cookies",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": null,
-   "issues": [
-    {
-     "n": 12,
-     "title": "Cookies: Fake loading bars that lie",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/12",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-04T04:22:44Z"
-    },
-    {
-     "n": 13,
-     "title": "Cookies: Speedrun timer + daily seed + share your time",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/13",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-04T04:22:46Z"
-    },
-    {
-     "n": 14,
-     "title": "Cookies: Accessibility pass (annoying on purpose, not unusable)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/14",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-04T04:22:48Z"
-    }
-   ],
-   "status": "Unsorted"
   },
   {
    "name": "Couch Warfare",
