@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:21:31.807Z",
- "total": 205,
+ "updated": "2026-12-04T04:22:49.820Z",
+ "total": 200,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -417,54 +417,15 @@
    "name": "Cookies",
    "repo": "dandoesgamedev.github.io",
    "home": "hub",
-   "epic": {
-    "n": 7,
-    "title": "[Epic] Cookies",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/7",
-    "status": "Do first",
-    "epic": true,
-    "updated": "2026-12-03T23:14:49Z"
-   },
+   "epic": null,
    "issues": [
-    {
-     "n": 8,
-     "title": "Cookies: Trap: consent banner where 'Reject' moves",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/8",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:14:33Z"
-    },
-    {
-     "n": 9,
-     "title": "Cookies: Trap: newsletter popup that multiplies",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/9",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:14:35Z"
-    },
-    {
-     "n": 10,
-     "title": "Cookies: Trap: unsubscribe flow maze",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/10",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:14:38Z"
-    },
-    {
-     "n": 11,
-     "title": "Cookies: Fake chatbot level",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/11",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:14:40Z"
-    },
     {
      "n": 12,
      "title": "Cookies: Fake loading bars that lie",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/12",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:14:42Z"
+     "updated": "2026-12-04T04:22:44Z"
     },
     {
      "n": 13,
@@ -472,7 +433,7 @@
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/13",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:14:44Z"
+     "updated": "2026-12-04T04:22:46Z"
     },
     {
      "n": 14,
@@ -480,10 +441,10 @@
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/14",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:14:46Z"
+     "updated": "2026-12-04T04:22:48Z"
     }
    ],
-   "status": "Do first"
+   "status": "Unsorted"
   },
   {
    "name": "Couch Warfare",
