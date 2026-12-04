@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:24:21.306Z",
- "total": 185,
+ "updated": "2026-12-04T04:24:57.197Z",
+ "total": 180,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -528,46 +528,15 @@
    "name": "Draft Chess",
    "repo": "dandoesgamedev.github.io",
    "home": "hub",
-   "epic": {
-    "n": 32,
-    "title": "[Epic] Draft Chess",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/32",
-    "status": "Do first",
-    "epic": true,
-    "updated": "2026-12-03T23:15:57Z"
-   },
+   "epic": null,
    "issues": [
-    {
-     "n": 33,
-     "title": "Draft Chess: Pieces batch 1 (next 4 from the 42)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/33",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:41Z"
-    },
-    {
-     "n": 34,
-     "title": "Draft Chess: Archess units: Martyr, Imposter, Demon, Vampire, Bard",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/34",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:43Z"
-    },
-    {
-     "n": 35,
-     "title": "Draft Chess: Danger overlay (difficulty aid)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/35",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:45Z"
-    },
     {
      "n": 36,
      "title": "Draft Chess: AI opponent: random legal move, then 1-ply greedy, then 2-ply",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/36",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:15:48Z"
+     "updated": "2026-12-04T04:24:49Z"
     },
     {
      "n": 37,
@@ -575,7 +544,7 @@
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/37",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:15:50Z"
+     "updated": "2026-12-04T04:24:52Z"
     },
     {
      "n": 38,
@@ -583,7 +552,7 @@
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/38",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:15:52Z"
+     "updated": "2026-12-04T04:24:54Z"
     },
     {
      "n": 39,
@@ -594,7 +563,7 @@
      "updated": "2026-12-03T23:15:54Z"
     }
    ],
-   "status": "Do first"
+   "status": "Unsorted"
   },
   {
    "name": "Escape Pods",
@@ -712,14 +681,6 @@
      "status": null,
      "epic": false,
      "updated": "2026-12-04T04:24:18Z"
-    },
-    {
-     "n": 29,
-     "title": "Giant Lob: Second giant throws at the first's landing spot",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/29",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-04T04:24:17Z"
     },
     {
      "n": 30,
