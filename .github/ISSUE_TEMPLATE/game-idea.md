@@ -5,7 +5,7 @@ title: "[Epic] GAME"
 labels: Epic
 ---
 
-<!-- Also add labels: "Game: <name>" and one "Status: Do first | Next | Later | Parked". The /board/ page groups by these. -->
+<!-- Also add labels: "Game: <name>" and one "Status: Meta | Active | Planned | Pending | Not planned". The /board/ page groups by these. -->
 
 > **Pitch:** one line.
 

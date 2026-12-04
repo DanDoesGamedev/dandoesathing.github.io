@@ -36,7 +36,7 @@ Cards sit between `<!-- games:start -->` and `<!-- games:end -->` in `index.html
 
 ## Issues and board
 
-Game ideas not yet started live here as issues: one **Epic** per game plus feature issues, labelled `Game: <name>` and `Status: Do first | Next | Later | Parked` (templates in `.github/ISSUE_TEMPLATE/`, same shape as DDGD.io's).
+Game ideas not yet started live here as issues: one **Epic** per game plus feature issues, labelled `Game: <name>` and `Status: Meta | Active | Planned | Pending | Not planned` (templates in `.github/ISSUE_TEMPLATE/`, same shape as DDGD.io's).
 
 When a game gets its own repo, move its issues there (recreate + close here with a "Moved to" link; GitHub's transfer is GraphQL-only).
 
@@ -44,6 +44,6 @@ When a game gets its own repo, move its issues there (recreate + close here with
 
 | File | Role |
 |---|---|
-| `.github/workflows/sync-board.yml` | Hourly, on hub issue changes, and on demand: rebuilds `board/board.json` |
+| `.github/workflows/sync-board.yml` | Every 15 min, on hub issue changes, and on demand: rebuilds `board/board.json` |
 | `.github/scripts/build-board.mjs` | Reads open issues from the hub + every public game repo |
 | `board/index.html` | The board page (reads `board.json`) |

@@ -5,7 +5,7 @@ name: Sync board
 
 on:
   schedule:
-    - cron: '37 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
   issues:
     types: [opened, closed, reopened, edited, labeled, unlabeled, transferred, deleted]

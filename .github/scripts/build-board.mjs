@@ -1,7 +1,7 @@
 // Builds board/board.json: every open issue across DanDoesGamedev, grouped by game.
 // Sources: the hub repo (games grouped by their "Game: <name>" label) and every public,
 // non-archived, non-template DanDoesGamedev repo (one repo = one game, titled from ddgd.json).
-// A game's column = its epic's "Status: ..." label (else the first status found, else Unsorted).
+// A game's column = its epic's "Status: ..." label (else the first status found, else Active).
 // Run: GITHUB_TOKEN=... node .github/scripts/build-board.mjs
 // Local testing without org access: LOCAL_GH=1 BOARD_REPOS=a.io,b.io node ...  (uses the gh CLI)
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -9,7 +9,11 @@ import { execFileSync } from 'node:child_process';
 
 const ORG = 'DanDoesGamedev';
 const HUB = `${ORG.toLowerCase()}.github.io`;
-const STATUSES = ['Do first', 'Next', 'Later', 'Parked'];
+// Columns, left to right. A game with no "Status: " label lands in DEFAULT_STATUS.
+const STATUSES = ['Meta', 'Active', 'Planned', 'Pending', 'Not planned'];
+const DEFAULT_STATUS = 'Active';
+// Repos that are tools, not games: kept off the board.
+const EXCLUDE = new Set(['godot-offscreen-indicator-manager', 'Godot-Prototyping-Framework', 'godot-stat-manager']);
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'ddgd-board-sync' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
@@ -37,7 +41,7 @@ async function paged(path) {
 async function repos() {
   if (process.env.BOARD_REPOS) return [HUB, ...process.env.BOARD_REPOS.split(',')].map(name => ({ name }));
   return (await paged(`/orgs/${ORG}/repos?type=public`))
-    .filter(r => !r.archived && !r.is_template && r.has_issues);
+    .filter(r => !r.archived && !r.is_template && r.has_issues && !EXCLUDE.has(r.name));
 }
 
 async function title(repo) {
@@ -87,7 +91,7 @@ for (const r of await repos()) {
 
 const out = [...games.values()].map(g => ({
   ...g,
-  status: g.epic?.status || g.issues.find(i => i.status)?.status || 'Unsorted',
+  status: g.epic?.status || g.issues.find(i => i.status)?.status || DEFAULT_STATUS,
   issues: g.issues.sort((a, b) => a.n - b.n),
 })).sort((a, b) => (a.home === b.home ? 0 : a.home === 'repo' ? -1 : 1) || a.name.localeCompare(b.name));
 
