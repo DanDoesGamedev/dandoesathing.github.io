@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:27:06.617Z",
- "total": 162,
+ "updated": "2026-12-04T04:27:27.948Z",
+ "total": 160,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -1025,31 +1025,6 @@
     }
    ],
    "status": "Next"
-  },
-  {
-   "name": "Mage Pool",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": null,
-   "issues": [
-    {
-     "n": 49,
-     "title": "Mage Pool: Deckbuilding between frames",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/49",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:16:25Z"
-    },
-    {
-     "n": 50,
-     "title": "Mage Pool: PeerJS with hidden picks",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/50",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-04T04:27:03Z"
-    }
-   ],
-   "status": "Unsorted"
   },
   {
    "name": "Mage Resource Puzzlelunky",
