@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T04:23:46.413Z",
- "total": 190,
+ "updated": "2026-12-04T04:24:21.306Z",
+ "total": 185,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -703,54 +703,15 @@
    "name": "Giant Lob",
    "repo": "dandoesgamedev.github.io",
    "home": "hub",
-   "epic": {
-    "n": 23,
-    "title": "[Epic] Giant Lob",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/23",
-    "status": "Do first",
-    "epic": true,
-    "updated": "2026-12-03T23:15:35Z"
-   },
+   "epic": null,
    "issues": [
-    {
-     "n": 24,
-     "title": "Giant Lob: One object per issue: first 6 extra objects",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/24",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:17Z"
-    },
-    {
-     "n": 25,
-     "title": "Giant Lob: Object-specific tricks (cows bounce, houses tumble)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/25",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:19Z"
-    },
-    {
-     "n": 26,
-     "title": "Giant Lob: Wind + weather rounds",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/26",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:21Z"
-    },
     {
      "n": 27,
      "title": "Giant Lob: Arm control before release (the note wants full arm movement)",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/27",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:15:23Z"
-    },
-    {
-     "n": 28,
-     "title": "Giant Lob: Daily seed leaderboard (localStorage)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/28",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:15:26Z"
+     "updated": "2026-12-04T04:24:18Z"
     },
     {
      "n": 29,
@@ -758,7 +719,7 @@
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/29",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:15:28Z"
+     "updated": "2026-12-04T04:24:17Z"
     },
     {
      "n": 30,
@@ -777,7 +738,7 @@
      "updated": "2026-12-03T23:15:33Z"
     }
    ],
-   "status": "Do first"
+   "status": "Unsorted"
   },
   {
    "name": "Gobz (Mazeing Puckman)",
