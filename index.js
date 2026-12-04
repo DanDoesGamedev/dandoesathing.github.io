@@ -54,22 +54,44 @@
     deck.classList.toggle('is-off-centre', Math.abs(pos - Math.round(pos)) > 0.12);
   }
 
-  /* Backdrop: one layer per card (its art, else a hue gradient); the focused one fades in */
+  /* Backdrop: one layer per gameplay frame per card (else a hue gradient); the focused card's
+     current frame fades in. Cards with several frames crossfade every SHOT_MS while focused. */
+  const SHOT_MS = 4500;
   const backdrop = document.querySelector('.backdrop');
+  const arts = items.map(it => [...it.querySelectorAll('.deck-art')]);
   const layers = items.map((it, i) => {
-    const el = document.createElement('div');
-    el.className = 'backdrop-layer';
-    const art = it.querySelector('.deck-art');
-    el.style.backgroundImage = art
-      ? `url("${art.getAttribute('src')}")`
-      : `linear-gradient(135deg, hsl(${(i * 67 + 200) % 360} 55% 28%), var(--bg-2))`;
-    if (backdrop) backdrop.appendChild(el);
-    return el;
+    const srcs = arts[i].map(a => a.getAttribute('src'));
+    const bgs = srcs.length ? srcs.map(src => `url("${src}")`)
+      : [`linear-gradient(135deg, hsl(${(i * 67 + 200) % 360} 55% 28%), var(--bg-2))`];
+    return bgs.map(bg => {
+      const el = document.createElement('div');
+      el.className = 'backdrop-layer' + (bgs.length > 1 ? ' is-shot' : '');
+      el.style.backgroundImage = bg;
+      if (backdrop) backdrop.appendChild(el);
+      return el;
+    });
   });
+  let shot = 0, shotTimer = 0;
+  function showShot(f, k) {
+    shot = k;
+    layers.forEach((ls, i) => ls.forEach((l, j) => l.classList.toggle('on', i === f && j === k)));
+    arts[f].forEach((a, j) => { if (j) a.classList.toggle('is-shown', j === k); });
+  }
+  function startShots(f) {
+    clearInterval(shotTimer);
+    arts.forEach((as, i) => { if (i !== f) as.forEach(a => a.classList.remove('is-shown')); });
+    showShot(f, 0);
+    if (layers[f].length < 2 || reduce.matches) return;
+    shotTimer = setInterval(() => {
+      if (document.hidden || focus !== f) return;
+      arts[f].forEach(a => { if (a.loading === 'lazy') a.loading = 'eager'; });
+      showShot(f, (shot + 1) % layers[f].length);
+    }, SHOT_MS);
+  }
 
   function setFocus(f) {
     focus = f;
-    layers.forEach((l, i) => l.classList.toggle('on', i === f));
+    startShots(f);
     items.forEach((it, i) => {
       const on = i === f;
       it.classList.toggle('is-focus', on);
@@ -328,4 +350,19 @@
   measure();
   render();
   deck.classList.add('is-ready');
+})();
+
+/* In-development strip: clone the items once so the -50% scroll loops without a gap.
+   Clones are hidden from assistive tech and the tab order. Speed ~40px/s whatever the length. */
+(() => {
+  const track = document.querySelector('.wip-track');
+  if (!track || !track.children.length) return;
+  for (const li of [...track.children]) {
+    const c = li.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+    track.appendChild(c);
+  }
+  track.style.setProperty('--wip-dur', `${Math.max(20, track.scrollWidth / 2 / 40)}s`);
+  track.classList.add('is-looping');
 })();

@@ -111,13 +111,13 @@
   transform: scale(1.06);
   transition: opacity 700ms var(--ease-out), transform 6s linear;
 }
-.backdrop-layer.on { opacity: 0.38; transform: scale(1); }
+.backdrop-layer.on { opacity: 0.2; transform: scale(1); }
 .backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, var(--bg) 0%, rgba(7, 11, 24, 0.6) 45%, rgba(7, 11, 24, 0.4) 100%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(7, 11, 24, 0.7) 45%, rgba(7, 11, 24, 0.55) 100%),
     radial-gradient(120% 90% at 50% 40%, transparent 30%, var(--bg) 100%);
 }
 body.no-circuit::before { display: none; }
@@ -285,3 +285,34 @@ body.no-circuit::before { display: none; }
 }
 
 @keyframes deck-fade { from { opacity: 0; } }
+
+/* Extra gameplay frames stack over the first and crossfade in while the card stays focused (index.js) */
+.deck-art.is-alt { opacity: 0; transition: opacity 1.4s var(--ease-out); }
+.deck-art.is-alt.is-shown { opacity: 1; }
+.backdrop-layer.is-shot { transition: opacity 1.4s var(--ease-out), transform 6s linear; }
+
+/* In-development strip: a slow ticker of wip games at the foot of the page */
+.wip-strip {
+  display: flex; align-items: center; gap: var(--s-2);
+  margin: var(--s-4) auto 0; padding: 10px var(--gutter);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: rgba(7, 11, 24, 0.55);
+}
+.wip-strip:has(.wip-track:empty) { display: none; }
+.wip-label {
+  margin: 0; flex: none; font-family: var(--font-mono); font-size: var(--label-size);
+  letter-spacing: var(--label-track); text-transform: uppercase; color: var(--cyan);
+}
+.wip-window { overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.wip-track { display: flex; gap: var(--s-4); width: max-content; margin: 0; padding: 0; list-style: none; }
+.wip-item a { display: flex; align-items: baseline; gap: 8px; color: var(--text); text-decoration: none; white-space: nowrap; padding: 4px 0; }
+.wip-item a:hover, .wip-item a:focus-visible { color: var(--cyan); }
+.wip-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); }
+.wip-tag { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
+.js .wip-track.is-looping { animation: wip-scroll var(--wip-dur, 40s) linear infinite; }
+.wip-strip:hover .wip-track, .wip-strip:focus-within .wip-track { animation-play-state: paused; }
+@keyframes wip-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .wip-track.is-looping { animation: none; }
+  .wip-window { overflow-x: auto; }
+}

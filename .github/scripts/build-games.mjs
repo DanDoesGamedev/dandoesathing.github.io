@@ -52,13 +52,24 @@ for (const m of JSON.parse(readFileSync('games.static.json', 'utf8'))) {
 }
 games.sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || a.title.localeCompare(b.title));
 
+// Gameplay frames from capture_shots.py (assets/games/<slug>-1.jpg ...), else the single legacy image.
+const shotsFor = g => {
+  if (g.image) return [g.image];
+  const base = slug(g.title), out = [];
+  for (let k = 1; existsSync(`assets/games/${base}-${k}.jpg`); k++) out.push(`/assets/games/${base}-${k}.jpg`);
+  if (!out.length && existsSync(`assets/games/${base}.jpg`)) out.push(`/assets/games/${base}.jpg`);
+  return out;
+};
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const cards = games.map((g, i) => {
+const live = games.filter(g => g.status !== 'wip');
+const wip = games.filter(g => g.status === 'wip');
+const cards = live.map((g, i) => {
   const ext = /^https?:/.test(g.href);                       // leaves the site: gets the "opens elsewhere" icon
-  const img = g.image || (existsSync(`assets/games/${slug(g.title)}.jpg`) ? `/assets/games/${slug(g.title)}.jpg` : '');
-  const art = img ? `\n          <img class="deck-art" src="${esc(img)}" alt="" loading="lazy" draggable="false">` : '';
+  const shots = shotsFor(g);
+  // First frame is the card art; extra frames crossfade in while the card stays focused (index.js).
+  const art = shots.map((src, k) => `\n          <img class="deck-art${k ? ' is-alt' : ''}" src="${esc(src)}" alt="" loading="lazy" draggable="false">`).join('');
   const out = ext ? `\n          <span class="deck-ext" title="Opens on ${esc(g.where)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Opens on ${esc(g.where)}</span></span>` : '';
-  const tag = g.status === 'wip' ? `${g.tag} · in development` : g.tag;
+  const tag = g.tag;
   return `      <li class="deck-item">
         <a class="deck-card card${ext ? ' is-ext' : ''}" href="${esc(g.href)}" draggable="false">${art}${out}
           <h2 class="deck-title">${esc(g.title)}</h2>
@@ -70,11 +81,16 @@ const cards = games.map((g, i) => {
       </li>`;
 }).join('\n');
 
+// In-development games: a scrolling strip at the foot of the page, not the carousel.
+const strip = wip.map(g => `        <li class="wip-item"><a href="${esc(g.href)}"><span class="wip-title">${esc(g.title)}</span><span class="wip-tag">${esc(g.tag)}</span></a></li>`).join('\n');
+
 const html = readFileSync('index.html', 'utf8');
-const out = html.replace(/(<!-- games:start -->\n)[\s\S]*?(\n\s*<!-- games:end -->)/, `$1${cards}$2`);
+const out = html
+  .replace(/(<!-- games:start -->\n)[\s\S]*?(\n\s*<!-- games:end -->)/, `$1${cards}$2`)
+  .replace(/(<!-- wip:start -->)[\s\S]*?(<!-- wip:end -->)/, `$1\n${strip}${strip ? '\n' : ''}      $2`);
 if (out === html) {
-  console.log(`No change (${games.length} games).`);
+  console.log(`No change (${live.length} live, ${wip.length} wip).`);
 } else {
   writeFileSync('index.html', out);
-  console.log(`Wrote ${games.length} cards: ${games.map(g => g.title).join(', ')}`);
+  console.log(`Wrote ${live.length} cards (${live.map(g => g.title).join(', ')}) and ${wip.length} in development (${wip.map(g => g.title).join(', ')})`);
 }

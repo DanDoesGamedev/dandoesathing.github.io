@@ -1,0 +1,68 @@
+name: Capture gameplay shots
+
+# Opens each live game that has a "shots" block in its ddgd.json, starts a level, and saves
+# gameplay frames to assets/games/<slug>-N.jpg for the carousel crossfade and backdrop.
+# Only re-captures a game when its repo has a new commit (tracked in assets/games/shots.json).
+# The browser is installed only when something needs capturing, so most runs take seconds.
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Re-capture every game, even if unchanged
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [.github/scripts/capture_shots.py, .github/workflows/capture-shots.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capture-shots
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Anything to capture?
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/capture_shots.py --check ${{ inputs.force && '--force' || '' }}
+      - name: Install Playwright
+        if: steps.check.outputs.todo != '0'
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Capture, rebuild cards, commit
+        if: steps.check.outputs.todo != '0'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/capture_shots.py ${{ inputs.force && '--force' || '' }}
+          mkdir -p /tmp/shots && cp assets/games/*-[0-9].jpg assets/games/shots.json /tmp/shots/ 2>/dev/null || true
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          # Another workflow may push meanwhile: re-apply on the newest main and retry.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            cp /tmp/shots/* assets/games/
+            node .github/scripts/build-games.mjs
+            git add assets/games index.html
+            if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+            git commit --quiet -m "Capture gameplay shots"
+            if git push --quiet origin HEAD:main; then exit 0; fi
+            echo "Push raced another run; retrying ($attempt)."
+            sleep $((attempt * 5))
+          done
+          exit 1
