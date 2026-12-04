@@ -34,6 +34,12 @@ The old `/bullet-in-the-dark/` and `/tumbits/` paths redirect to the new ones.
 
 Cards sit between `<!-- games:start -->` and `<!-- games:end -->` in `index.html`; don't hand-edit inside those markers. `ddgd.json` with `"status": "hidden"` keeps a repo off the page.
 
+## Carousel and screenshots
+
+- **Carousel:** games with `"status": "live"` (plus `games.static.json`). `wip` games appear in the scrolling **In development** strip at the foot of the page; `hidden` games appear nowhere.
+- **Gameplay frames:** `.github/workflows/capture-shots.yml` opens each live game that has a `shots` block in its `ddgd.json`, starts a level and saves `assets/games/<slug>-1.jpg` … They crossfade on the card and backdrop while the card is focused. A game is re-captured only when its repo has a new commit (`assets/games/shots.json` records the last one). Run it by hand with **force** to re-capture everything.
+- **Missing frames:** `Sync games` logs a warning for any live game without them. Format of the `shots` block: DDGD.io README, *Gameplay screenshots*.
+
 ## Issues and board
 
 Game ideas not yet started live here as issues: one **Epic** per game plus feature issues, labelled `Game: <name>` and `Status: Meta | Active | Planned | Pending | Not planned` (templates in `.github/ISSUE_TEMPLATE/`, same shape as DDGD.io's).

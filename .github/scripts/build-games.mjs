@@ -62,6 +62,9 @@ const shotsFor = g => {
 };
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const live = games.filter(g => g.status !== 'wip');
+// Live games hosted here should have gameplay frames; flag any that don't (see DDGD.io README, "Gameplay screenshots").
+for (const g of live) if (!/^https?:/.test(g.href) && !shotsFor(g).some(src => /-\d+\.jpg$/.test(src)))
+  console.log(`::warning::${g.title} is live but has no gameplay screenshots. Add a "shots" block to its ddgd.json.`);
 const wip = games.filter(g => g.status === 'wip');
 const cards = live.map((g, i) => {
   const ext = /^https?:/.test(g.href);                       // leaves the site: gets the "opens elsewhere" icon
