@@ -24,12 +24,12 @@
     .board-tools button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
     :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-    .cols { display: grid; grid-template-columns: repeat(5, minmax(240px, 1fr)); gap: var(--s-2); overflow-x: auto; align-items: start; }
+    .cols { display: grid; grid-template-columns: repeat(5, minmax(216px, 1fr)); gap: var(--s-2); overflow-x: auto; align-items: start; }
     .col { border-top: 2px solid var(--line-strong); padding-top: var(--s-1); min-width: 0; }
-    .col[data-status="Do first"] { border-top-color: var(--cyan); }
+    .col[data-status="Meta"] { border-top-color: var(--cyan); }
     .col h2 { display: flex; justify-content: space-between; margin: 0 0 var(--s-2); font-family: var(--font-mono); font-size: var(--label-size);
       letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted); font-weight: 500; }
-    .col[data-status="Do first"] h2 { color: var(--cyan); }
+    .col[data-status="Meta"] h2 { color: var(--cyan); }
     .col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
 
     .game { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-ui); }
@@ -40,6 +40,9 @@
     .g-count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); align-self: center; }
     .g-where { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
     .g-where.own { color: var(--muted); }
+    /* Games with their own repo: orange so they stand out from hub-only ideas */
+    .game.repo .g-name, .game.repo .g-where.own { color: #fb923c; }
+    .game.repo { border-color: rgba(251, 146, 60, 0.45); }
     .game[open] summary { border-bottom: 1px solid var(--line); }
     .game ul { list-style: none; margin: 0; padding: 6px 0; }
     .game li a { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 6px; padding: 5px 12px; color: var(--text); text-decoration: none; font-size: var(--text-sm); line-height: 1.35; }
@@ -69,7 +72,7 @@
   </div>
   <div class="board-tools">
     <input id="q" type="search" placeholder="Filter games and issues" aria-label="Filter games and issues">
-    <button id="expand" type="button" aria-pressed="false">Expand all</button>
+    <button id="expand" type="button" aria-pressed="false">Expand/collapse all</button>
     <button id="own" type="button" aria-pressed="false">Own repos only</button>
   </div>
   <div class="cols" id="cols"></div>
@@ -79,14 +82,14 @@
 <footer class="gd-footer"></footer>
 
 <script type="module">
-const COLS = ['Do first', 'Next', 'Later', 'Parked', 'Unsorted'];
+const COLS = ['Meta', 'Active', 'Planned', 'Pending', 'Not planned'];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ago = iso => { const h = Math.round((Date.now() - Date.parse(iso)) / 36e5); return h < 1 ? 'under an hour ago' : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`; };
 let data, expanded = false, ownOnly = false;
 
 const issueRow = (i, gameStatus) => {
-  const tag = i.status && i.status !== gameStatus ? `<span class="tag${i.status === 'Do first' ? ' do' : ''}">${esc(i.status)}</span>` : '<span></span>';
+  const tag = i.status && i.status !== gameStatus ? `<span class="tag${i.status === 'Meta' ? ' do' : ''}">${esc(i.status)}</span>` : '<span></span>';
   return `<li${i.epic ? ' class="epic"' : ''}><a href="${esc(i.url)}"><span class="num">#${i.n}</span><span>${esc(i.title)}</span>${tag}</a></li>`;
 };
 
@@ -98,7 +101,7 @@ function render() {
       const hit = !q || g.name.toLowerCase().includes(q) ? all : all.filter(i => i.title.toLowerCase().includes(q));
       if (!hit.length) return '';
       const where = g.home === 'repo' ? `<span class="g-where own">${esc(g.repo)}</span>` : '<span class="g-where">hub idea</span>';
-      return `<li><details class="game"${expanded || q ? ' open' : ''}>
+      return `<li><details class="game${g.home === 'repo' ? ' repo' : ''}"${expanded || q ? ' open' : ''}>
         <summary><span class="g-name">${esc(g.name)}</span><span class="g-count">${hit.length}</span>${where}</summary>
         <ul>${hit.map(i => issueRow(i, g.status)).join('')}</ul></details></li>`;
     }).filter(Boolean);

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T21:07:03.466Z",
- "total": 161,
+ "updated": "2026-12-04T21:15:17.287Z",
+ "total": 138,
  "games": [
   {
    "name": "Bullet In The Dark",
@@ -65,194 +65,7 @@
      "updated": "2026-12-03T23:23:29Z"
     }
    ],
-   "status": "Unsorted"
-  },
-  {
-   "name": "godot-offscreen-indicator-manager",
-   "repo": "godot-offscreen-indicator-manager",
-   "home": "repo",
-   "epic": null,
-   "issues": [
-    {
-     "n": 1,
-     "title": "Demo Project",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/1",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T21:58:57Z"
-    },
-    {
-     "n": 2,
-     "title": "Commenting Tidy-Up",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/2",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T21:59:03Z"
-    },
-    {
-     "n": 3,
-     "title": "revised player node setup",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/3",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:02:53Z"
-    },
-    {
-     "n": 5,
-     "title": "fix sprite texture resource path incorrect",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/5",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:03:01Z"
-    },
-    {
-     "n": 6,
-     "title": "error handling for deactivated indicator record",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/6",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:02:40Z"
-    },
-    {
-     "n": 7,
-     "title": "visibility property hardcode",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/7",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:06:17Z"
-    },
-    {
-     "n": 8,
-     "title": "Refactor get_center() method",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/8",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:07:46Z"
-    },
-    {
-     "n": 9,
-     "title": "performance review",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/9",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:09:07Z"
-    },
-    {
-     "n": 10,
-     "title": "unit testing",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/10",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:10:05Z"
-    },
-    {
-     "n": 11,
-     "title": "Camera Node Setup",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/11",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:13:30Z"
-    },
-    {
-     "n": 12,
-     "title": "Define custom indicators",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/12",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:16:49Z"
-    },
-    {
-     "n": 13,
-     "title": "Indicator Texture Change updating",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/13",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:22:34Z"
-    },
-    {
-     "n": 14,
-     "title": "Indicator magnitude/intensity with distance",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/14",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:22:57Z"
-    },
-    {
-     "n": 15,
-     "title": "Release Draft",
-     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/15",
-     "status": null,
-     "epic": false,
-     "updated": "2022-11-21T22:23:05Z"
-    }
-   ],
-   "status": "Unsorted"
-  },
-  {
-   "name": "Godot-Prototyping-Framework",
-   "repo": "Godot-Prototyping-Framework",
-   "home": "repo",
-   "epic": null,
-   "issues": [
-    {
-     "n": 1,
-     "title": "Core Module TODO Tracker",
-     "url": "https://github.com/DanDoesGamedev/Godot-Prototyping-Framework/issues/1",
-     "status": null,
-     "epic": false,
-     "updated": "2024-08-06T16:09:08Z"
-    },
-    {
-     "n": 4,
-     "title": "Logger Refactor & Enhancement Roadmap",
-     "url": "https://github.com/DanDoesGamedev/Godot-Prototyping-Framework/issues/4",
-     "status": null,
-     "epic": false,
-     "updated": "2025-05-17T17:55:24Z"
-    },
-    {
-     "n": 7,
-     "title": "GPF Database Editor Plugin",
-     "url": "https://github.com/DanDoesGamedev/Godot-Prototyping-Framework/issues/7",
-     "status": null,
-     "epic": false,
-     "updated": "2025-08-11T21:47:45Z"
-    },
-    {
-     "n": 8,
-     "title": "GPF Database System Improvements",
-     "url": "https://github.com/DanDoesGamedev/Godot-Prototyping-Framework/issues/8",
-     "status": null,
-     "epic": false,
-     "updated": "2025-07-14T21:55:26Z"
-    }
-   ],
-   "status": "Unsorted"
-  },
-  {
-   "name": "godot-stat-manager",
-   "repo": "godot-stat-manager",
-   "home": "repo",
-   "epic": null,
-   "issues": [
-    {
-     "n": 1,
-     "title": "Planned Feature Tracker",
-     "url": "https://github.com/DanDoesGamedev/godot-stat-manager/issues/1",
-     "status": null,
-     "epic": false,
-     "updated": "2024-04-29T18:28:32Z"
-    },
-    {
-     "n": 2,
-     "title": "Investigate alternate expiry handling options",
-     "url": "https://github.com/DanDoesGamedev/godot-stat-manager/issues/2",
-     "status": null,
-     "epic": false,
-     "updated": "2024-04-29T18:21:59Z"
-    }
-   ],
-   "status": "Unsorted"
+   "status": "Active"
   },
   {
    "name": "Tumbits",
@@ -285,7 +98,63 @@
      "updated": "2026-12-03T23:23:36Z"
     }
    ],
-   "status": "Unsorted"
+   "status": "Active"
+  },
+  {
+   "name": "3x3 Autobattler",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 74,
+    "title": "[Epic] 3x3 Autobattler",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/74",
+    "status": "Not planned",
+    "epic": true,
+    "updated": "2026-12-04T21:14:33Z"
+   },
+   "issues": [
+    {
+     "n": 75,
+     "title": "3x3 Autobattler: Mage cards and rituals",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/75",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:30Z"
+    },
+    {
+     "n": 76,
+     "title": "3x3 Autobattler: Etiquette (4th type)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/76",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:31Z"
+    },
+    {
+     "n": 77,
+     "title": "3x3 Autobattler: Vault cards",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/77",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:33Z"
+    },
+    {
+     "n": 78,
+     "title": "3x3 Autobattler: Online via PeerJS",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/78",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:34Z"
+    },
+    {
+     "n": 79,
+     "title": "3x3 Autobattler: Warwulf stances/bonds as an advanced ruleset",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/79",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:36Z"
+    }
+   ],
+   "status": "Not planned"
   },
   {
    "name": "Adventurer Guild Inc.",
@@ -295,12 +164,12 @@
     "n": 165,
     "title": "[Epic] Adventurer Guild Inc.",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/165",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:09Z"
+    "updated": "2026-12-04T21:14:39Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
   },
   {
    "name": "Arcdrift",
@@ -310,9 +179,9 @@
     "n": 66,
     "title": "[Epic] Arcdrift",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/66",
-    "status": "Next",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:17:23Z"
+    "updated": "2026-12-04T21:14:32Z"
    },
    "issues": [
     {
@@ -340,7 +209,7 @@
      "updated": "2026-12-03T23:17:21Z"
     }
    ],
-   "status": "Next"
+   "status": "Not planned"
   },
   {
    "name": "Bucko Brawl",
@@ -350,12 +219,12 @@
     "n": 169,
     "title": "[Epic] Bucko Brawl",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/169",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:25Z"
+    "updated": "2026-12-04T21:14:45Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
   },
   {
    "name": "Cairnhex",
@@ -365,9 +234,9 @@
     "n": 124,
     "title": "[Epic] Cairnhex",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/124",
-    "status": "Next",
+    "status": "Planned",
     "epic": true,
-    "updated": "2026-12-03T23:20:22Z"
+    "updated": "2026-12-04T21:14:13Z"
    },
    "issues": [
     {
@@ -409,9 +278,65 @@
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:20:19Z"
+    },
+    {
+     "n": 132,
+     "title": "Cairnhex: Nova Drift-style item upgrades",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/132",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:58Z"
     }
    ],
-   "status": "Next"
+   "status": "Planned"
+  },
+  {
+   "name": "Cold Bore",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 114,
+    "title": "[Epic] Cold Bore",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/114",
+    "status": "Pending",
+    "epic": true,
+    "updated": "2026-12-04T21:14:24Z"
+   },
+   "issues": [
+    {
+     "n": 115,
+     "title": "Cold Bore: Squads of 3",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/115",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:39Z"
+    },
+    {
+     "n": 116,
+     "title": "Cold Bore: Grenades and travel time",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/116",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:41Z"
+    },
+    {
+     "n": 117,
+     "title": "Cold Bore: Full-match replay export",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/117",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:42Z"
+    },
+    {
+     "n": 118,
+     "title": "Cold Bore: Puzzle mode vs scripted AI",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/118",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:44Z"
+    }
+   ],
+   "status": "Pending"
   },
   {
    "name": "Couch Warfare",
@@ -421,9 +346,9 @@
     "n": 91,
     "title": "[Epic] Couch Warfare",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/91",
-    "status": "Next",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-04T20:43:10Z"
+    "updated": "2026-12-04T21:14:35Z"
    },
    "issues": [
     {
@@ -459,7 +384,7 @@
      "updated": "2026-12-03T23:18:39Z"
     }
    ],
-   "status": "Next"
+   "status": "Not planned"
   },
   {
    "name": "Dance Crew",
@@ -469,12 +394,60 @@
     "n": 173,
     "title": "[Epic] Dance Crew",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/173",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:40Z"
+    "updated": "2026-12-04T21:14:50Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
+  },
+  {
+   "name": "Dark Fantasy ARPG TCG",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 119,
+    "title": "[Epic] Dark Fantasy ARPG TCG",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/119",
+    "status": "Pending",
+    "epic": true,
+    "updated": "2026-12-04T21:14:25Z"
+   },
+   "issues": [
+    {
+     "n": 120,
+     "title": "Dark Fantasy ARPG TCG: Rule-changing cards",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/120",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:47Z"
+    },
+    {
+     "n": 121,
+     "title": "Dark Fantasy ARPG TCG: Deck builder",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/121",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:49Z"
+    },
+    {
+     "n": 122,
+     "title": "Dark Fantasy ARPG TCG: Simple AI",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/122",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:51Z"
+    },
+    {
+     "n": 123,
+     "title": "Dark Fantasy ARPG TCG: Online",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/123",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:52Z"
+    }
+   ],
+   "status": "Pending"
   },
   {
    "name": "Deepdark Duel",
@@ -484,9 +457,9 @@
     "n": 147,
     "title": "[Epic] Deepdark Duel",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/147",
-    "status": "Next",
+    "status": "Pending",
     "epic": true,
-    "updated": "2026-12-03T23:21:27Z"
+    "updated": "2026-12-04T21:14:28Z"
    },
    "issues": [
     {
@@ -522,7 +495,7 @@
      "updated": "2026-12-03T23:21:24Z"
     }
    ],
-   "status": "Next"
+   "status": "Pending"
   },
   {
    "name": "Dicebuilder",
@@ -534,12 +507,12 @@
      "n": 19,
      "title": "Dicebuilder: dice pool, draw 3, choose which to roll, burned dice",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/19",
-     "status": "Next",
+     "status": "Not planned",
      "epic": false,
-     "updated": "2026-12-04T04:25:36Z"
+     "updated": "2026-12-04T21:13:49Z"
     }
    ],
-   "status": "Next"
+   "status": "Not planned"
   },
   {
    "name": "Escape Pods",
@@ -549,12 +522,12 @@
     "n": 170,
     "title": "[Epic] Escape Pods",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/170",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:28Z"
+    "updated": "2026-12-04T21:14:47Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
   },
   {
    "name": "Eurcooptruck",
@@ -564,9 +537,9 @@
     "n": 62,
     "title": "[Epic] Eurcooptruck",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/62",
-    "status": "Next",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:17:10Z"
+    "updated": "2026-12-04T21:14:30Z"
    },
    "issues": [
     {
@@ -594,55 +567,7 @@
      "updated": "2026-12-03T23:17:08Z"
     }
    ],
-   "status": "Next"
-  },
-  {
-   "name": "Exile Attributes TCG",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": {
-    "n": 119,
-    "title": "[Epic] Exile Attributes TCG",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/119",
-    "status": "Next",
-    "epic": true,
-    "updated": "2026-12-03T23:20:04Z"
-   },
-   "issues": [
-    {
-     "n": 120,
-     "title": "Exile Attributes TCG: Rule-changing cards",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/120",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:19:55Z"
-    },
-    {
-     "n": 121,
-     "title": "Exile Attributes TCG: Deck builder",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/121",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:19:57Z"
-    },
-    {
-     "n": 122,
-     "title": "Exile Attributes TCG: Simple AI",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/122",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:20:00Z"
-    },
-    {
-     "n": 123,
-     "title": "Exile Attributes TCG: Online",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/123",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:20:02Z"
-    }
-   ],
-   "status": "Next"
+   "status": "Not planned"
   },
   {
    "name": "Gobz (Mazeing Puckman)",
@@ -652,12 +577,12 @@
     "n": 171,
     "title": "[Epic] Gobz (Mazeing Puckman)",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/171",
-    "status": "Later",
+    "status": "Active",
     "epic": true,
-    "updated": "2026-12-03T23:22:32Z"
+    "updated": "2026-12-04T21:14:07Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Active"
   },
   {
    "name": "GodTanks",
@@ -667,9 +592,9 @@
     "n": 152,
     "title": "[Epic] GodTanks",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/152",
-    "status": "Next",
+    "status": "Planned",
     "epic": true,
-    "updated": "2026-12-03T23:21:46Z"
+    "updated": "2026-12-04T21:14:14Z"
    },
    "issues": [
     {
@@ -721,7 +646,7 @@
      "updated": "2026-12-03T23:21:44Z"
     }
    ],
-   "status": "Next"
+   "status": "Planned"
   },
   {
    "name": "Great Train Defence",
@@ -731,9 +656,9 @@
     "n": 140,
     "title": "[Epic] Great Train Defence",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/140",
-    "status": "Next",
+    "status": "Active",
     "epic": true,
-    "updated": "2026-12-03T23:21:12Z"
+    "updated": "2026-12-04T21:14:08Z"
    },
    "issues": [
     {
@@ -785,55 +710,7 @@
      "updated": "2026-12-03T23:21:09Z"
     }
    ],
-   "status": "Next"
-  },
-  {
-   "name": "Gunfights in XCOM Spaces",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": {
-    "n": 114,
-    "title": "[Epic] Gunfights in XCOM Spaces",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/114",
-    "status": "Next",
-    "epic": true,
-    "updated": "2026-12-03T23:19:49Z"
-   },
-   "issues": [
-    {
-     "n": 115,
-     "title": "Gunfights in XCOM Spaces: Squads of 3",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/115",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:19:40Z"
-    },
-    {
-     "n": 116,
-     "title": "Gunfights in XCOM Spaces: Grenades and travel time",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/116",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:19:42Z"
-    },
-    {
-     "n": 117,
-     "title": "Gunfights in XCOM Spaces: Full-match replay export",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/117",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:19:45Z"
-    },
-    {
-     "n": 118,
-     "title": "Gunfights in XCOM Spaces: Puzzle mode vs scripted AI",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/118",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:19:47Z"
-    }
-   ],
-   "status": "Next"
+   "status": "Active"
   },
   {
    "name": "Hub (site work)",
@@ -845,68 +722,92 @@
      "n": 175,
      "title": "Carousel: fade in game art behind the cards",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/175",
-     "status": null,
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-03T23:22:44Z"
+     "updated": "2026-12-04T21:13:13Z"
     },
     {
      "n": 176,
      "title": "Carousel style is too techy for games",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/176",
-     "status": null,
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-03T23:22:47Z"
+     "updated": "2026-12-04T21:13:14Z"
     },
     {
      "n": 177,
      "title": "Mark itch.io cards as external links",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/177",
-     "status": null,
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-03T23:22:49Z"
+     "updated": "2026-12-04T21:13:16Z"
     },
     {
      "n": 178,
      "title": "Arrow keys can't reach the HOME button",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/178",
-     "status": null,
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-03T23:22:51Z"
+     "updated": "2026-12-04T21:13:17Z"
     },
     {
      "n": 179,
      "title": "Check Debugger (Godot 4.6) web export on Pages",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/179",
-     "status": null,
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-03T23:22:53Z"
+     "updated": "2026-12-04T21:13:19Z"
     },
     {
      "n": 180,
      "title": "Check Chonky Bird still runs",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/180",
-     "status": null,
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-03T23:22:55Z"
+     "updated": "2026-12-04T21:13:20Z"
     },
     {
      "n": 181,
      "title": "Find this week's github.io game list",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/181",
-     "status": null,
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-03T23:22:57Z"
+     "updated": "2026-12-04T21:13:22Z"
     },
     {
      "n": 182,
      "title": "Game.io Board Redesign",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/182",
-     "status": null,
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-04T21:06:59Z"
+     "updated": "2026-12-04T21:13:23Z"
     }
    ],
-   "status": "Unsorted"
+   "status": "Meta"
+  },
+  {
+   "name": "Hydra Kitchen",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 183,
+    "title": "[Epic] Hydra Kitchen",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/183",
+    "status": "Pending",
+    "epic": true,
+    "updated": "2026-12-04T21:12:13Z"
+   },
+   "issues": [
+    {
+     "n": 113,
+     "title": "Hydra Kitchen: meta",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/113",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-04T21:12:26Z"
+    }
+   ],
+   "status": "Pending"
   },
   {
    "name": "Ideas not worth a web build yet",
@@ -916,14 +817,14 @@
    "issues": [
     {
      "n": 174,
-     "title": "[Parked] Ideas not worth a web build yet",
+     "title": "[Meta] Ideas not worth a web build yet",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/174",
-     "status": "Parked",
+     "status": "Meta",
      "epic": false,
-     "updated": "2026-12-03T23:22:42Z"
+     "updated": "2026-12-04T21:13:12Z"
     }
    ],
-   "status": "Parked"
+   "status": "Meta"
   },
   {
    "name": "Instaroyale",
@@ -933,12 +834,12 @@
     "n": 168,
     "title": "[Epic] Instaroyale",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/168",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:21Z"
+    "updated": "2026-12-04T21:14:44Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
   },
   {
    "name": "Kitten Bubble Rescue",
@@ -948,12 +849,12 @@
     "n": 172,
     "title": "[Epic] Kitten Bubble Rescue",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/172",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:36Z"
+    "updated": "2026-12-04T21:14:49Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
   },
   {
    "name": "Knightball",
@@ -963,12 +864,12 @@
     "n": 166,
     "title": "[Epic] Knightball",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/166",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:13Z"
+    "updated": "2026-12-04T21:14:41Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
   },
   {
    "name": "Lords of Vampyr",
@@ -978,9 +879,9 @@
     "n": 84,
     "title": "[Epic] Lords of Vampyr",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/84",
-    "status": "Next",
+    "status": "Pending",
     "epic": true,
-    "updated": "2026-12-04T20:40:27Z"
+    "updated": "2026-12-04T21:14:21Z"
    },
    "issues": [
     {
@@ -1032,7 +933,7 @@
      "updated": "2026-12-03T23:18:24Z"
     }
    ],
-   "status": "Next"
+   "status": "Pending"
   },
   {
    "name": "Mage Resource Puzzlelunky",
@@ -1042,9 +943,9 @@
     "n": 80,
     "title": "[Epic] Mage Resource Puzzlelunky",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/80",
-    "status": "Next",
+    "status": "Pending",
     "epic": true,
-    "updated": "2026-12-03T23:18:06Z"
+    "updated": "2026-12-04T21:14:19Z"
    },
    "issues": [
     {
@@ -1072,7 +973,7 @@
      "updated": "2026-12-03T23:18:04Z"
     }
    ],
-   "status": "Next"
+   "status": "Pending"
   },
   {
    "name": "MechaWar",
@@ -1082,12 +983,12 @@
     "n": 164,
     "title": "[Epic] MechaWar",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/164",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:05Z"
+    "updated": "2026-12-04T21:14:38Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
   },
   {
    "name": "Minemages",
@@ -1097,9 +998,9 @@
     "n": 70,
     "title": "[Epic] Minemages",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/70",
-    "status": "Next",
+    "status": "Pending",
     "epic": true,
-    "updated": "2026-12-03T23:17:36Z"
+    "updated": "2026-12-04T21:14:18Z"
    },
    "issues": [
     {
@@ -1127,7 +1028,7 @@
      "updated": "2026-12-03T23:17:34Z"
     }
    ],
-   "status": "Next"
+   "status": "Pending"
   },
   {
    "name": "Mooks",
@@ -1137,9 +1038,9 @@
     "n": 96,
     "title": "[Epic] Mooks",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/96",
-    "status": "Next",
+    "status": "Planned",
     "epic": true,
-    "updated": "2026-12-03T23:18:59Z"
+    "updated": "2026-12-04T21:14:11Z"
    },
    "issues": [
     {
@@ -1183,71 +1084,63 @@
      "updated": "2026-12-03T23:18:57Z"
     }
    ],
-   "status": "Next"
+   "status": "Planned"
   },
   {
-   "name": "Order's Up",
+   "name": "Overbaked",
    "repo": "dandoesgamedev.github.io",
    "home": "hub",
    "epic": {
     "n": 107,
-    "title": "[Epic] Order's Up",
+    "title": "[Epic] Overbaked",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/107",
-    "status": "Next",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:19:34Z"
+    "updated": "2026-12-04T21:14:36Z"
    },
    "issues": [
     {
      "n": 108,
-     "title": "Order's Up: Combos and tips",
+     "title": "Overbaked: Combos and tips",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/108",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:19:20Z"
+     "updated": "2026-12-04T21:12:16Z"
     },
     {
      "n": 109,
-     "title": "Order's Up: Co-op second chef",
+     "title": "Overbaked: Co-op second chef",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/109",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:19:23Z"
+     "updated": "2026-12-04T21:12:18Z"
     },
     {
      "n": 110,
-     "title": "Order's Up: Daily menu seed",
+     "title": "Overbaked: Daily menu seed",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/110",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:19:25Z"
+     "updated": "2026-12-04T21:12:19Z"
     },
     {
      "n": 111,
-     "title": "Order's Up: Overbaked mode: 3 stations, carrying, one judge who steals",
+     "title": "Overbaked: mode: 3 stations, carrying, one judge who steals",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/111",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:19:27Z"
+     "updated": "2026-12-04T21:15:06Z"
     },
     {
      "n": 112,
-     "title": "Order's Up: Overbaked: signature/technical rounds",
+     "title": "Overbaked: signature/technical rounds",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/112",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:19:29Z"
-    },
-    {
-     "n": 113,
-     "title": "Order's Up: Hydra Kitchen meta",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/113",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:19:32Z"
+     "updated": "2026-12-04T21:15:07Z"
     }
    ],
-   "status": "Next"
+   "status": "Not planned"
   },
   {
    "name": "Puzzle Clash",
@@ -1257,9 +1150,9 @@
     "n": 102,
     "title": "[Epic] Puzzle Clash",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/102",
-    "status": "Next",
+    "status": "Pending",
     "epic": true,
-    "updated": "2026-12-04T21:00:05Z"
+    "updated": "2026-12-04T21:14:22Z"
    },
    "issues": [
     {
@@ -1295,55 +1188,7 @@
      "updated": "2026-12-03T23:19:12Z"
     }
    ],
-   "status": "Next"
-  },
-  {
-   "name": "Rune the Day",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": {
-    "n": 130,
-    "title": "[Epic] Rune the Day",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/130",
-    "status": "Next",
-    "epic": true,
-    "updated": "2026-12-03T23:20:37Z"
-   },
-   "issues": [
-    {
-     "n": 131,
-     "title": "Rune the Day: Character decks",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/131",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:20:28Z"
-    },
-    {
-     "n": 132,
-     "title": "Rune the Day: Nova Drift-style card upgrades",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/132",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:20:30Z"
-    },
-    {
-     "n": 133,
-     "title": "Rune the Day: Collector mode (heroes as cards)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/133",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:20:32Z"
-    },
-    {
-     "n": 134,
-     "title": "Rune the Day: 5x5 multi-hero (Caguard)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/134",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:20:34Z"
-    }
-   ],
-   "status": "Next"
+   "status": "Pending"
   },
   {
    "name": "Spidooder",
@@ -1353,9 +1198,9 @@
     "n": 53,
     "title": "[Epic] Spidooder",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/53",
-    "status": "Next",
+    "status": "Planned",
     "epic": true,
-    "updated": "2026-12-03T23:16:57Z"
+    "updated": "2026-12-04T21:14:10Z"
    },
    "issues": [
     {
@@ -1423,7 +1268,7 @@
      "updated": "2026-12-03T23:16:55Z"
     }
    ],
-   "status": "Next"
+   "status": "Planned"
   },
   {
    "name": "The Friendly Reaper",
@@ -1433,9 +1278,9 @@
     "n": 135,
     "title": "[Epic] The Friendly Reaper",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/135",
-    "status": "Next",
+    "status": "Pending",
     "epic": true,
-    "updated": "2026-12-03T23:20:52Z"
+    "updated": "2026-12-04T21:14:27Z"
    },
    "issues": [
     {
@@ -1471,7 +1316,7 @@
      "updated": "2026-12-03T23:20:50Z"
     }
    ],
-   "status": "Next"
+   "status": "Pending"
   },
   {
    "name": "The Tunnels",
@@ -1481,9 +1326,9 @@
     "n": 159,
     "title": "[Epic] The Tunnels",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/159",
-    "status": "Next",
+    "status": "Planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:01Z"
+    "updated": "2026-12-04T21:14:16Z"
    },
    "issues": [
     {
@@ -1519,63 +1364,7 @@
      "updated": "2026-12-03T23:21:59Z"
     }
    ],
-   "status": "Next"
-  },
-  {
-   "name": "Triple Triad Autobattler",
-   "repo": "dandoesgamedev.github.io",
-   "home": "hub",
-   "epic": {
-    "n": 74,
-    "title": "[Epic] Triple Triad Autobattler",
-    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/74",
-    "status": "Next",
-    "epic": true,
-    "updated": "2026-12-03T23:17:53Z"
-   },
-   "issues": [
-    {
-     "n": 75,
-     "title": "Triple Triad Autobattler: Mage cards and rituals",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/75",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:17:42Z"
-    },
-    {
-     "n": 76,
-     "title": "Triple Triad Autobattler: Etiquette (4th type)",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/76",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:17:44Z"
-    },
-    {
-     "n": 77,
-     "title": "Triple Triad Autobattler: Vault cards",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/77",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:17:46Z"
-    },
-    {
-     "n": 78,
-     "title": "Triple Triad Autobattler: Online via PeerJS",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/78",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:17:49Z"
-    },
-    {
-     "n": 79,
-     "title": "Triple Triad Autobattler: Warwulf stances/bonds as an advanced ruleset",
-     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/79",
-     "status": null,
-     "epic": false,
-     "updated": "2026-12-03T23:17:51Z"
-    }
-   ],
-   "status": "Next"
+   "status": "Planned"
   },
   {
    "name": "Wendigo",
@@ -1585,12 +1374,12 @@
     "n": 167,
     "title": "[Epic] Wendigo",
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/167",
-    "status": "Later",
+    "status": "Not planned",
     "epic": true,
-    "updated": "2026-12-03T23:22:17Z"
+    "updated": "2026-12-04T21:14:42Z"
    },
    "issues": [],
-   "status": "Later"
+   "status": "Not planned"
   }
  ]
 }

@@ -48,6 +48,18 @@ body > * { flex-shrink: 0; }
 /* Placeholder where the search would be: empty, no icon */
 .gd-fill { flex: 1; }
 
+/* Board shortcut at the far end: quiet, so only people looking find it */
+.gd-cal {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--faint);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.gd-cal:hover { color: var(--cyan); text-decoration: none; }
+.gd-cal:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.gd-cal svg { width: 18px; height: 18px; }
+
 /* ---------- Footer (intentionally empty) ---------- */
 .gd-footer {
   margin-top: auto;
