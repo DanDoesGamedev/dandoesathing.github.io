@@ -15,11 +15,25 @@ Public root for newwby github hosted games - also see https://dandoesathing.itch
 
 ## Games
 
-| Game | URL |
+Each browser game lives in its own repo, built from the [DDGD.io template](https://github.com/DanDoesGamedev/DDGD.io), and deploys to `https://dandoesgamedev.github.io/<repo>/`.
+
+| Game | Repo | URL |
+|---|---|---|
+| Bullet In The Dark | [bladeinthedark.io](https://github.com/DanDoesGamedev/bladeinthedark.io) | https://dandoesgamedev.github.io/bladeinthedark.io/ |
+| Tumbits | [tumbits.io](https://github.com/DanDoesGamedev/tumbits.io) | https://dandoesgamedev.github.io/tumbits.io/ |
+
+The old `/bullet-in-the-dark/` and `/tumbits/` paths redirect to the new ones.
+
+## Game cards (automatic)
+
+| File | Role |
 |---|---|
-| Bullet In The Dark | https://dandoesgamedev.github.io/bullet-in-the-dark/ |
-| Tumbits | https://dandoesgamedev.github.io/tumbits/ |
+| `.github/workflows/sync-games.yml` | Hourly (and on demand): rebuilds the cards in `index.html` |
+| `.github/scripts/build-games.mjs` | Lists public, non-archived, non-template DanDoesGamedev repos and reads each one's `ddgd.json` |
+| `games.static.json` | Games hosted elsewhere (itch.io) |
 
-Each game has a **Quit** button back to the landing page.
+Cards sit between `<!-- games:start -->` and `<!-- games:end -->` in `index.html`; don't hand-edit inside those markers. `ddgd.json` with `"status": "hidden"` keeps a repo off the page.
 
-Moved from newwby.github.io; the old URLs redirect here.
+## Issues
+
+Game ideas not yet started live here as issues, labelled `Game: <name>`. When a game gets its own repo, transfer its issues there.

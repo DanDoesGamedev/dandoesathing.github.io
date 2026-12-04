@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Masquercarde",
+    "tag": "Card game · OGAM jam",
+    "detail": "Triple Triad-style card battle at a noble ball. Charm, deceive and intimidate to control the party.",
+    "url": "https://dandoesathing.itch.io/masquercarde",
+    "order": 50
+  },
+  {
+    "title": "The Great Train Defence",
+    "tag": "Tower defence · Windows",
+    "detail": "What if tower defence, but train? Build towers on carriages and drive them where they're needed.",
+    "url": "https://dandoesathing.itch.io/the-great-train-defence",
+    "order": 60
+  },
+  {
+    "title": "Gobz",
+    "tag": "Collect-a-thon · OGAM jam",
+    "detail": "Grab every gem before the timer runs out. New random map every run.",
+    "url": "https://dandoesathing.itch.io/gobz-ogam",
+    "order": 70
+  }
+]
