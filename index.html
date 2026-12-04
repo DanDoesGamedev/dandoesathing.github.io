@@ -26,7 +26,8 @@
   <script src="/index.js" defer></script>
 </head>
 
-<body class="circuit-bg">
+<body class="circuit-bg no-circuit">
+<div class="backdrop" aria-hidden="true"></div>
 <header class="gd-top">
   <nav class="gd-bar" aria-label="Site">
     <a class="gd-home" href="https://newwby.github.io/">HOME</a>
@@ -43,7 +44,7 @@
       <!-- games:start -->
       <li class="deck-item">
         <a class="deck-card card" href="/bladeinthedark.io/" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>01 / 05</span><span>/bladeinthedark.io/</span></span>
+          <img class="deck-art" src="/assets/games/bullet-in-the-dark.jpg" alt="" loading="lazy" draggable="false">
           <h2 class="deck-title">Bullet In The Dark</h2>
         </a>
         <div class="deck-info">
@@ -53,7 +54,7 @@
       </li>
       <li class="deck-item">
         <a class="deck-card card" href="/tumbits.io/" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>02 / 05</span><span>/tumbits.io/</span></span>
+          <img class="deck-art" src="/assets/games/tumbits.jpg" alt="" loading="lazy" draggable="false">
           <h2 class="deck-title">Tumbits</h2>
         </a>
         <div class="deck-info">
@@ -62,8 +63,9 @@
         </div>
       </li>
       <li class="deck-item">
-        <a class="deck-card card" href="https://dandoesathing.itch.io/masquercarde" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>03 / 05</span><span>itch.io</span></span>
+        <a class="deck-card card is-ext" href="https://dandoesathing.itch.io/masquercarde" draggable="false">
+          <img class="deck-art" src="/assets/games/masquercarde.jpg" alt="" loading="lazy" draggable="false">
+          <span class="deck-ext" title="Opens on itch.io"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Opens on itch.io</span></span>
           <h2 class="deck-title">Masquercarde</h2>
         </a>
         <div class="deck-info">
@@ -72,8 +74,9 @@
         </div>
       </li>
       <li class="deck-item">
-        <a class="deck-card card" href="https://dandoesathing.itch.io/the-great-train-defence" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>04 / 05</span><span>itch.io</span></span>
+        <a class="deck-card card is-ext" href="https://dandoesathing.itch.io/the-great-train-defence" draggable="false">
+          <img class="deck-art" src="/assets/games/the-great-train-defence.jpg" alt="" loading="lazy" draggable="false">
+          <span class="deck-ext" title="Opens on itch.io"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Opens on itch.io</span></span>
           <h2 class="deck-title">The Great Train Defence</h2>
         </a>
         <div class="deck-info">
@@ -82,8 +85,9 @@
         </div>
       </li>
       <li class="deck-item">
-        <a class="deck-card card" href="https://dandoesathing.itch.io/gobz-ogam" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>05 / 05</span><span>itch.io</span></span>
+        <a class="deck-card card is-ext" href="https://dandoesathing.itch.io/gobz-ogam" draggable="false">
+          <img class="deck-art" src="/assets/games/gobz.jpg" alt="" loading="lazy" draggable="false">
+          <span class="deck-ext" title="Opens on itch.io"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Opens on itch.io</span></span>
           <h2 class="deck-title">Gobz</h2>
         </a>
         <div class="deck-info">
@@ -96,7 +100,7 @@
     <label class="deck-auto" title="Scroll when the cursor is near the left or right edge">
       <input type="checkbox" autocomplete="off"><span>auto</span>
     </label>
-    <p class="deck-keys" aria-hidden="true"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> browse <kbd>Enter</kbd> open</p>
+    <p class="deck-keys" aria-hidden="true"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> browse <kbd>Enter</kbd> open <kbd>&uarr;</kbd> home</p>
   </section>
 </main>
 

@@ -54,8 +54,22 @@
     deck.classList.toggle('is-off-centre', Math.abs(pos - Math.round(pos)) > 0.12);
   }
 
+  /* Backdrop: one layer per card (its art, else a hue gradient); the focused one fades in */
+  const backdrop = document.querySelector('.backdrop');
+  const layers = items.map((it, i) => {
+    const el = document.createElement('div');
+    el.className = 'backdrop-layer';
+    const art = it.querySelector('.deck-art');
+    el.style.backgroundImage = art
+      ? `url("${art.getAttribute('src')}")`
+      : `linear-gradient(135deg, hsl(${(i * 67 + 200) % 360} 55% 28%), var(--bg-2))`;
+    if (backdrop) backdrop.appendChild(el);
+    return el;
+  });
+
   function setFocus(f) {
     focus = f;
+    layers.forEach((l, i) => l.classList.toggle('on', i === f));
     items.forEach((it, i) => {
       const on = i === f;
       it.classList.toggle('is-focus', on);
@@ -269,11 +283,22 @@
   }
 
   /* ---------- Keyboard ---------- */
+  const t0 = e => e.target;
   document.addEventListener('keydown', e => {
     if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Enter') return;
+    const vert = e.key === 'ArrowUp' || e.key === 'ArrowDown';
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Enter' && !vert) return;
     if (navOpen() || searching()) return;
+    // ↑ from the carousel goes to the HOME button; ↓ from it comes back to the focused card
+    if (vert) {
+      const home = document.querySelector('.gd-home');
+      if (!home) return;
+      if (e.key === 'ArrowUp' && t0(e) !== home) { e.preventDefault(); home.focus(); }
+      else if (e.key === 'ArrowDown' && t0(e) === home) { e.preventDefault(); cards[focus].focus({ preventScroll: true }); }
+      return;
+    }
     const t = e.target;
+    if (t.closest && t.closest('.gd-bar')) return;           // on the bar: ←/→/Enter stay native
     const inSearch = t.matches && t.matches('.shell-search input');
     if (inSearch && t.value) return;                       // typing a query: arrows move the caret
     const onPage = t === document.body || t === root;
