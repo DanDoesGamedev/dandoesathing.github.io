@@ -49,6 +49,13 @@ async function title(repo) {
   try { return JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')).title; } catch { return repo; }
 }
 
+// Plain-text preview for hover popups: drop HTML comments and migration footers, cap length.
+const excerpt = (body = '') => (body || '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\n---\n_Migrated from[\s\S]*$/, '')
+  .replace(/\n{3,}/g, '\n\n')
+  .trim().replace(/^([\s\S]{900})[\s\S]+$/, (_, k) => k.replace(/\s+\S*$/, '') + ' …');
+
 const statusOf = labels => {
   const l = labels.find(n => n.startsWith('Status: '));
   if (!l) return null;
@@ -75,7 +82,9 @@ for (const r of await repos()) {
         ? game(`hub:#${i.number}`, { name: i.title.replace(/^\[[^\]]+\]\s*/, ''), repo: r.name, home: 'hub' })
         : game(`hub:${gameLabel || 'Hub'}`, { name: gameLabel ? gameLabel.slice(6) : 'Hub (site work)', repo: r.name, home: 'hub' });
     const item = { n: i.number, title: i.title, url: i.html_url, status: statusOf(labels),
-      epic: labels.includes('Epic'), updated: i.updated_at };
+      epic: labels.includes('Epic'), updated: i.updated_at, repo: r.name,
+      labels: labels.filter(n => !n.startsWith('Status: ') && !n.startsWith('Game: ')),
+      body: excerpt(i.body) };
     if (item.epic && !g.epic) g.epic = item; else g.issues.push(item);
   }
 }

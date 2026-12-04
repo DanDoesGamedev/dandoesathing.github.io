@@ -3,7 +3,7 @@
 // plus games.static.json (games hosted elsewhere, e.g. itch.io).
 // Writes the cards between <!-- games:start --> and <!-- games:end --> in index.html.
 // Run: GITHUB_TOKEN=... node .github/scripts/build-games.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const ORG = 'DanDoesGamedev';
 const SITE = `${ORG.toLowerCase()}.github.io`;
@@ -52,12 +52,15 @@ for (const m of JSON.parse(readFileSync('games.static.json', 'utf8'))) {
 }
 games.sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || a.title.localeCompare(b.title));
 
-const n = String(games.length).padStart(2, '0');
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = games.map((g, i) => {
+  const ext = /^https?:/.test(g.href);                       // leaves the site: gets the "opens elsewhere" icon
+  const img = g.image || (existsSync(`assets/games/${slug(g.title)}.jpg`) ? `/assets/games/${slug(g.title)}.jpg` : '');
+  const art = img ? `\n          <img class="deck-art" src="${esc(img)}" alt="" loading="lazy" draggable="false">` : '';
+  const out = ext ? `\n          <span class="deck-ext" title="Opens on ${esc(g.where)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Opens on ${esc(g.where)}</span></span>` : '';
   const tag = g.status === 'wip' ? `${g.tag} · in development` : g.tag;
   return `      <li class="deck-item">
-        <a class="deck-card card" href="${esc(g.href)}" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>${String(i + 1).padStart(2, '0')} / ${n}</span><span>${esc(g.where)}</span></span>
+        <a class="deck-card card${ext ? ' is-ext' : ''}" href="${esc(g.href)}" draggable="false">${art}${out}
           <h2 class="deck-title">${esc(g.title)}</h2>
         </a>
         <div class="deck-info">

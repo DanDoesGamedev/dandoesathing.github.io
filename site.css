@@ -70,7 +70,3 @@ body > * { flex-shrink: 0; }
 .js .deck-item:nth-child(3) { --o: 2; --d: 2; --a: 0; }
 .js .deck-item:nth-child(4) { --o: -2; --d: 2; --a: 0; }
 .js .deck-item:nth-child(5) { --o: -1; --d: 1; --a: 0.55; }
-
-/* Long game paths: keep the card meta on one line */
-.deck-meta > span { white-space: nowrap; }
-.deck-meta > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

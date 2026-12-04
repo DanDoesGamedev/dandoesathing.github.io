@@ -63,35 +63,70 @@
 .deck-card:hover { color: var(--text); text-decoration: none; }
 .deck-card:focus-visible { outline-offset: 4px; border-radius: var(--radius-card); }
 
-/* Circuit texture inside the card, fading out toward the title */
+/* Console-style card: art fills the card, title sits on a dark fade at the bottom */
+.deck-card { position: relative; overflow: visible; justify-content: flex-end; background: linear-gradient(160deg, var(--bg-2), var(--bg)); }
+.deck-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+}
 .deck-card::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: url("/assets/circuit.svg") center / cover no-repeat;
-  opacity: 0.5;
-  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 65%);
-          mask-image: linear-gradient(200deg, #000 0%, transparent 65%);
+  background: linear-gradient(0deg, rgba(7, 11, 24, 0.92) 0%, rgba(7, 11, 24, 0.35) 45%, transparent 70%);
   pointer-events: none;
 }
-
-.deck-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--s-2);
-  font-family: var(--font-mono);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-track);
-  text-transform: uppercase;
-  color: var(--faint);
+/* "Opens on another site" badge (itch.io games) */
+.deck-ext {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(7, 11, 24, 0.7);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
 }
+.deck-ext svg { width: 15px; height: 15px; }
+
+/* Full-page backdrop: the focused game's art fades in behind the carousel (index.js builds the layers) */
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.backdrop-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 700ms var(--ease-out), transform 6s linear;
+}
+.backdrop-layer.on { opacity: 0.38; transform: scale(1); }
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--bg) 0%, rgba(7, 11, 24, 0.6) 45%, rgba(7, 11, 24, 0.4) 100%),
+    radial-gradient(120% 90% at 50% 40%, transparent 30%, var(--bg) 100%);
+}
+body.no-circuit::before { display: none; }
 
 .deck-title {
   margin: 0;
-  font-size: var(--text-3xl);
-  letter-spacing: 0.02em;
+  font-size: var(--text-2xl);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
 .deck-info p { margin: 0; }
@@ -159,7 +194,9 @@
   filter: blur(calc(var(--d) * 0.7px));   /* side cards soften with distance */
 }
 .js .deck-item:not(.is-focus) .deck-card { cursor: pointer; }
-.js .deck-card.ring-signature::before { animation: deck-fade var(--dur-slow) var(--ease-out); }
+/* Focused card: lift + glow instead of the gradient ring */
+.js .deck-card.ring-signature::before { display: none; }
+.js .deck-item.is-focus .deck-card { border-color: rgba(238, 242, 255, 0.7); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(238, 242, 255, 0.25); }
 
 /* Below: tagline for every card; full detail for the focused card only. Rapid fades. */
 .js .deck-info { padding-inline: var(--s-half); }
