@@ -30,22 +30,20 @@
     .col h2 { display: flex; justify-content: space-between; margin: 0 0 var(--s-2); font-family: var(--font-mono); font-size: var(--label-size);
       letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted); font-weight: 500; }
     .col[data-status="Meta"] h2 { color: var(--cyan); }
-    .col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+    .col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 
     .game { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-ui); }
-    .game summary { cursor: pointer; list-style: none; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s-1); }
+    .game summary { cursor: pointer; list-style: none; padding: 6px 10px; display: grid; grid-template-columns: 1fr auto; gap: var(--s-1); align-items: baseline; }
     .game summary::-webkit-details-marker { display: none; }
     .game summary:hover { background: var(--cyan-soft); }
-    .g-name { font-family: var(--font-display); font-weight: 600; font-size: var(--text-base); }
+    .g-name { font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); line-height: 1.3; }
     .g-count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); align-self: center; }
-    .g-where { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
-    .g-where.own { color: var(--muted); }
     /* Games with their own repo: orange so they stand out from hub-only ideas */
-    .game.repo .g-name, .game.repo .g-where.own { color: #fb923c; }
+    .game.repo .g-name { color: #fb923c; }
     .game.repo { border-color: rgba(251, 146, 60, 0.45); }
     .game[open] summary { border-bottom: 1px solid var(--line); }
-    .game ul { list-style: none; margin: 0; padding: 6px 0; }
-    .game li a { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 6px; padding: 5px 12px; color: var(--text); text-decoration: none; font-size: var(--text-sm); line-height: 1.35; }
+    .game ul { list-style: none; margin: 0; padding: 4px 0; }
+    .game li a { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 6px; padding: 3px 10px; color: var(--text); text-decoration: none; font-size: var(--text-xs); line-height: 1.35; }
     .game li a:hover { background: var(--cyan-soft); }
     .num { font-family: var(--font-mono); color: var(--faint); font-size: var(--text-xs); padding-top: 2px; }
     .tag { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0 4px; align-self: start; white-space: nowrap; }
@@ -123,10 +121,9 @@ function render() {
       const hit = !q || g.name.toLowerCase().includes(q) ? all : all.filter(i => i.title.toLowerCase().includes(q));
       if (!hit.length) return '';
       const key = keyOf(g); byKey.set(key, g);
-      const where = g.home === 'repo' ? `<span class="g-where own">${esc(g.repo)}</span>` : '<span class="g-where">hub idea</span>';
       const open = expanded || q || openKeys.has(key) ? ' open' : '';
       return `<li><details class="game${g.home === 'repo' ? ' repo' : ''}" data-key="${esc(key)}"${open}>
-        <summary><span class="g-name">${esc(g.name)}</span><span class="g-count">${hit.length}</span>${where}</summary>
+        <summary${g.home === 'repo' ? ` title="${esc(g.repo)}"` : ''}><span class="g-name">${esc(g.name)}</span><span class="g-count">${hit.length}</span></summary>
         <ul>${hit.map(i => issueRow(i, g.status)).join('')}</ul></details></li>`;
     }).filter(Boolean);
     return `<section class="col" data-status="${status}" aria-label="${status}">
