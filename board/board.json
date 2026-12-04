@@ -1,0 +1,1702 @@
+{
+ "updated": "2026-12-04T04:21:08.504Z",
+ "total": 175,
+ "games": [
+  {
+   "name": "Adventurer Guild Inc.",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 165,
+    "title": "[Epic] Adventurer Guild Inc.",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/165",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:09Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "Arcdrift",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 66,
+    "title": "[Epic] Arcdrift",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/66",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:17:23Z"
+   },
+   "issues": [
+    {
+     "n": 67,
+     "title": "Arcdrift: Scrap upgrades between waves",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/67",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:16Z"
+    },
+    {
+     "n": 68,
+     "title": "Arcdrift: One weapon per issue beyond the first 4",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/68",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:19Z"
+    },
+    {
+     "n": 69,
+     "title": "Arcdrift: Boss wave",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/69",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:21Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Bucko Brawl",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 169,
+    "title": "[Epic] Bucko Brawl",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/169",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:25Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "Cairnhex",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 124,
+    "title": "[Epic] Cairnhex",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/124",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:20:22Z"
+   },
+   "issues": [
+    {
+     "n": 125,
+     "title": "Cairnhex: Audit the existing Cairnhex repo for a web export",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/125",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:10Z"
+    },
+    {
+     "n": 126,
+     "title": "Cairnhex: Hex modifiers",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/126",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:13Z"
+    },
+    {
+     "n": 127,
+     "title": "Cairnhex: Match-3 resolution",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/127",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:15Z"
+    },
+    {
+     "n": 128,
+     "title": "Cairnhex: Stash between runs",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/128",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:17Z"
+    },
+    {
+     "n": 129,
+     "title": "Cairnhex: Difficulty from gear score",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/129",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:19Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Cookies",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 7,
+    "title": "[Epic] Cookies",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/7",
+    "status": "Do first",
+    "epic": true,
+    "updated": "2026-12-03T23:14:49Z"
+   },
+   "issues": [
+    {
+     "n": 8,
+     "title": "Cookies: Trap: consent banner where 'Reject' moves",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/8",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:33Z"
+    },
+    {
+     "n": 9,
+     "title": "Cookies: Trap: newsletter popup that multiplies",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/9",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:35Z"
+    },
+    {
+     "n": 10,
+     "title": "Cookies: Trap: unsubscribe flow maze",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/10",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:38Z"
+    },
+    {
+     "n": 11,
+     "title": "Cookies: Fake chatbot level",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/11",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:40Z"
+    },
+    {
+     "n": 12,
+     "title": "Cookies: Fake loading bars that lie",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/12",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:42Z"
+    },
+    {
+     "n": 13,
+     "title": "Cookies: Speedrun timer + daily seed + share your time",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/13",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:44Z"
+    },
+    {
+     "n": 14,
+     "title": "Cookies: Accessibility pass (annoying on purpose, not unusable)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/14",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:46Z"
+    }
+   ],
+   "status": "Do first"
+  },
+  {
+   "name": "Couch Warfare",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 91,
+    "title": "[Epic] Couch Warfare",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/91",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:18:42Z"
+   },
+   "issues": [
+    {
+     "n": 92,
+     "title": "Couch Warfare: Kitchen and garden maps",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/92",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:33Z"
+    },
+    {
+     "n": 93,
+     "title": "Couch Warfare: More rules (low gravity, everything bounces)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/93",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:35Z"
+    },
+    {
+     "n": 94,
+     "title": "Couch Warfare: Rules that combine",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/94",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:37Z"
+    },
+    {
+     "n": 95,
+     "title": "Couch Warfare: Online",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/95",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:39Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Dance Crew",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 173,
+    "title": "[Epic] Dance Crew",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/173",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:40Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "Deepdark Duel",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 147,
+    "title": "[Epic] Deepdark Duel",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/147",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:21:27Z"
+   },
+   "issues": [
+    {
+     "n": 148,
+     "title": "Deepdark Duel: System damage (sensors, engines)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/148",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:18Z"
+    },
+    {
+     "n": 149,
+     "title": "Deepdark Duel: Missiles with travel time",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/149",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:20Z"
+    },
+    {
+     "n": 150,
+     "title": "Deepdark Duel: Decoys",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/150",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:22Z"
+    },
+    {
+     "n": 151,
+     "title": "Deepdark Duel: Hotseat with screen-hide",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/151",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:24Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Draft Chess",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 32,
+    "title": "[Epic] Draft Chess",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/32",
+    "status": "Do first",
+    "epic": true,
+    "updated": "2026-12-03T23:15:57Z"
+   },
+   "issues": [
+    {
+     "n": 33,
+     "title": "Draft Chess: Pieces batch 1 (next 4 from the 42)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/33",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:41Z"
+    },
+    {
+     "n": 34,
+     "title": "Draft Chess: Archess units: Martyr, Imposter, Demon, Vampire, Bard",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/34",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:43Z"
+    },
+    {
+     "n": 35,
+     "title": "Draft Chess: Danger overlay (difficulty aid)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/35",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:45Z"
+    },
+    {
+     "n": 36,
+     "title": "Draft Chess: AI opponent: random legal move, then 1-ply greedy, then 2-ply",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/36",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:48Z"
+    },
+    {
+     "n": 37,
+     "title": "Draft Chess: PeerJS online match with room code",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/37",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:50Z"
+    },
+    {
+     "n": 38,
+     "title": "Draft Chess: Tarot major arcana variant (6x6, 1 of each)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/38",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:52Z"
+    },
+    {
+     "n": 39,
+     "title": "Draft Chess: Demon's mirror board (breaks everything, so last)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/39",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:54Z"
+    }
+   ],
+   "status": "Do first"
+  },
+  {
+   "name": "Escape Pods",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 170,
+    "title": "[Epic] Escape Pods",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/170",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:28Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "Eurcooptruck",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 62,
+    "title": "[Epic] Eurcooptruck",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/62",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:17:10Z"
+   },
+   "issues": [
+    {
+     "n": 63,
+     "title": "Eurcooptruck: One level per issue: levels 4-6",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/63",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:04Z"
+    },
+    {
+     "n": 64,
+     "title": "Eurcooptruck: Par time + timer",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/64",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:06Z"
+    },
+    {
+     "n": 65,
+     "title": "Eurcooptruck: Online co-op (two screens)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/65",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:08Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Exile Attributes TCG",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 119,
+    "title": "[Epic] Exile Attributes TCG",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/119",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:20:04Z"
+   },
+   "issues": [
+    {
+     "n": 120,
+     "title": "Exile Attributes TCG: Rule-changing cards",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/120",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:55Z"
+    },
+    {
+     "n": 121,
+     "title": "Exile Attributes TCG: Deck builder",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/121",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:57Z"
+    },
+    {
+     "n": 122,
+     "title": "Exile Attributes TCG: Simple AI",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/122",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:00Z"
+    },
+    {
+     "n": 123,
+     "title": "Exile Attributes TCG: Online",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/123",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:02Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Giant Lob",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 23,
+    "title": "[Epic] Giant Lob",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/23",
+    "status": "Do first",
+    "epic": true,
+    "updated": "2026-12-03T23:15:35Z"
+   },
+   "issues": [
+    {
+     "n": 24,
+     "title": "Giant Lob: One object per issue: first 6 extra objects",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/24",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:17Z"
+    },
+    {
+     "n": 25,
+     "title": "Giant Lob: Object-specific tricks (cows bounce, houses tumble)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/25",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:19Z"
+    },
+    {
+     "n": 26,
+     "title": "Giant Lob: Wind + weather rounds",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/26",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:21Z"
+    },
+    {
+     "n": 27,
+     "title": "Giant Lob: Arm control before release (the note wants full arm movement)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/27",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:23Z"
+    },
+    {
+     "n": 28,
+     "title": "Giant Lob: Daily seed leaderboard (localStorage)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/28",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:26Z"
+    },
+    {
+     "n": 29,
+     "title": "Giant Lob: Second giant throws at the first's landing spot",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/29",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:28Z"
+    },
+    {
+     "n": 30,
+     "title": "Giant Lob: Angry Birds mode: single-use objects vs a target",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/30",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:30Z"
+    },
+    {
+     "n": 31,
+     "title": "Giant Lob: Hedgehog Launch mode: upgrade shop between throws",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/31",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:33Z"
+    }
+   ],
+   "status": "Do first"
+  },
+  {
+   "name": "Gobz (Mazeing Puckman)",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 171,
+    "title": "[Epic] Gobz (Mazeing Puckman)",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/171",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:32Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "GodTanks",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 152,
+    "title": "[Epic] GodTanks",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/152",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:21:46Z"
+   },
+   "issues": [
+    {
+     "n": 153,
+     "title": "GodTanks: One god per issue beyond the first 3",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/153",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:33Z"
+    },
+    {
+     "n": 154,
+     "title": "GodTanks: Respec on loss",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/154",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:35Z"
+    },
+    {
+     "n": 155,
+     "title": "GodTanks: Bot opponent",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/155",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:37Z"
+    },
+    {
+     "n": 156,
+     "title": "GodTanks: Mech variant",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/156",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:39Z"
+    },
+    {
+     "n": 157,
+     "title": "GodTanks: More arenas",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/157",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:42Z"
+    },
+    {
+     "n": 158,
+     "title": "GodTanks: Online",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/158",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:44Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Great Train Defence",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 140,
+    "title": "[Epic] Great Train Defence",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/140",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:21:12Z"
+   },
+   "issues": [
+    {
+     "n": 141,
+     "title": "Great Train Defence: Weight vs engine power",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/141",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:58Z"
+    },
+    {
+     "n": 142,
+     "title": "Great Train Defence: Nova Drift-style inventions (Nitrous, Tungsten Brakes)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/142",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:00Z"
+    },
+    {
+     "n": 143,
+     "title": "Great Train Defence: Town stops for upgrades",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/143",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:03Z"
+    },
+    {
+     "n": 144,
+     "title": "Great Train Defence: Wild West skin",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/144",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:05Z"
+    },
+    {
+     "n": 145,
+     "title": "Great Train Defence: Hex Defence mode: draw hex track tiles between rounds",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/145",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:07Z"
+    },
+    {
+     "n": 146,
+     "title": "Great Train Defence: Tower Commander: 2p tower offence",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/146",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:09Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Gunfights in XCOM Spaces",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 114,
+    "title": "[Epic] Gunfights in XCOM Spaces",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/114",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:19:49Z"
+   },
+   "issues": [
+    {
+     "n": 115,
+     "title": "Gunfights in XCOM Spaces: Squads of 3",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/115",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:40Z"
+    },
+    {
+     "n": 116,
+     "title": "Gunfights in XCOM Spaces: Grenades and travel time",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/116",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:42Z"
+    },
+    {
+     "n": 117,
+     "title": "Gunfights in XCOM Spaces: Full-match replay export",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/117",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:45Z"
+    },
+    {
+     "n": 118,
+     "title": "Gunfights in XCOM Spaces: Puzzle mode vs scripted AI",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/118",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:47Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Hub (site work)",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": null,
+   "issues": [
+    {
+     "n": 175,
+     "title": "Carousel: fade in game art behind the cards",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/175",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:22:44Z"
+    },
+    {
+     "n": 176,
+     "title": "Carousel style is too techy for games",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/176",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:22:47Z"
+    },
+    {
+     "n": 177,
+     "title": "Mark itch.io cards as external links",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/177",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:22:49Z"
+    },
+    {
+     "n": 178,
+     "title": "Arrow keys can't reach the HOME button",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/178",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:22:51Z"
+    },
+    {
+     "n": 179,
+     "title": "Check Debugger (Godot 4.6) web export on Pages",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/179",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:22:53Z"
+    },
+    {
+     "n": 180,
+     "title": "Check Chonky Bird still runs",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/180",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:22:55Z"
+    },
+    {
+     "n": 181,
+     "title": "Find this week's github.io game list",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/181",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:22:57Z"
+    }
+   ],
+   "status": "Unsorted"
+  },
+  {
+   "name": "Ideas not worth a web build yet",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": null,
+   "issues": [
+    {
+     "n": 174,
+     "title": "[Parked] Ideas not worth a web build yet",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/174",
+     "status": "Parked",
+     "epic": false,
+     "updated": "2026-12-03T23:22:42Z"
+    }
+   ],
+   "status": "Parked"
+  },
+  {
+   "name": "Instaroyale",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 168,
+    "title": "[Epic] Instaroyale",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/168",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:21Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "KiLLBOB",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 40,
+    "title": "[Epic] KiLLBOB",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/40",
+    "status": "Do first",
+    "epic": true,
+    "updated": "2026-12-03T23:16:16Z"
+   },
+   "issues": [
+    {
+     "n": 41,
+     "title": "KiLLBOB: Bob unlocks rope-swing",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/41",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:03Z"
+    },
+    {
+     "n": 42,
+     "title": "KiLLBOB: Bob unlocks smash",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/42",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:05Z"
+    },
+    {
+     "n": 43,
+     "title": "KiLLBOB: Bob unlocks double jump",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/43",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:07Z"
+    },
+    {
+     "n": 44,
+     "title": "KiLLBOB: Visible Bob stats panel",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/44",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:10Z"
+    },
+    {
+     "n": 45,
+     "title": "KiLLBOB: Level editor",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/45",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:12Z"
+    },
+    {
+     "n": 46,
+     "title": "KiLLBOB: 2p: human Bob vs human god over PeerJS",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/46",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:14Z"
+    }
+   ],
+   "status": "Do first"
+  },
+  {
+   "name": "Kitten Bubble Rescue",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 172,
+    "title": "[Epic] Kitten Bubble Rescue",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/172",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:36Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "Knightball",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 166,
+    "title": "[Epic] Knightball",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/166",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:13Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "Lords of Vampyr",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 84,
+    "title": "[Epic] Lords of Vampyr",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/84",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:18:27Z"
+   },
+   "issues": [
+    {
+     "n": 85,
+     "title": "Lords of Vampyr: Phone-controller shell + test mini-game (everyone taps, fastest wins)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/85",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:13Z"
+    },
+    {
+     "n": 86,
+     "title": "Lords of Vampyr: Rejoin after a phone sleeps",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/86",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:15Z"
+    },
+    {
+     "n": 87,
+     "title": "Lords of Vampyr: Wealth/crops/population economy",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/87",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:17Z"
+    },
+    {
+     "n": 88,
+     "title": "Lords of Vampyr: Vampire-only cards (mesmerise, turn)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/88",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:19Z"
+    },
+    {
+     "n": 89,
+     "title": "Lords of Vampyr: Mason/familiar roles (False Hydra notes)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/89",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:22Z"
+    },
+    {
+     "n": 90,
+     "title": "Lords of Vampyr: Solo mode: generated villagers with opinions (False Hydra)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/90",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:24Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Mage Pool",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 47,
+    "title": "[Epic] Mage Pool",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/47",
+    "status": "Do first",
+    "epic": true,
+    "updated": "2026-12-03T23:16:34Z"
+   },
+   "issues": [
+    {
+     "n": 48,
+     "title": "Mage Pool: Spell table to 15 cards",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/48",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:22Z"
+    },
+    {
+     "n": 49,
+     "title": "Mage Pool: Deckbuilding between frames",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/49",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:25Z"
+    },
+    {
+     "n": 50,
+     "title": "Mage Pool: PeerJS with hidden picks",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/50",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:27Z"
+    },
+    {
+     "n": 51,
+     "title": "Mage Pool: Table surfaces left by spells (slick, sticky)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/51",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:29Z"
+    },
+    {
+     "n": 52,
+     "title": "Mage Pool: About box crediting /u/Ninwa",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/52",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:31Z"
+    }
+   ],
+   "status": "Do first"
+  },
+  {
+   "name": "Mage Resource Puzzlelunky",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 80,
+    "title": "[Epic] Mage Resource Puzzlelunky",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/80",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:18:06Z"
+   },
+   "issues": [
+    {
+     "n": 81,
+     "title": "Mage Resource Puzzlelunky: One stone per issue beyond the first 4",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/81",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:00Z"
+    },
+    {
+     "n": 82,
+     "title": "Mage Resource Puzzlelunky: Secret rooms",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/82",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:02Z"
+    },
+    {
+     "n": 83,
+     "title": "Mage Resource Puzzlelunky: Daily seed",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/83",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:04Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "MechaWar",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 164,
+    "title": "[Epic] MechaWar",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/164",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:05Z"
+   },
+   "issues": [],
+   "status": "Later"
+  },
+  {
+   "name": "Minemages",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 70,
+    "title": "[Epic] Minemages",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/70",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:17:36Z"
+   },
+   "issues": [
+    {
+     "n": 71,
+     "title": "Minemages: Shop between levels",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/71",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:29Z"
+    },
+    {
+     "n": 72,
+     "title": "Minemages: Golem automation",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/72",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:31Z"
+    },
+    {
+     "n": 73,
+     "title": "Minemages: One item type per issue",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/73",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:34Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Mooks",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 96,
+    "title": "[Epic] Mooks",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/96",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:18:59Z"
+   },
+   "issues": [
+    {
+     "n": 97,
+     "title": "Mooks: Extract Tumbits terrain mask as a shared module",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/97",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:48Z"
+    },
+    {
+     "n": 98,
+     "title": "Mooks: Spells as weapons (fireball arc, teleport)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/98",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:50Z"
+    },
+    {
+     "n": 99,
+     "title": "Mooks: Specialist classes",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/99",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:52Z"
+    },
+    {
+     "n": 100,
+     "title": "Mooks: Map generator",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/100",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:54Z"
+    },
+    {
+     "n": 101,
+     "title": "Mooks: PeerJS turn sync",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/101",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:18:57Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Order's Up",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 107,
+    "title": "[Epic] Order's Up",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/107",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:19:34Z"
+   },
+   "issues": [
+    {
+     "n": 108,
+     "title": "Order's Up: Combos and tips",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/108",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:20Z"
+    },
+    {
+     "n": 109,
+     "title": "Order's Up: Co-op second chef",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/109",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:23Z"
+    },
+    {
+     "n": 110,
+     "title": "Order's Up: Daily menu seed",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/110",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:25Z"
+    },
+    {
+     "n": 111,
+     "title": "Order's Up: Overbaked mode: 3 stations, carrying, one judge who steals",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/111",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:27Z"
+    },
+    {
+     "n": 112,
+     "title": "Order's Up: Overbaked: signature/technical rounds",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/112",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:29Z"
+    },
+    {
+     "n": 113,
+     "title": "Order's Up: Hydra Kitchen meta",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/113",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:32Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Pawnbuilder",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 15,
+    "title": "[Epic] Pawnbuilder",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/15",
+    "status": "Do first",
+    "epic": true,
+    "updated": "2026-12-03T23:15:11Z"
+   },
+   "issues": [
+    {
+     "n": 16,
+     "title": "Pawnbuilder: Card mods: Light, Heavy, Echo, Shatter (Qicotta)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/16",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:55Z"
+    },
+    {
+     "n": 17,
+     "title": "Pawnbuilder: Initiative bar (Qicotta energy rule)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/17",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:57Z"
+    },
+    {
+     "n": 18,
+     "title": "Pawnbuilder: Peasant/Noble alternative character",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/18",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:14:59Z"
+    },
+    {
+     "n": 19,
+     "title": "Pawnbuilder: Dicebuilder character: dice pool, draw 3, choose which to roll, burned dice",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/19",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:02Z"
+    },
+    {
+     "n": 20,
+     "title": "Pawnbuilder: One enemy piece per issue: first 3 extra enemies",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/20",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:04Z"
+    },
+    {
+     "n": 21,
+     "title": "Pawnbuilder: Slay the Spire-style map between rooms",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/21",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:06Z"
+    },
+    {
+     "n": 22,
+     "title": "Pawnbuilder: Shop and remove-a-card",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/22",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:15:08Z"
+    }
+   ],
+   "status": "Do first"
+  },
+  {
+   "name": "Puzzle Clash",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 102,
+    "title": "[Epic] Puzzle Clash",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/102",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:19:14Z"
+   },
+   "issues": [
+    {
+     "n": 103,
+     "title": "Puzzle Clash: Special pieces (bridge, wall)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/103",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:05Z"
+    },
+    {
+     "n": 104,
+     "title": "Puzzle Clash: Simple AI",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/104",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:08Z"
+    },
+    {
+     "n": 105,
+     "title": "Puzzle Clash: Glowing outline art",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/105",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:10Z"
+    },
+    {
+     "n": 106,
+     "title": "Puzzle Clash: Online",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/106",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:19:12Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Rune the Day",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 130,
+    "title": "[Epic] Rune the Day",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/130",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:20:37Z"
+   },
+   "issues": [
+    {
+     "n": 131,
+     "title": "Rune the Day: Character decks",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/131",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:28Z"
+    },
+    {
+     "n": 132,
+     "title": "Rune the Day: Nova Drift-style card upgrades",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/132",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:30Z"
+    },
+    {
+     "n": 133,
+     "title": "Rune the Day: Collector mode (heroes as cards)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/133",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:32Z"
+    },
+    {
+     "n": 134,
+     "title": "Rune the Day: 5x5 multi-hero (Caguard)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/134",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:34Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Spidooder",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 53,
+    "title": "[Epic] Spidooder",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/53",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:16:57Z"
+   },
+   "issues": [
+    {
+     "n": 54,
+     "title": "Spidooder: Audit the existing Spidooder repo: what's reusable for web",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/54",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:40Z"
+    },
+    {
+     "n": 55,
+     "title": "Spidooder: Legs 5 to 8",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/55",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:42Z"
+    },
+    {
+     "n": 56,
+     "title": "Spidooder: Customisable leg ownership",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/56",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:44Z"
+    },
+    {
+     "n": 57,
+     "title": "Spidooder: Hazards (one per issue)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/57",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:46Z"
+    },
+    {
+     "n": 58,
+     "title": "Spidooder: Checkpoint webs",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/58",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:48Z"
+    },
+    {
+     "n": 59,
+     "title": "Spidooder: FallF4 mode: wobbly blobs, grab + throw teammates, shared finish",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/59",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:51Z"
+    },
+    {
+     "n": 60,
+     "title": "Spidooder: FallF4: course with 3 gaps that need a throw",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/60",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:53Z"
+    },
+    {
+     "n": 61,
+     "title": "Spidooder: Online co-op",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/61",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:16:55Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "The Friendly Reaper",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 135,
+    "title": "[Epic] The Friendly Reaper",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/135",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:20:52Z"
+   },
+   "issues": [
+    {
+     "n": 136,
+     "title": "The Friendly Reaper: Threats that need two actions",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/136",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:43Z"
+    },
+    {
+     "n": 137,
+     "title": "The Friendly Reaper: Kid moods (runs, stops for ice cream)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/137",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:45Z"
+    },
+    {
+     "n": 138,
+     "title": "The Friendly Reaper: Shinigami powers",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/138",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:47Z"
+    },
+    {
+     "n": 139,
+     "title": "The Friendly Reaper: Daily seed",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/139",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:20:50Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "The Tunnels",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 159,
+    "title": "[Epic] The Tunnels",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/159",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:22:01Z"
+   },
+   "issues": [
+    {
+     "n": 160,
+     "title": "The Tunnels: Creature combos (non-conflicting traits)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/160",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:52Z"
+    },
+    {
+     "n": 161,
+     "title": "The Tunnels: Sprint/push/throw",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/161",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:54Z"
+    },
+    {
+     "n": 162,
+     "title": "The Tunnels: Noise trails",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/162",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:57Z"
+    },
+    {
+     "n": 163,
+     "title": "The Tunnels: Procedural corridors",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/163",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:21:59Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Triple Triad Autobattler",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 74,
+    "title": "[Epic] Triple Triad Autobattler",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/74",
+    "status": "Next",
+    "epic": true,
+    "updated": "2026-12-03T23:17:53Z"
+   },
+   "issues": [
+    {
+     "n": 75,
+     "title": "Triple Triad Autobattler: Mage cards and rituals",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/75",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:42Z"
+    },
+    {
+     "n": 76,
+     "title": "Triple Triad Autobattler: Etiquette (4th type)",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/76",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:44Z"
+    },
+    {
+     "n": 77,
+     "title": "Triple Triad Autobattler: Vault cards",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/77",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:46Z"
+    },
+    {
+     "n": 78,
+     "title": "Triple Triad Autobattler: Online via PeerJS",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/78",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:49Z"
+    },
+    {
+     "n": 79,
+     "title": "Triple Triad Autobattler: Warwulf stances/bonds as an advanced ruleset",
+     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/79",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:17:51Z"
+    }
+   ],
+   "status": "Next"
+  },
+  {
+   "name": "Wendigo",
+   "repo": "dandoesgamedev.github.io",
+   "home": "hub",
+   "epic": {
+    "n": 167,
+    "title": "[Epic] Wendigo",
+    "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/167",
+    "status": "Later",
+    "epic": true,
+    "updated": "2026-12-03T23:22:17Z"
+   },
+   "issues": [],
+   "status": "Later"
+  }
+ ]
+}

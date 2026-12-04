@@ -1,0 +1,46 @@
+name: Sync board
+
+# Rebuilds board/board.json (the /board/ page's data) from open issues
+# in the hub and every public DanDoesGamedev repo.
+
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+  issues:
+    types: [opened, closed, reopened, edited, labeled, unlabeled, transferred, deleted]
+  push:
+    branches: [main]
+    paths: [.github/scripts/build-board.mjs]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-board
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build board.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/build-board.mjs
+      - name: Commit board update
+        run: |
+          git add board/board.json
+          if git diff --cached --quiet -I '"updated"'; then
+            echo "Board is up to date."
+            exit 0
+          fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Sync issue board"
+          git pull --rebase
+          git push

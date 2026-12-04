@@ -34,6 +34,16 @@ The old `/bullet-in-the-dark/` and `/tumbits/` paths redirect to the new ones.
 
 Cards sit between `<!-- games:start -->` and `<!-- games:end -->` in `index.html`; don't hand-edit inside those markers. `ddgd.json` with `"status": "hidden"` keeps a repo off the page.
 
-## Issues
+## Issues and board
 
-Game ideas not yet started live here as issues, labelled `Game: <name>`. When a game gets its own repo, transfer its issues there.
+Game ideas not yet started live here as issues: one **Epic** per game plus feature issues, labelled `Game: <name>` and `Status: Do first | Next | Later | Parked` (templates in `.github/ISSUE_TEMPLATE/`, same shape as DDGD.io's).
+
+When a game gets its own repo, move its issues there (recreate + close here with a "Moved to" link; GitHub's transfer is GraphQL-only).
+
+**Board:** https://dandoesgamedev.github.io/board/ shows every open issue, from here and from every game repo, in status columns grouped by game.
+
+| File | Role |
+|---|---|
+| `.github/workflows/sync-board.yml` | Hourly, on hub issue changes, and on demand: rebuilds `board/board.json` |
+| `.github/scripts/build-board.mjs` | Reads open issues from the hub + every public game repo |
+| `board/index.html` | The board page (reads `board.json`) |

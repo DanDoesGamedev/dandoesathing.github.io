@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <meta name="robots" content="noindex">
+  <title>Board · Dan Does Gamedev</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .board-wrap { box-sizing: border-box; width: 100%; max-width: 1600px; margin: 0 auto; padding: var(--s-4) var(--gutter) var(--s-6); }
+    .board-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin-bottom: var(--s-3); }
+    .board-head h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-3xl); letter-spacing: 0.02em; }
+    .board-meta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); }
+    .board-tools { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-bottom: var(--s-3); }
+    .board-tools input, .board-tools button {
+      font: inherit; font-size: var(--text-sm); color: var(--text); background: var(--bg-2);
+      border: 1px solid var(--line); border-radius: var(--radius-ui); padding: 10px 12px; min-height: 44px; box-sizing: border-box;
+    }
+    .board-tools input { flex: 1 1 260px; max-width: 420px; }
+    .board-tools button { cursor: pointer; font-family: var(--font-mono); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; }
+    .board-tools button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .cols { display: grid; grid-template-columns: repeat(5, minmax(240px, 1fr)); gap: var(--s-2); overflow-x: auto; align-items: start; }
+    .col { border-top: 2px solid var(--line-strong); padding-top: var(--s-1); min-width: 0; }
+    .col[data-status="Do first"] { border-top-color: var(--cyan); }
+    .col h2 { display: flex; justify-content: space-between; margin: 0 0 var(--s-2); font-family: var(--font-mono); font-size: var(--label-size);
+      letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    .col[data-status="Do first"] h2 { color: var(--cyan); }
+    .col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+
+    .game { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-ui); }
+    .game summary { cursor: pointer; list-style: none; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s-1); }
+    .game summary::-webkit-details-marker { display: none; }
+    .game summary:hover { background: var(--cyan-soft); }
+    .g-name { font-family: var(--font-display); font-weight: 600; font-size: var(--text-base); }
+    .g-count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); align-self: center; }
+    .g-where { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--faint); }
+    .g-where.own { color: var(--muted); }
+    .game[open] summary { border-bottom: 1px solid var(--line); }
+    .game ul { list-style: none; margin: 0; padding: 6px 0; }
+    .game li a { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 6px; padding: 5px 12px; color: var(--text); text-decoration: none; font-size: var(--text-sm); line-height: 1.35; }
+    .game li a:hover { background: var(--cyan-soft); }
+    .num { font-family: var(--font-mono); color: var(--faint); font-size: var(--text-xs); padding-top: 2px; }
+    .tag { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0 4px; align-self: start; white-space: nowrap; }
+    .tag.do { color: var(--cyan); border-color: var(--cyan); }
+    .epic a { color: var(--cyan); }
+    .empty { color: var(--faint); font-size: var(--text-sm); padding: var(--s-1) 0; }
+    .board-note { margin-top: var(--s-4); color: var(--faint); font-size: var(--text-xs); font-family: var(--font-mono); }
+    @media (max-width: 720px) { .cols { grid-template-columns: repeat(5, 82vw); scroll-snap-type: x mandatory; } .col { scroll-snap-align: start; } }
+  </style>
+</head>
+
+<body class="circuit-bg">
+<header class="gd-top">
+  <nav class="gd-bar" aria-label="Site">
+    <a class="gd-home" href="/">GAMES</a>
+    <div class="gd-fill" aria-hidden="true"></div>
+  </nav>
+</header>
+
+<main class="board-wrap">
+  <div class="board-head">
+    <h1>Board</h1>
+    <p class="board-meta" id="meta">Loading…</p>
+  </div>
+  <div class="board-tools">
+    <input id="q" type="search" placeholder="Filter games and issues" aria-label="Filter games and issues">
+    <button id="expand" type="button" aria-pressed="false">Expand all</button>
+    <button id="own" type="button" aria-pressed="false">Own repos only</button>
+  </div>
+  <div class="cols" id="cols"></div>
+  <p class="board-note">Column = the game's epic status label. Rebuilt hourly and on hub issue changes by the Sync board workflow.</p>
+</main>
+
+<footer class="gd-footer"></footer>
+
+<script type="module">
+const COLS = ['Do first', 'Next', 'Later', 'Parked', 'Unsorted'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ago = iso => { const h = Math.round((Date.now() - Date.parse(iso)) / 36e5); return h < 1 ? 'under an hour ago' : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`; };
+let data, expanded = false, ownOnly = false;
+
+const issueRow = (i, gameStatus) => {
+  const tag = i.status && i.status !== gameStatus ? `<span class="tag${i.status === 'Do first' ? ' do' : ''}">${esc(i.status)}</span>` : '<span></span>';
+  return `<li${i.epic ? ' class="epic"' : ''}><a href="${esc(i.url)}"><span class="num">#${i.n}</span><span>${esc(i.title)}</span>${tag}</a></li>`;
+};
+
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  const html = COLS.map(status => {
+    const games = data.games.filter(g => g.status === status && (!ownOnly || g.home === 'repo')).map(g => {
+      const all = [g.epic, ...g.issues].filter(Boolean);
+      const hit = !q || g.name.toLowerCase().includes(q) ? all : all.filter(i => i.title.toLowerCase().includes(q));
+      if (!hit.length) return '';
+      const where = g.home === 'repo' ? `<span class="g-where own">${esc(g.repo)}</span>` : '<span class="g-where">hub idea</span>';
+      return `<li><details class="game"${expanded || q ? ' open' : ''}>
+        <summary><span class="g-name">${esc(g.name)}</span><span class="g-count">${hit.length}</span>${where}</summary>
+        <ul>${hit.map(i => issueRow(i, g.status)).join('')}</ul></details></li>`;
+    }).filter(Boolean);
+    return `<section class="col" data-status="${status}" aria-label="${status}">
+      <h2><span>${status}</span><span>${games.length}</span></h2>
+      ${games.length ? `<ol>${games.join('')}</ol>` : '<p class="empty">Nothing here.</p>'}</section>`;
+  }).join('');
+  $('#cols').innerHTML = html;
+}
+
+try {
+  data = await fetch('board.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  $('#meta').textContent = `${data.total} open issues · ${data.games.length} games · built ${ago(data.updated)}`;
+  render();
+} catch (e) {
+  $('#meta').textContent = `Couldn't load board.json (${e.message}). Run the "Sync board" workflow once.`;
+}
+$('#q').addEventListener('input', render);
+for (const [id, set] of [['#expand', v => expanded = v], ['#own', v => ownOnly = v]]) {
+  $(id).addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); set(on); render(); });
+}
+</script>
+</body>
+</html>
