@@ -44,6 +44,6 @@ When a game gets its own repo, move its issues there (recreate + close here with
 
 | File | Role |
 |---|---|
-| `.github/workflows/sync-board.yml` | Hourly, on hub issue changes, and on demand: rebuilds `board/board.json` |
+| `.github/workflows/sync-board.yml` | Every 15 min, on hub issue changes, and on demand: rebuilds `board/board.json` |
 | `.github/scripts/build-board.mjs` | Reads open issues from the hub + every public game repo |
 | `board/index.html` | The board page (reads `board.json`) |
