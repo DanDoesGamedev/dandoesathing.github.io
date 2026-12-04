@@ -1,7 +1,292 @@
 {
- "updated": "2026-12-04T04:21:08.504Z",
- "total": 175,
+ "updated": "2026-12-04T04:21:31.807Z",
+ "total": 205,
  "games": [
+  {
+   "name": "Bullet In The Dark",
+   "repo": "bladeinthedark.io",
+   "home": "repo",
+   "epic": null,
+   "issues": [
+    {
+     "n": 1,
+     "title": "mode differences from Hidden in Plain Sight",
+     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/1",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:06Z"
+    },
+    {
+     "n": 2,
+     "title": "proposed game modes (symmetric + asymmetric)",
+     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/2",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:14Z"
+    },
+    {
+     "n": 3,
+     "title": "Mode: Ninbushi (samurai vs ninja)",
+     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/3",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:21Z"
+    },
+    {
+     "n": 4,
+     "title": "Mode: Vampyr Imposter",
+     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/4",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:23Z"
+    },
+    {
+     "n": 5,
+     "title": "Mode: Pandora Agency (spies vs mercs)",
+     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/5",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:25Z"
+    },
+    {
+     "n": 6,
+     "title": "Hunt mode needs rethinking",
+     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/6",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:27Z"
+    },
+    {
+     "n": 7,
+     "title": "Mobile controls",
+     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/7",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:29Z"
+    }
+   ],
+   "status": "Unsorted"
+  },
+  {
+   "name": "godot-offscreen-indicator-manager",
+   "repo": "godot-offscreen-indicator-manager",
+   "home": "repo",
+   "epic": null,
+   "issues": [
+    {
+     "n": 1,
+     "title": "Demo Project",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/1",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T21:58:57Z"
+    },
+    {
+     "n": 2,
+     "title": "Commenting Tidy-Up",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/2",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T21:59:03Z"
+    },
+    {
+     "n": 3,
+     "title": "revised player node setup",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/3",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:02:53Z"
+    },
+    {
+     "n": 5,
+     "title": "fix sprite texture resource path incorrect",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/5",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:03:01Z"
+    },
+    {
+     "n": 6,
+     "title": "error handling for deactivated indicator record",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/6",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:02:40Z"
+    },
+    {
+     "n": 7,
+     "title": "visibility property hardcode",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/7",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:06:17Z"
+    },
+    {
+     "n": 8,
+     "title": "Refactor get_center() method",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/8",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:07:46Z"
+    },
+    {
+     "n": 9,
+     "title": "performance review",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/9",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:09:07Z"
+    },
+    {
+     "n": 10,
+     "title": "unit testing",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/10",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:10:05Z"
+    },
+    {
+     "n": 11,
+     "title": "Camera Node Setup",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/11",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:13:30Z"
+    },
+    {
+     "n": 12,
+     "title": "Define custom indicators",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/12",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:16:49Z"
+    },
+    {
+     "n": 13,
+     "title": "Indicator Texture Change updating",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/13",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:22:34Z"
+    },
+    {
+     "n": 14,
+     "title": "Indicator magnitude/intensity with distance",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/14",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:22:57Z"
+    },
+    {
+     "n": 15,
+     "title": "Release Draft",
+     "url": "https://github.com/DanDoesGamedev/godot-offscreen-indicator-manager/issues/15",
+     "status": null,
+     "epic": false,
+     "updated": "2022-11-21T22:23:05Z"
+    }
+   ],
+   "status": "Unsorted"
+  },
+  {
+   "name": "Godot-Prototyping-Framework",
+   "repo": "Godot-Prototyping-Framework",
+   "home": "repo",
+   "epic": null,
+   "issues": [
+    {
+     "n": 1,
+     "title": "Core Module TODO Tracker",
+     "url": "https://github.com/DanDoesGamedev/Godot-Prototyping-Framework/issues/1",
+     "status": null,
+     "epic": false,
+     "updated": "2024-08-06T16:09:08Z"
+    },
+    {
+     "n": 4,
+     "title": "Logger Refactor & Enhancement Roadmap",
+     "url": "https://github.com/DanDoesGamedev/Godot-Prototyping-Framework/issues/4",
+     "status": null,
+     "epic": false,
+     "updated": "2025-05-17T17:55:24Z"
+    },
+    {
+     "n": 7,
+     "title": "GPF Database Editor Plugin",
+     "url": "https://github.com/DanDoesGamedev/Godot-Prototyping-Framework/issues/7",
+     "status": null,
+     "epic": false,
+     "updated": "2025-08-11T21:47:45Z"
+    },
+    {
+     "n": 8,
+     "title": "GPF Database System Improvements",
+     "url": "https://github.com/DanDoesGamedev/Godot-Prototyping-Framework/issues/8",
+     "status": null,
+     "epic": false,
+     "updated": "2025-07-14T21:55:26Z"
+    }
+   ],
+   "status": "Unsorted"
+  },
+  {
+   "name": "godot-stat-manager",
+   "repo": "godot-stat-manager",
+   "home": "repo",
+   "epic": null,
+   "issues": [
+    {
+     "n": 1,
+     "title": "Planned Feature Tracker",
+     "url": "https://github.com/DanDoesGamedev/godot-stat-manager/issues/1",
+     "status": null,
+     "epic": false,
+     "updated": "2024-04-29T18:28:32Z"
+    },
+    {
+     "n": 2,
+     "title": "Investigate alternate expiry handling options",
+     "url": "https://github.com/DanDoesGamedev/godot-stat-manager/issues/2",
+     "status": null,
+     "epic": false,
+     "updated": "2024-04-29T18:21:59Z"
+    }
+   ],
+   "status": "Unsorted"
+  },
+  {
+   "name": "Tumbits",
+   "repo": "tumbits.io",
+   "home": "repo",
+   "epic": null,
+   "issues": [
+    {
+     "n": 1,
+     "title": "Mobile controls are view-restricted",
+     "url": "https://github.com/DanDoesGamedev/tumbits.io/issues/1",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:32Z"
+    },
+    {
+     "n": 2,
+     "title": "Mode: Competing Lemmings (2p shared level)",
+     "url": "https://github.com/DanDoesGamedev/tumbits.io/issues/2",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:34Z"
+    },
+    {
+     "n": 3,
+     "title": "Share terrain mask code with Mooks",
+     "url": "https://github.com/DanDoesGamedev/tumbits.io/issues/3",
+     "status": null,
+     "epic": false,
+     "updated": "2026-12-03T23:23:36Z"
+    }
+   ],
+   "status": "Unsorted"
+  },
   {
    "name": "Adventurer Guild Inc.",
    "repo": "dandoesgamedev.github.io",
