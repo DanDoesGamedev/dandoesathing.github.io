@@ -5,7 +5,21 @@
     "detail": "Triple Triad-style card battle at a noble ball. Charm, deceive and intimidate to control the party.",
     "version": "1.0",
     "url": "https://dandoesathing.itch.io/masquercarde",
-    "order": 50
+    "order": 50,
+    "support": {
+      "mobile": {
+        "status": "partial",
+        "note": "No official mobile support. Works in some browsers and on some devices via itch.io."
+      },
+      "browser": {
+        "status": "yes",
+        "note": "Playable in your browser on itch.io."
+      },
+      "download": {
+        "status": "yes",
+        "note": "Downloadable. Windows only."
+      }
+    }
   },
   {
     "title": "The Great Train Defence",
@@ -13,7 +27,21 @@
     "detail": "What if tower defence, but train? Build towers on carriages and drive them where they're needed.",
     "version": "1.0",
     "url": "https://dandoesathing.itch.io/the-great-train-defence",
-    "order": 60
+    "order": 60,
+    "support": {
+      "mobile": {
+        "status": "no",
+        "note": "No mobile support."
+      },
+      "browser": {
+        "status": "no",
+        "note": "Not playable in the browser."
+      },
+      "download": {
+        "status": "yes",
+        "note": "Download only. Windows only."
+      }
+    }
   },
   {
     "title": "Gobz",
@@ -21,6 +49,20 @@
     "detail": "Grab every gem before the timer runs out. New random map every run.",
     "version": "1.0",
     "url": "https://dandoesathing.itch.io/gobz-ogam",
-    "order": 70
+    "order": 70,
+    "support": {
+      "mobile": {
+        "status": "no",
+        "note": "No mobile support."
+      },
+      "browser": {
+        "status": "yes",
+        "note": "Playable in your browser on itch.io."
+      },
+      "download": {
+        "status": "yes",
+        "note": "Downloadable. Windows only."
+      }
+    }
   }
 ]
