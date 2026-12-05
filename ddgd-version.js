@@ -4,6 +4,8 @@
 // Clear of a fixed element:     :root { --ddgd-version-bottom: 40px; }
 // Clear of a bottom bar:        <div id="hud" data-ddgd-bottom-bar> (tracks its height)
 (async () => {
+  if (document.getElementById('ddgd-version') || window.__ddgdVersion) return; // script tag included twice: one badge only
+  window.__ddgdVersion = true;
   try {
     const res = await fetch(new URL('ddgd.json', document.baseURI), { cache: 'no-cache' });
     if (!res.ok) return;
