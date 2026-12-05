@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:24:10.823Z",
+ "updated": "2026-12-05T13:24:35.403Z",
  "total": 291,
  "games": [
   {
@@ -2439,12 +2439,12 @@
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/124",
     "status": "Planned",
     "epic": true,
-    "updated": "2026-12-04T21:14:13Z",
+    "updated": "2026-12-05T13:24:22Z",
     "repo": "dandoesgamedev.github.io",
     "labels": [
      "Epic"
     ],
-    "body": "## Pitch\nSwipe and the hex board slides under your hero. Blocked slides become attacks, new hexes bring enemies and loot, and you keep one item when you die.\n\n> Existing repo: `DanDoesGamedev/Cairnhex`. Check it before starting.\n\n| Status | Size | Players | Based on |\n|---|---|---|---|\n| Planned | weekend | solo | Relics of the Fallen, 2048, Halls of Torment |\n\n## Call\nThe 2026 note asks 200 questions; the MVP answer is slide + bump only. Existing repo: DanDoesGamedev/Cairnhex.\n\n## MVP\n- [ ] Hex grid, 6 slide directions, hero centred\n- [ ] Bump combat, 3 enemy types\n- [ ] Visible incoming hex queue\n- [ ] Death screen: keep 1 item\n\n**Stack:** Godot web or vanilla JS\n\n## Merged in\n- Rune the Day (#130): its card-upgrade idea carried over as #132. Conflicting ideas dropped; Cairnhex wins.\n\n## Feature issues\n- [ ] #125\n- [ ] #126\n- [ ] #127\n- [ ] #128\n- [ ] #129\n- [ ] #132\n\n## Kill if\nThe …"
+    "body": "## Pitch\nSwipe and the hex board slides under your hero. Blocked slides become attacks, new hexes bring enemies and loot, and you keep one item when you die.\n\n> Existing repo: `DanDoesGamedev/Cairnhex`. Check it before starting.\n\n| Status | Size | Players | Based on |\n|---|---|---|---|\n| Planned | weekend | solo | Relics of the Fallen, 2048, Halls of Torment |\n\n## Call\nThe 2026 note asks 200 questions; the MVP answer is slide + bump only. Existing repo: DanDoesGamedev/Cairnhex.\n\n## MVP\n- [ ] Hex grid, 6 slide directions, hero centred\n- [ ] Bump combat, 3 enemy types\n- [ ] Visible incoming hex queue\n- [ ] Death screen: keep 1 item\n\n**Stack:** Godot 4 **GDScript only** (decided 5 Dec 2026). The repo is C# (Godot 4.6 Mono), which cannot export to web; port the grid + movement code (~337 lines) and drop the empty C# scaffolds. See #125.\n\n## Merged in\n- Rune the Day (#130): its card-upgrade …"
    },
    "issues": [
     {
@@ -4020,12 +4020,12 @@
     "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/53",
     "status": "Planned",
     "epic": true,
-    "updated": "2026-12-04T21:14:10Z",
+    "updated": "2026-12-05T13:24:21Z",
     "repo": "dandoesgamedev.github.io",
     "labels": [
      "Epic"
     ],
-    "body": "## Pitch\nA goofy spider flails through hazards. Legs stick to surfaces; each player owns different legs. FallF4 is a second mode on the same physics.\n\n> Existing repo: `DanDoesGamedev/Spidooder`. Check it before starting.\n\n| Status | Size | Players | Based on |\n|---|---|---|---|\n| Planned | weekend+ | co-op 2-4 (each player owns legs) | Mount Your Friends, QWOP, Fall Guys |\n\n## Merged in\n- FallF4 / AltGuys (same floppy-physics problem: grab and throw your mates, nobody wins unless everyone does)\n\n## Call\nFunniest idea here and the hardest to get right. FallF4 and Spidooder share the physics problem, so build it once. Existing repo: DanDoesGamedev/Spidooder (Feb 2025): check it first.\n\n## MVP\n- [ ] One cavern, body + 4 legs (not 8)\n- [ ] Legs stick unless a key is held\n- [ ] 2 players one keyboard, 2 legs each\n\n**Stack:** Canvas 2D + Matter.js, or Godot web (physics joints)\n\n## Feature …"
+    "body": "## Pitch\nA goofy spider flails through hazards. Legs stick to surfaces; each player owns different legs. FallF4 is a second mode on the same physics.\n\n> Existing repo: `DanDoesGamedev/Spidooder`. Check it before starting.\n\n| Status | Size | Players | Based on |\n|---|---|---|---|\n| Planned | weekend+ | co-op 2-4 (each player owns legs) | Mount Your Friends, QWOP, Fall Guys |\n\n## Merged in\n- FallF4 / AltGuys (same floppy-physics problem: grab and throw your mates, nobody wins unless everyone does)\n\n## Call\nFunniest idea here and the hardest to get right. FallF4 and Spidooder share the physics problem, so build it once. Existing repo checked (5 Dec 2026): one 53-line single-player joint experiment (Godot 4.3); treat as a fresh start.\n\n## MVP\n- [ ] One cavern, body + 4 legs (not 8)\n- [ ] Legs stick unless a key is held\n- [ ] 2 players one keyboard, 2 legs each\n\n**Stack:** Godot 4 GDScript …"
    },
    "issues": [
     {
@@ -4121,16 +4121,16 @@
     },
     {
      "n": 61,
-     "title": "Spidooder: Online co-op",
+     "title": "Spidooder: Online co-op (netcode: 30 Hz host physics + interpolation)",
      "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/issues/61",
      "status": null,
      "epic": false,
-     "updated": "2026-12-03T23:16:55Z",
+     "updated": "2026-12-05T13:24:24Z",
      "repo": "dandoesgamedev.github.io",
      "labels": [
       "addition"
      ],
-     "body": "Part of #53 (Spidooder).\n\nOne thing per issue: if this needs code beyond a data row, note what in a comment first.\n\nSource: spidooder_qwopider.md, fallf4_altguys.md; DanDoesGamedev/Spidooder repo\n\n---\n_Generated by [Claude Code](https://claude.ai/code) from the web-games shortlists (3 Dec 2026) and brain `projects/gamedev/_agentic_dev_analysis/web_games/`._\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_"
+     "body": "Part of #53 (Spidooder).\n\n## Decided (5 Dec 2026)\n- **Online lobby**, not couch-only.\n- **Physics at 30 ticks/s** so web builds keep up; clients **interpolate** between states; a **ping indicator** shows connection quality.\n- **Backend:** Cloudflare Worker + Durable Object for lobby rooms and WebRTC signalling; gameplay runs **peer-to-peer over WebRTC** (built into Godot web exports).\n\n## Proposed architecture\n| Part | Proposal |\n|---|---|\n| Authority | **Host-authoritative.** One player's game runs the only physics simulation. Godot physics is not guaranteed to give the same result on two machines, so clients never simulate shared bodies. |\n| Tick | `physics/common/physics_ticks_per_second = 30` on all peers. |\n| Client → host | Each tick: only that player's leg inputs (torque direction, grip held). A few bytes. |\n| Host → clients | Each tick: snapshot of every rigid body (2D: x, y, …"
     }
    ],
    "status": "Planned",
