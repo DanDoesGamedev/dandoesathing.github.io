@@ -34,6 +34,10 @@ The old `/bullet-in-the-dark/` and `/tumbits/` paths redirect to the new ones.
 
 Cards sit between `<!-- games:start -->` and `<!-- games:end -->` in `index.html`; don't hand-edit inside those markers. `ddgd.json` with `"status": "hidden"` keeps a repo off the page.
 
+## Version badge
+
+`ddgd-version.js` draws tiny `Title v1.0` text bottom-right on every game page, from the game's own `ddgd.json` `version`. Games load it with `<script src="/ddgd-version.js" defer></script>` (in the DDGD.io template). Capture-shots hides it so it never lands in carousel art. Options for games: DDGD.io README, "Version badge".
+
 ## Carousel and screenshots
 
 - **Carousel:** games with `"status": "live"` (plus `games.static.json`). `wip` games appear in the scrolling **In development** strip at the foot of the page; `hidden` games appear nowhere.
