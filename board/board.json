@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T14:05:22.298Z",
- "total": 296,
+ "updated": "2026-12-05T14:20:53.183Z",
+ "total": 299,
  "games": [
   {
    "name": "Building Blocks",
@@ -1457,7 +1457,7 @@
      "body": "**Part of** #1 · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/draftchess.io/blob/main/specs/design.md) (§7)\n\n## Goal\n**Demon:** creates a mirror board where it doesn't exist; it can jump between boards as a move.\n\n## Do\n- Design first: comment with a diagram of 2-board state before coding\n- Engine must support N boards (refactor risk, hence last)\n\n## Done when\n- [ ] Design comment approved by Dan\n- [ ] All other pieces still pass their tests"
     }
    ],
-   "status": "Active",
+   "status": "Planned",
    "itch": false
   },
   {
@@ -2021,12 +2021,12 @@
     "url": "https://github.com/DanDoesGamedev/magepool.io/issues/1",
     "status": "Active",
     "epic": true,
-    "updated": "2026-12-05T14:04:19Z",
+    "updated": "2026-12-05T14:16:31Z",
     "repo": "magepool.io",
     "labels": [
      "Epic"
     ],
-    "body": "> **Pitch:** Two wizards play pool. Every shot, both secretly pick a spell card, and both spells go off at once, mid-roll. (Idea by /u/Ninwa.)\n\n| Status | Size | Players | Stack |\n|---|---|---|---|\n| Live | weekend | 2p hotseat or vs CPU → PeerJS | Vanilla JS + canvas |\n\n**Design:** [`specs/design.md`](https://github.com/DanDoesGamedev/magepool.io/blob/main/specs/design.md)\n\n## MVP\n- [x] Pool physics: 8 balls, 6 pockets\n- [x] Hand of 3 spells from a 6-card deck\n- [x] Both pick in secret, shot fires, spells trigger together\n- [x] First to pot 4 wins\n\n## Feature issues\n- [x] #2 · Do first\n- [x] #3 · Do first\n- [x] #8 · CPU opponent\n- [ ] #4 · Next\n- [ ] #5 · Next\n- [ ] #6 · Next\n- [ ] #7 · Later\n\n## Kill if\nOne spell is always the right answer, or the shot is decided before spells matter."
+    "body": "> **Pitch:** Two wizards play pool. Every shot, both secretly pick a spell card, and both spells go off at once, mid-roll. (Idea by /u/Ninwa.)\n\n| Status | Size | Players | Stack |\n|---|---|---|---|\n| Live | weekend | 2p hotseat or vs CPU → PeerJS | Vanilla JS + canvas |\n\n**Design:** [`specs/design.md`](https://github.com/DanDoesGamedev/magepool.io/blob/main/specs/design.md)\n\n## MVP\n- [x] Pool physics: 8 balls, 6 pockets\n- [x] Hand of 3 spells from a 6-card deck\n- [x] Both pick in secret, shot fires, spells trigger together\n- [x] First to pot 4 wins\n\n## Feature issues\n- [x] #2 · Do first\n- [x] #3 · Do first\n- [x] #8 · CPU opponent\n- [ ] #4 · Next\n- [ ] #5 · Next\n- [ ] #6 · Next\n- [ ] #7 · Later\n- [ ] #9 · Next (balance: timing, hidden aim)\n- [ ] #10 · Next (spell rework + enchantments)\n\n## Kill if\nOne spell is always the right answer, or the shot is decided before spells matter."
    },
    "issues": [
     {
@@ -2080,6 +2080,30 @@
       "addition"
      ],
      "body": "**Part of** #1 · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/magepool.io/blob/main/specs/design.md) (§7, Dan's notes)\n\n## Goal\nDan's note: spells are cards from a hand, built as a deck.\n\n## Do\n- Best-of-3 frames; after each frame, draft 1 of 3 spells into your deck, or remove 1\n- Loser picks first\n\n## Done when\n- [ ] Deck state carries across frames\n- [ ] Draft offers from `spells.json` rarity field"
+    },
+    {
+     "n": 9,
+     "title": "Mage Pool: spell timing and seeing the opponent's shot",
+     "url": "https://github.com/DanDoesGamedev/magepool.io/issues/9",
+     "status": "Pending",
+     "epic": false,
+     "updated": "2026-12-05T14:16:29Z",
+     "repo": "magepool.io",
+     "labels": [],
+     "body": "**Part of** #1 · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/magepool.io/blob/main/specs/design.md) (§2 spell timing) · **Decisions:** 2026-12-05 turn order\n\n## Problem (Dan, playtest)\nBalance needs work around **spell delay** and **seeing the opponent's shot**.\n\n## Evidence\n- **Seeing the aim:** the non-shooter picks after seeing the locked aim, so their spell is a read and the shooter's is a blind guess. The reactor always has the advantage.\n- **Fixed delay:** `spell_delay` is a flat 0.4 s. A hard shot hits the object ball in under 0.3 s, so the shooter's own spell often lands after the important collision. In the headless lane test a 30% shot made contact at about 0.28 s.\n- The Hard CPU reacting to a known aim is the strongest part of its play. Its search uses the aim directly.\n\n## Options (pick one or more)\n| Option | Effect | Cost |\n|---|---|---|\n| **A. Hide the …"
+    },
+    {
+     "n": 10,
+     "title": "Mage Pool: rework weak spells; add shot enchantments that act on the strike",
+     "url": "https://github.com/DanDoesGamedev/magepool.io/issues/10",
+     "status": "Pending",
+     "epic": false,
+     "updated": "2026-12-05T14:16:30Z",
+     "repo": "magepool.io",
+     "labels": [
+      "addition"
+     ],
+     "body": "**Part of** #1 · **Related:** #4 (spell table to 15), #9 (timing) · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/magepool.io/blob/main/specs/design.md) (§3)\n\n## Problem (Dan, playtest)\nSome spells aren't useful. Spells that **enchant your own shot and act immediately** would be cool.\n\n## Evidence: cast rate when held (Hard vs Hard, 40 games)\n| Spell | Cast when held |\n|---|---|\n| Gust | 57% (55% after nerf) |\n| Fireball | 46% |\n| Ice Wall | 23% |\n| Levitate | 18–21% |\n| Anchor | 17–19% |\n| Shrink | 15% |\n\nCaveat: the CPU tries more targets for Gust than for ball spells, so part of the gap is search bias (logged in `decisions.md`).\n\n## Do\n1. **Rework the weak three** (Shrink, Anchor, Levitate): each needs a clear moment where it's the best pick\n2. **New category: shot enchantments.** Shooter only, trigger at the strike (t = 0), target the cue ball / shot. Ideas:\n   - …"
     }
    ],
    "status": "Active",
@@ -2219,6 +2243,19 @@
       "addition"
      ],
      "body": "**Part of** #1 · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/qicotta.io/blob/main/specs/design.md) (§0, Pawnbuilder note)\n\n## Goal\nAn alternate start that plays differently.\n\n## Do\n- New row in `pools.json`: **8 Peasant**, **2 Noble** (replacing Queen/King) + the usual rooks/bishops/knights\n- **Peasant:** moves cardinally, attacks diagonally in any direction\n- **Noble:** moves like a queen, up to 3 squares\n- Character select on the title screen\n\n## Done when\n- [ ] Both pools are selectable and the run uses the chosen one\n- [ ] Peasant and Noble are data rows (no new code)"
+    },
+    {
+     "n": 13,
+     "title": "Rework: Into the Breach meets Shotgun King (feedback on v0.2)",
+     "url": "https://github.com/DanDoesGamedev/qicotta.io/issues/13",
+     "status": "Active",
+     "epic": false,
+     "updated": "2026-12-05T14:15:29Z",
+     "repo": "qicotta.io",
+     "labels": [
+      "enhancement"
+     ],
+     "body": "**Part of** #1 · **Spec:** `specs/design.md` (needs rewriting after this)\n\n## Feedback after playing v0.2 (Dan, 2026-12-05)\n\n> I was more envisioning **Into the Breach meets Shotgun King** where you're a shapeshifting piece (no visual for this either). Pieces should **move every turn and attack predictably**. This is a bit more Pawnbarian, which is a good game but not like this. **I couldn't understand what was going on.**\n\nNot happy with:\n\n| Area | Problem in v0.2 (what the build does now) |\n|---|---|\n| **Visual design** | Enemies are letters (S/A/C/G) on black discs; forms are Unicode chess glyphs; `system-ui` font; nothing reads as terracotta |\n| **Shapeshift visual** | None to speak of: the player is a jade disc whose glyph changes with a 180ms fade |\n| **Level graphics / names** | Plain clay checkerboard; \"Jungle Outskirts · Room 1/5\" is the only sense of place |\n| **Pool system** …"
     }
    ],
    "status": "Planned",
