@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T02:24:08.085Z",
- "total": 295,
+ "updated": "2026-12-05T03:50:34.730Z",
+ "total": 291,
  "games": [
   {
    "name": "Building Blocks",
@@ -1539,18 +1539,18 @@
   },
   {
    "name": "Bullet In The Dark",
-   "repo": "bladeinthedark.io",
+   "repo": "bulletinthedark.io",
    "home": "repo",
    "epic": null,
    "issues": [
     {
      "n": 1,
      "title": "mode differences from Hidden in Plain Sight",
-     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/1",
+     "url": "https://github.com/DanDoesGamedev/bulletinthedark.io/issues/1",
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:23:06Z",
-     "repo": "bladeinthedark.io",
+     "repo": "bulletinthedark.io",
      "labels": [
       "documentation"
      ],
@@ -1559,11 +1559,11 @@
     {
      "n": 2,
      "title": "proposed game modes (symmetric + asymmetric)",
-     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/2",
+     "url": "https://github.com/DanDoesGamedev/bulletinthedark.io/issues/2",
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:23:14Z",
-     "repo": "bladeinthedark.io",
+     "repo": "bulletinthedark.io",
      "labels": [
       "addition"
      ],
@@ -1572,11 +1572,11 @@
     {
      "n": 3,
      "title": "Mode: Ninbushi (samurai vs ninja)",
-     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/3",
+     "url": "https://github.com/DanDoesGamedev/bulletinthedark.io/issues/3",
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:23:21Z",
-     "repo": "bladeinthedark.io",
+     "repo": "bulletinthedark.io",
      "labels": [
       "addition"
      ],
@@ -1585,11 +1585,11 @@
     {
      "n": 4,
      "title": "Mode: Vampyr Imposter",
-     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/4",
+     "url": "https://github.com/DanDoesGamedev/bulletinthedark.io/issues/4",
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:23:23Z",
-     "repo": "bladeinthedark.io",
+     "repo": "bulletinthedark.io",
      "labels": [
       "addition"
      ],
@@ -1598,11 +1598,11 @@
     {
      "n": 5,
      "title": "Mode: Pandora Agency (spies vs mercs)",
-     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/5",
+     "url": "https://github.com/DanDoesGamedev/bulletinthedark.io/issues/5",
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:23:25Z",
-     "repo": "bladeinthedark.io",
+     "repo": "bulletinthedark.io",
      "labels": [
       "addition"
      ],
@@ -1611,11 +1611,11 @@
     {
      "n": 6,
      "title": "Hunt mode needs rethinking",
-     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/6",
+     "url": "https://github.com/DanDoesGamedev/bulletinthedark.io/issues/6",
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:23:27Z",
-     "repo": "bladeinthedark.io",
+     "repo": "bulletinthedark.io",
      "labels": [
       "enhancement"
      ],
@@ -1624,11 +1624,11 @@
     {
      "n": 7,
      "title": "Mobile controls",
-     "url": "https://github.com/DanDoesGamedev/bladeinthedark.io/issues/7",
+     "url": "https://github.com/DanDoesGamedev/bulletinthedark.io/issues/7",
      "status": null,
      "epic": false,
      "updated": "2026-12-03T23:23:29Z",
-     "repo": "bladeinthedark.io",
+     "repo": "bulletinthedark.io",
      "labels": [
       "bug"
      ],
@@ -1656,32 +1656,6 @@
     "body": "> **Pitch:** A fake website that won't let you leave. Cookie banners, popups and \"are you sure?\" loops are the puzzles.\n\n| Status | Size | Players | Stack |\n|---|---|---|---|\n| Do first | evening | solo | Vanilla HTML/CSS/JS, one page |\n\n**Design:** [`specs/design.md`](https://github.com/DanDoesGamedev/cookies.io/blob/main/specs/design.md)\n\n## MVP\n- [ ] 5 fake pages in one HTML file, each trapping you differently\n- [ ] Traps from `traps.json`\n- [ ] Win = reach the real exit → fake \"thanks for accepting all cookies\"\n- [ ] Timer + copy-your-time button\n\n## Feature issues\n- [ ] #2 · Do first\n- [ ] #3 · Do first\n- [ ] #4 · Next\n- [ ] #5 · Next\n- [ ] #6 · Next\n- [ ] #7 · Next\n- [ ] #8 · Later\n- [ ] #9 · Later\n\n## Kill if\nThe first three traps aren't funny inside 5 minutes, or level 3 has no puzzle."
    },
    "issues": [
-    {
-     "n": 2,
-     "title": "Cookies: MVP: 5 pages, trap engine, timer, exit",
-     "url": "https://github.com/DanDoesGamedev/cookies.io/issues/2",
-     "status": "Active",
-     "epic": false,
-     "updated": "2026-12-04T04:22:19Z",
-     "repo": "cookies.io",
-     "labels": [
-      "addition"
-     ],
-     "body": "**Part of** #1 · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/cookies.io/blob/main/specs/design.md) (§2, §3, §5)\n\n## Goal\nA playable 5-page escape you can send to a friend.\n\n## Do\n- One `index.html`; pages routed by hash (`#p1`...`#p5`, `#exit`)\n- Trap engine: read `pages.json` + `traps.json`, mount trap components by `type`\n- 3 starter traps: **40-toggle consent banner**, **close button that runs away**, **captcha that never passes** (trick: the audio link)\n- Timer from first click; exit screen with time + \"Copy your time\"\n- Invented brand (\"BestNews™\"); no real companies\n\n## Done when\n- [ ] All 5 pages escapable, each with a fair, visible trick\n- [ ] New trap of an existing type = JSON row only"
-    },
-    {
-     "n": 3,
-     "title": "Cookies: Trap: consent banner where 'Reject' moves",
-     "url": "https://github.com/DanDoesGamedev/cookies.io/issues/3",
-     "status": "Active",
-     "epic": false,
-     "updated": "2026-12-04T04:22:20Z",
-     "repo": "cookies.io",
-     "labels": [
-      "addition"
-     ],
-     "body": "**Part of** #1 · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/cookies.io/blob/main/specs/design.md) (§2 traps)\n\n## Goal\nThe signature trap: \"Reject all\" runs from your cursor.\n\n## Do\n- `banner` type; \"Accept\" is huge, \"Reject\" flees `flee_distance_px` on hover\n- **Trick:** keyboard. Tab to Reject and press Enter. The small print hints \"we respect keyboard users\"\n- Copy: confirmshaming (\"No thanks, I hate free cookies\")\n\n## Done when\n- [ ] Mouse can't catch it; keyboard always can\n- [ ] A playtester finds the trick in under 60s"
-    },
     {
      "n": 4,
      "title": "Cookies: Trap: newsletter popup that multiplies",
@@ -2260,32 +2234,6 @@
     "body": "> **Pitch:** You are one shapeshifting terracotta statue. Play a *form* (rook, knight...), move like it, smash telegraphed enemies, and draft new forms from what you break.\n\n| Status | Size | Players | Stack |\n|---|---|---|---|\n| Do first | weekend (evening rough cut) | solo | Vanilla JS, DOM grid, JSON data |\n\n**Design:** [`specs/design.md`](https://github.com/DanDoesGamedev/qicotta.io/blob/main/specs/design.md) · Renamed from **Pawnbuilder**: see §0 of the design for what changed.\n\n## MVP\n- [ ] 6x6 board, one morphing player piece\n- [ ] Starting pool: 8 pawn, 2 rook, 2 bishop, 2 knight, queen, king\n- [ ] 3 enemy types with intent markers\n- [ ] Hit-or-capture rule, 3 hearts\n- [ ] Capture-to-draft: pick 1 of 3 from destroyed pieces\n- [ ] 5 rooms then a boss\n\n## Feature issues\n- [ ] #2 · Do first\n- [ ] #3 · Do first\n- [ ] #4 · Next\n- [ ] #5 · Next\n- [ ] #6 · Next\n- [ ] #7 · Next\n- [ ] #8 …"
    },
    "issues": [
-    {
-     "n": 2,
-     "title": "Qicotta: MVP: board, forms, 3 enemies, capture-to-draft, 5 rooms + boss",
-     "url": "https://github.com/DanDoesGamedev/qicotta.io/issues/2",
-     "status": "Active",
-     "epic": false,
-     "updated": "2026-12-04T04:23:08Z",
-     "repo": "qicotta.io",
-     "labels": [
-      "addition"
-     ],
-     "body": "**Part of** #1 · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/qicotta.io/blob/main/specs/design.md) (§2, §3, §5)\n\n## Goal\nThe smallest run you can play start to finish.\n\n## Do\n- 6x6 DOM grid; player piece shows the current form's name/glyph\n- Load `forms.json`, `enemies.json`, `pools.json`, `tunables.json`\n- Turn: draw 3 → play forms → **cede** button → all enemies act (initiative comes next issue)\n- Enemies show an **intent marker** (arrow/highlight) before acting\n- Hit-or-capture: you only move into the square if the hit destroys\n- Room clear → 3 offers from destroyed enemies' `draft_form` → add 1 to pool\n- 5 rooms → boss → win screen; 0 hearts → lose screen\n\n## Done when\n- [ ] A full run is playable with no console errors\n- [ ] Adding a form or enemy is a JSON row only\n- [ ] No numbers in logic that aren't in `tunables.json`"
-    },
-    {
-     "n": 3,
-     "title": "Qicotta: Initiative bar (energy brings enemies closer to acting)",
-     "url": "https://github.com/DanDoesGamedev/qicotta.io/issues/3",
-     "status": "Active",
-     "epic": false,
-     "updated": "2026-12-04T04:23:09Z",
-     "repo": "qicotta.io",
-     "labels": [
-      "addition"
-     ],
-     "body": "**Part of** #1 · **Spec:** [`specs/design.md`](https://github.com/DanDoesGamedev/qicotta.io/blob/main/specs/design.md) (§2 Initiative)\n\n## Goal\nReplace \"all enemies act at end of turn\" with the Qicotta energy rule.\n\n## Do\n- Each form has `cost`; each enemy has `speed` (bar size) and `initiative` (0 → speed)\n- Playing a form adds its `cost` to **every** enemy's initiative\n- An enemy that fills its bar **acts immediately**, then resets\n- On cede/empty hand, every enemy that hasn't acted this round acts\n- Show a small bar under each enemy\n\n## Done when\n- [ ] Playing a 1-cost pawn barely moves bars; a queen can trigger enemies mid-turn\n- [ ] Simultaneous fills resolve in board order (top-left first), logged in `decisions.md`\n\n```mermaid\nflowchart LR\n  P[Play form cost N] --> A[+N to all enemy bars] --> F{Any bar full?}\n  F -- yes --> E[That enemy acts, resets] --> P\n  F -- no --> P\n```"
-    },
     {
      "n": 4,
      "title": "Qicotta: Abilities tier 1: Light, Heavy, Echo, Shatter",
