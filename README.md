@@ -19,7 +19,7 @@ Each browser game lives in its own repo, built from the [DDGD.io template](https
 
 | Game | Repo | URL |
 |---|---|---|
-| Bullet In The Dark | [bladeinthedark.io](https://github.com/DanDoesGamedev/bladeinthedark.io) | https://dandoesgamedev.github.io/bladeinthedark.io/ |
+| Bullet In The Dark | [bulletinthedark.io](https://github.com/DanDoesGamedev/bulletinthedark.io) | https://dandoesgamedev.github.io/bulletinthedark.io/ |
 | Tumbits | [tumbits.io](https://github.com/DanDoesGamedev/tumbits.io) | https://dandoesgamedev.github.io/tumbits.io/ |
 
 The old `/bullet-in-the-dark/` and `/tumbits/` paths redirect to the new ones.

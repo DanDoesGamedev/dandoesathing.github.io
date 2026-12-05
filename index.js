@@ -352,17 +352,82 @@
   deck.classList.add('is-ready');
 })();
 
-/* In-development strip: clone the items once so the -50% scroll loops without a gap.
-   Clones are hidden from assistive tech and the tab order. Speed ~40px/s whatever the length. */
+/* In-development strip: clone the items once so the scroll can wrap without a gap.
+   Clones are hidden from assistive tech and the tab order.
+   Auto-advances ~40px/s (not with reduced motion); pauses on hover, focus and drag.
+   Mouse drag, horizontal wheel/touchpad and touch swipe all scroll it. */
 (() => {
+  const win = document.querySelector('.wip-window');
   const track = document.querySelector('.wip-track');
-  if (!track || !track.children.length) return;
+  if (!win || !track || !track.children.length) return;
   for (const li of [...track.children]) {
     const c = li.cloneNode(true);
     c.setAttribute('aria-hidden', 'true');
     c.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
     track.appendChild(c);
   }
-  track.style.setProperty('--wip-dur', `${Math.max(20, track.scrollWidth / 2 / 40)}s`);
-  track.classList.add('is-looping');
+  const SPEED = 40; // px per second
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const half = () => track.scrollWidth / 2;
+  let x = 0;          // fractional position (scrollLeft rounds to whole pixels)
+  let hover = false;
+  let drag = null;
+  let dragged = false;
+
+  // Keep the position inside the first copy of the list so it loops both ways
+  win.addEventListener('scroll', () => {
+    const h = half();
+    if (h > 0 && win.scrollLeft >= h) win.scrollLeft -= h;
+    else if (h > 0 && win.scrollLeft <= 0 && drag) win.scrollLeft += h;
+    if (!drag) x = win.scrollLeft;
+  }, { passive: true });
+
+  win.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  win.addEventListener('pointerleave', () => { hover = false; });
+
+  // Mouse drag (touch uses the browser's own swipe scrolling)
+  win.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { id: e.pointerId, lastX: e.clientX, on: false, x0: e.clientX };
+    dragged = false;
+  });
+  win.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.on) {
+      if (Math.abs(e.clientX - drag.x0) < 4) return;
+      drag.on = dragged = true;
+      win.classList.add('is-dragging');
+      try { win.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
+    }
+    win.scrollLeft -= e.clientX - drag.lastX; // relative moves survive the wrap
+    drag.lastX = e.clientX;
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null;
+    win.classList.remove('is-dragging');
+    x = win.scrollLeft;
+  };
+  win.addEventListener('pointerup', endDrag);
+  win.addEventListener('pointercancel', endDrag);
+  win.addEventListener('dragstart', e => e.preventDefault()); // no native link drag
+  win.addEventListener('click', e => {
+    if (!dragged) return;
+    dragged = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  let last = 0;
+  const tick = t => {
+    const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+    last = t;
+    if (!still.matches && !hover && !drag && !win.querySelector(':focus-visible')) { // keyboard focus pauses; mouse focus doesn't
+      x += SPEED * dt;
+      if (x >= half()) x -= half();
+      win.scrollLeft = x;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 })();
