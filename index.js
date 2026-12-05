@@ -504,3 +504,40 @@
   };
   requestAnimationFrame(tick);
 })();
+
+/* Platform support icons: one shared tooltip. Mouse/keyboard: shows while hovered/focused.
+   Touch/pen: tap shows it, fades after 2s. */
+(() => {
+  const btns = [...document.querySelectorAll('.deck-support .sup')];
+  if (!btns.length) return;
+  const tip = document.createElement('div');
+  tip.className = 'sup-tip';
+  tip.setAttribute('aria-hidden', 'true'); // buttons already carry the text as aria-label
+  document.body.append(tip);
+  let timer = 0;
+  const hide = () => { clearTimeout(timer); tip.classList.remove('on'); };
+  const show = b => {
+    clearTimeout(timer);
+    tip.textContent = b.dataset.tip;
+    const r = b.getBoundingClientRect();
+    const w = tip.offsetWidth;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    tip.style.top = r.bottom + 6 + 'px';
+    tip.classList.add('on');
+  };
+  for (const b of btns) {
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(b); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) show(b); });
+    b.addEventListener('blur', hide);
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      if (e.detail === 0 && b.matches(':focus-visible')) return; // keyboard: focus already showed it
+      show(b);
+      if (!matchMedia('(hover: hover)').matches || e.pointerType === 'touch') timer = setTimeout(hide, 2000);
+    });
+  }
+  addEventListener('scroll', hide, { passive: true });
+  addEventListener('resize', hide);
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.sup')) hide(); });
+})();

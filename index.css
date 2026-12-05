@@ -153,7 +153,7 @@ body.no-circuit::before { display: none; }
 
 /* ---------- Carousel (JS) ---------- */
 .js .deck {
-  height: calc(var(--ch) + var(--s-3) + 5.5rem + var(--s-3));
+  height: calc(var(--ch) + var(--s-3) + 5.5rem + 2.25rem + var(--s-3));
   overflow-x: clip;
   touch-action: pan-y;               /* vertical page scroll stays native; horizontal = carousel */
   -webkit-user-select: none;
@@ -205,8 +205,10 @@ body.no-circuit::before { display: none; }
 .js .deck-detail {
   transition: opacity var(--dur) var(--ease-out), visibility var(--dur) var(--ease-out);
 }
-.js .deck-item:not(.is-focus) .deck-detail { opacity: 0; visibility: hidden; }
-.js .deck:not(.is-ready) .deck-item:first-child .deck-detail { opacity: 1; visibility: visible; }
+.js .deck-item:not(.is-focus) .deck-detail,
+.js .deck-item:not(.is-focus) .deck-support { opacity: 0; visibility: hidden; }
+.js .deck:not(.is-ready) .deck-item:first-child .deck-detail,
+.js .deck:not(.is-ready) .deck-item:first-child .deck-support { opacity: 1; visibility: visible; }
 
 /* Autoscroll toggle: faint, small, bottom-right of the centre card */
 .js .deck-auto {
@@ -327,3 +329,30 @@ body.no-circuit::before { display: none; }
     mask-image: linear-gradient(180deg, #000 0%, #000 calc(56.25vw - 10vh), transparent calc(56.25vw + 25vh));
   }
 }
+
+/* Platform support icons under the focused card: mobile / browser / download.
+   Supported = plain icon; partial = amber "?" badge; unsupported = dimmed icon + red "x" badge.
+   Hover text comes from data-tip (shown by index.js; title attrs don't work on touch). */
+.deck-support { display: flex; justify-content: center; gap: var(--s-2); margin: var(--s-2) 0 0; padding: 0; list-style: none; }
+.js .deck-support { transition: opacity var(--dur) var(--ease-out), visibility var(--dur) var(--ease-out); }
+.sup { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text); cursor: help; -webkit-tap-highlight-color: transparent; }
+.sup:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sup svg { width: 26px; height: 26px; overflow: visible; }
+.sup-ic { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sup[data-s="no"] .sup-ic { opacity: 0.4; }
+.sup[data-s="partial"] .sup-ic { opacity: 0.75; }
+.sup-dot { stroke: var(--bg); stroke-width: 1.2; }
+.sup[data-s="no"] .sup-dot { fill: #e5484d; }
+.sup[data-s="partial"] .sup-dot { fill: #f5a524; }
+.sup-x { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; }
+.sup-q { fill: #1a1200; font: 700 6.4px var(--font-mono); }
+
+.sup-tip {
+  position: fixed; z-index: 1000; left: 0; top: 0; max-width: min(260px, calc(100vw - 16px));
+  padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 6px;
+  background: rgba(7, 11, 24, 0.96); color: var(--text); font-size: var(--text-xs); line-height: 1.4; text-align: center;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.25s var(--ease-out), visibility 0.25s;
+}
+.sup-tip.on { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .sup-tip { transition: none; } }

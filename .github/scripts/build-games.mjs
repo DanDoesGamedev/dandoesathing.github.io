@@ -66,6 +66,32 @@ const live = games.filter(g => g.status !== 'wip');
 for (const g of live) if (!/^https?:/.test(g.href) && !shotsFor(g).some(src => /-\d+\.jpg$/.test(src)))
   console.log(`::warning::${g.title} is live but has no gameplay screenshots. Add a "shots" block to its ddgd.json.`);
 const wip = games.filter(g => g.status === 'wip');
+// Platform support icons under each card. Config (ddgd.json or games.static.json):
+//   "support": { "mobile" | "browser" | "download": { "status": "yes" | "partial" | "no", "note": "hover text" } }
+// A missing entry falls back to DEFAULTS (games hosted on this site are assumed to play in the browser).
+const KINDS = [['mobile', 'Mobile'], ['browser', 'Playable in browser'], ['download', 'Downloadable']];
+const ICONS = {
+  mobile: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
+  browser: '<rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01"/>',
+  download: '<path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>',
+};
+const DEFAULTS = hosted => ({
+  mobile: { status: 'partial', note: 'Mobile support not confirmed yet.' },
+  browser: hosted ? { status: 'yes', note: 'Playable in your browser.' } : { status: 'no', note: 'Not playable in the browser.' },
+  download: { status: 'no', note: 'No download.' },
+});
+const STATES = { yes: 'supported', partial: 'partly supported', no: 'not supported' };
+const supportList = g => {
+  const def = DEFAULTS(!/^https?:/.test(g.href));
+  const items = KINDS.map(([k, label]) => {
+    const e = { ...def[k], ...(g.support && g.support[k]) };
+    if (!STATES[e.status]) e.status = def[k].status;
+    const tip = `${label}: ${e.note}`, aria = `${label} ${STATES[e.status]}. ${e.note}`;
+    const mark = e.status === 'no' ? '<path d="M18.3 18.3l3.4 3.4M21.7 18.3l-3.4 3.4" class="sup-x"/>' : e.status === 'partial' ? '<text x="20" y="22.7" class="sup-q" text-anchor="middle">?</text>' : '';
+    return `<li><button type="button" class="sup" data-s="${e.status}" data-tip="${esc(tip)}" aria-label="${esc(aria)}"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sup-ic">${ICONS[k]}</g>${e.status === 'yes' ? '' : '<circle cx="20" cy="20" r="4.6" class="sup-dot"/>'}${mark}</svg></button></li>`;
+  });
+  return `<ul class="deck-support" aria-label="Platform support">${items.join('')}</ul>`;
+};
 const cards = live.map((g, i) => {
   const ext = /^https?:/.test(g.href);                       // leaves the site: gets the "opens elsewhere" icon
   const shots = shotsFor(g);
@@ -80,6 +106,7 @@ const cards = live.map((g, i) => {
         <div class="deck-info">
           <p class="deck-tag">${esc(tag)}</p>
           <p class="deck-detail">${esc(g.detail)}</p>
+          ${supportList(g)}
         </div>
       </li>`;
 }).join('\n');

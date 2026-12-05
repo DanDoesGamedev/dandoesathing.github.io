@@ -34,6 +34,20 @@ The old `/bullet-in-the-dark/` and `/tumbits/` paths redirect to the new ones.
 
 Cards sit between `<!-- games:start -->` and `<!-- games:end -->` in `index.html`; don't hand-edit inside those markers. `ddgd.json` with `"status": "hidden"` keeps a repo off the page.
 
+## Platform support icons
+
+Three small icons under the focused card: **Mobile**, **Playable in browser**, **Downloadable**. Plain = supported, amber `?` = partial, red `x` = not supported. Hover (or tap, which fades after 2s) shows the note. Set in `ddgd.json` (game repos) or `games.static.json` (itch.io games):
+
+```
+"support": {
+  "mobile":   { "status": "partial", "note": "Works on some devices." },
+  "browser":  { "status": "yes",     "note": "Plays in your browser." },
+  "download": { "status": "no",      "note": "No download." }
+}
+```
+
+`status` is `yes`, `partial` or `no`. Any entry left out defaults to: mobile `partial` ("not confirmed yet"), browser `yes` for games hosted here (`no` for itch.io), download `no`.
+
 ## Version badge
 
 `ddgd-version.js` draws tiny `Title v1.0` text bottom-right on every game page, from the game's own `ddgd.json` `version`. Games load it with `<script src="/ddgd-version.js" defer></script>` (in the DDGD.io template). Capture-shots hides it so it never lands in carousel art. Options for games: DDGD.io README, "Version badge".
