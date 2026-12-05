@@ -30,6 +30,12 @@
 
   const mod = (a, n) => ((a % n) + n) % n;
   const wrap = o => mod(o + N / 2, N) - N / 2;  // offset in [-N/2, N/2)
+  // Remembers the focused card (by link) across visits; storage can throw or be absent
+  const store = {
+    key: 'ddgd-hub-card',
+    get() { try { return localStorage.getItem(this.key); } catch (_) { return null; } },
+    set(v) { try { localStorage.setItem(this.key, v); } catch (_) { /* private mode etc. */ } },
+  };
   const navOpen = () => !!document.querySelector('.shell-nav[open]');
   const searching = () => root.classList.contains('shell-searching');
 
@@ -91,6 +97,7 @@
 
   function setFocus(f) {
     focus = f;
+    store.set(cards[f].getAttribute('href'));
     startShots(f);
     items.forEach((it, i) => {
       const on = i === f;
@@ -347,9 +354,75 @@
 
   window.addEventListener('resize', () => { measure(); render(); });
 
+  // Back on the hub: start on the card you last looked at (or launched from the menu)
+  const saved = cards.findIndex(c => c.getAttribute('href') === store.get());
+  if (saved > 0) pos = target = saved;
+
   measure();
   render();
   deck.classList.add('is-ready');
+})();
+
+/* Games menu (☰ in the top bar): a scrollable grid of the carousel's games.
+   <details> does open/close natively; this fills the grid and adds Close, Esc and click-outside. */
+(() => {
+  const nav = document.querySelector('.gd-nav');
+  const grid = nav && nav.querySelector('.gd-drop-grid');
+  if (!grid) return;
+  const summary = nav.querySelector('summary');
+
+  for (const item of document.querySelectorAll('.deck .deck-item')) {
+    const card = item.querySelector('.deck-card');
+    const art = item.querySelector('.deck-art');
+    const tag = item.querySelector('.deck-tag');
+    const ext = item.querySelector('.deck-ext');
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'gd-pick';
+    a.href = card.getAttribute('href');
+    if (art) {
+      const img = document.createElement('img');
+      img.className = 'gd-pick-art';
+      img.src = art.getAttribute('src');
+      img.alt = '';
+      img.loading = 'lazy';
+      a.append(img);
+    } else {
+      const ph = document.createElement('span');
+      ph.className = 'gd-pick-art';
+      a.append(ph);
+    }
+    const title = document.createElement('span');
+    title.className = 'gd-pick-title';
+    title.textContent = card.querySelector('.deck-title').textContent;
+    a.append(title);
+    if (tag) {
+      const t = document.createElement('span');
+      t.className = 'gd-pick-tag';
+      t.textContent = tag.textContent;
+      a.append(t);
+    }
+    if (ext) a.append(ext.cloneNode(true));
+    // Launching from the menu also becomes the carousel's remembered position
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('ddgd-hub-card', a.getAttribute('href')); } catch (_) { /* ignore */ }
+    });
+    li.append(a);
+    grid.append(li);
+  }
+
+  const close = refocus => {
+    nav.open = false;
+    if (refocus) summary.focus();
+  };
+  nav.querySelector('.gd-drop-close').addEventListener('click', () => close(true));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.open) { e.preventDefault(); close(true); }
+  });
+  document.addEventListener('pointerdown', e => {
+    if (nav.open && !nav.contains(e.target)) close(false);
+  });
+  nav.addEventListener('toggle', () => { if (nav.open) grid.scrollTop = 0; });
 })();
 
 /* In-development strip: clone the items once so the scroll can wrap without a gap.

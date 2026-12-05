@@ -30,7 +30,19 @@
 <div class="backdrop" aria-hidden="true"></div>
 <header class="gd-top">
   <nav class="gd-bar" aria-label="Site">
-    <a class="gd-home" href="https://newwby.github.io/">HOME</a>
+    <!-- Games menu: .shell-nav[open] makes the carousel stand down (index.js navOpen) -->
+    <details class="shell-nav gd-nav">
+      <summary class="gd-home gd-burger" aria-label="Games menu" title="Games menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="gd-drop" role="dialog" aria-label="Games">
+        <div class="gd-drop-head">
+          <a class="gd-drop-btn" href="https://newwby.github.io/"><span aria-hidden="true">&larr;</span> Return to main site</a>
+          <button class="gd-drop-btn gd-drop-close" type="button">Close <span aria-hidden="true">&times;</span></button>
+        </div>
+        <ul class="gd-drop-grid"></ul>
+      </div>
+    </details>
     <div class="gd-fill" aria-hidden="true"></div>
     <a class="gd-cal" href="/board/" aria-label="Board" title="Board">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
