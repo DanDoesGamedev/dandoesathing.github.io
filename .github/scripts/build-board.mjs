@@ -1,10 +1,13 @@
 // Builds board/board.json: every open issue across DanDoesGamedev, grouped by game.
 // Sources: the hub repo (games grouped by their "Game: <name>" label) and every public,
 // non-archived, non-template DanDoesGamedev repo (one repo = one game, titled from ddgd.json).
-// A game's column = its epic's "Status: ..." label (else the first status found, else Active).
+// A game's column = its epic's "Status: ..." label (else the first status found, else Active),
+// except that Active means "in the hub carousel": live repos (ddgd.json status "live") and
+// games.static.json entries are always Active; anything else labelled Active shows as Planned.
+// Games listed in games.static.json with an itch.io link are flagged `itch` (red on the board).
 // Run: GITHUB_TOKEN=... node .github/scripts/build-board.mjs
 // Local testing without org access: LOCAL_GH=1 BOARD_REPOS=a.io,b.io node ...  (uses the gh CLI)
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const ORG = 'DanDoesGamedev';
@@ -44,10 +47,17 @@ async function repos() {
     .filter(r => !r.archived && !r.is_template && r.has_issues && !EXCLUDE.has(r.name));
 }
 
-async function title(repo) {
+async function manifest(repo) {
   const file = await api(`/repos/${ORG}/${repo}/contents/ddgd.json`);
-  try { return JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')).title; } catch { return repo; }
+  try { return JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')); } catch { return { title: repo }; }
 }
+
+// Match board names to games.static.json titles: "Gobz (Mazeing Puckman)" ~ "Gobz",
+// "Great Train Defence" ~ "The Great Train Defence".
+const norm = t => t.toLowerCase().replace(/\(.*?\)/g, '').replace(/^the\s+/, '').replace(/[^a-z0-9]/g, '');
+const statics = existsSync('games.static.json') ? JSON.parse(readFileSync('games.static.json', 'utf8')) : [];
+const staticKeys = new Map(statics.map(g => [norm(g.title), /itch\.io/.test(g.url || '')]));
+const liveRepos = new Set();
 
 // Plain-text preview for hover popups: drop HTML comments and migration footers, cap length.
 const excerpt = (body = '') => (body || '')
@@ -69,7 +79,9 @@ const game = (key, init) => games.get(key) || games.set(key, { ...init, epic: nu
 for (const r of await repos()) {
   const issues = (await paged(`/repos/${ORG}/${r.name}/issues?state=open`)).filter(i => !i.pull_request);
   if (!issues.length) continue;
-  const name = r.name.toLowerCase() === HUB ? null : await title(r.name);
+  const m = r.name.toLowerCase() === HUB ? null : await manifest(r.name);
+  const name = m ? m.title || r.name : null;
+  if (m?.status === 'live') liveRepos.add(r.name);
   for (const i of issues) {
     const labels = i.labels.map(l => l.name);
     const gameLabel = labels.find(n => n.startsWith('Game: '));
@@ -89,11 +101,12 @@ for (const r of await repos()) {
   }
 }
 
-const out = [...games.values()].map(g => ({
-  ...g,
-  status: g.epic?.status || g.issues.find(i => i.status)?.status || DEFAULT_STATUS,
-  issues: g.issues.sort((a, b) => a.n - b.n),
-})).sort((a, b) => (a.home === b.home ? 0 : a.home === 'repo' ? -1 : 1) || a.name.localeCompare(b.name));
+const out = [...games.values()].map(g => {
+  const labelled = g.epic?.status || g.issues.find(i => i.status)?.status || DEFAULT_STATUS;
+  const inCarousel = (g.home === 'repo' && liveRepos.has(g.repo)) || staticKeys.has(norm(g.name));
+  const status = inCarousel ? 'Active' : labelled === 'Active' ? 'Planned' : labelled;
+  return { ...g, status, itch: Boolean(staticKeys.get(norm(g.name))), issues: g.issues.sort((a, b) => a.n - b.n) };
+}).sort((a, b) => (a.home === b.home ? 0 : a.home === 'repo' ? -1 : 1) || a.name.localeCompare(b.name));
 
 mkdirSync('board', { recursive: true });
 const total = out.reduce((n, g) => n + g.issues.length + (g.epic ? 1 : 0), 0);

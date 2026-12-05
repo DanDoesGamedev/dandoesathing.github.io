@@ -41,6 +41,11 @@
     /* Games with their own repo: orange so they stand out from hub-only ideas */
     .game.repo .g-name { color: #fb923c; }
     .game.repo { border-color: rgba(251, 146, 60, 0.45); }
+    /* Known itch.io releases (games.static.json) */
+    .game.itch .g-name { color: #f87171; }
+    .game.itch { border-color: rgba(248, 113, 113, 0.5); }
+    .g-where { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; width: fit-content; }
+    .g-where:hover, .g-where:focus-visible { color: var(--cyan); }
     .game[open] summary { border-bottom: 1px solid var(--line); }
     .game ul { list-style: none; margin: 0; padding: 4px 0; }
     .game li a { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 6px; padding: 3px 10px; color: var(--text); text-decoration: none; font-size: var(--text-xs); line-height: 1.35; }
@@ -83,17 +88,18 @@
   </div>
   <div class="board-tools">
     <input id="q" type="search" placeholder="Filter games and issues" aria-label="Filter games and issues">
-    <button id="expand" type="button" aria-pressed="false">Expand/collapse all</button>
-    <button id="own" type="button" aria-pressed="false">Own repos only</button>
+    <button id="expand" type="button">Expand all</button>
+    <button id="own" type="button" aria-pressed="false">Filter repos</button>
   </div>
   <div class="cols" id="cols"></div>
-  <p class="board-note">Column = the game's epic status label. Hover or focus an issue for a preview. Rebuilt every 15 minutes and on hub issue changes by the Sync board workflow.</p>
+  <p class="board-note">Column = the game's epic status label, except Active, which means "in the hub carousel" (live repos and itch.io releases); other games labelled Active show under Planned. Red = itch.io release, orange = own repo. Hover or focus an issue for a preview. Rebuilt every 15 minutes and on hub issue changes by the Sync board workflow.</p>
   <div class="tip" id="tip" role="tooltip" hidden></div>
 </main>
 
 <footer class="gd-footer"></footer>
 
 <script type="module">
+const ORG = 'DanDoesGamedev';
 const COLS = ['Meta', 'Active', 'Planned', 'Pending', 'Not planned'];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -101,7 +107,7 @@ const ago = iso => { const h = Math.round((Date.now() - Date.parse(iso)) / 36e5)
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
 
-let data, expanded = false, ownOnly = false;
+let data, ownOnly = false;
 const openKeys = new Set(JSON.parse(store.get('ddgd-board-open') || '[]'));
 const keyOf = g => `${g.repo}#${g.epic ? g.epic.n : g.name}`;
 const byKey = new Map();
@@ -122,20 +128,24 @@ function render() {
       const hit = !q || g.name.toLowerCase().includes(q) ? all : all.filter(i => i.title.toLowerCase().includes(q));
       if (!hit.length) return '';
       const key = keyOf(g); byKey.set(key, g);
-      const open = expanded || q || openKeys.has(key) ? ' open' : '';
-      return `<li><details class="game${g.home === 'repo' ? ' repo' : ''}" data-key="${esc(key)}"${open}>
-        <summary${g.home === 'repo' ? ` title="${esc(g.repo)}"` : ''}><span class="g-name">${esc(g.name)}</span><span class="g-count">${hit.length}</span></summary>
+      const open = q || openKeys.has(key) ? ' open' : '';
+      const cls = (g.home === 'repo' ? ' repo' : '') + (g.itch ? ' itch' : '');
+      // Filter repos: show the repo as a working link under the name.
+      const sub = ownOnly ? `<a class="g-where" href="https://github.com/${ORG}/${esc(g.repo)}">${esc(g.repo)}</a>` : '';
+      return `<li><details class="game${cls}" data-key="${esc(key)}"${open}>
+        <summary${g.home === 'repo' ? ` title="${esc(g.repo)}"` : ''}><span class="g-name">${esc(g.name)}</span><span class="g-count">${hit.length}</span>${sub}</summary>
         <ul>${hit.map(i => issueRow(i, g.status)).join('')}</ul></details></li>`;
     }).filter(Boolean);
     return `<section class="col" data-status="${status}" aria-label="${status}">
       <h2><span>${status}</span><span>${games.length}</span></h2>
       ${games.length ? `<ol>${games.join('')}</ol>` : '<p class="empty">Nothing here.</p>'}</section>`;
   }).join('');
+  syncExpandLabel();
 }
 
 /* ---------- open / close memory ---------- */
 $('#cols').addEventListener('toggle', e => {
-  const d = e.target; if (!d.matches?.('details.game') || expanded || $('#q').value) return;
+  const d = e.target; if (!d.matches?.('details.game') || $('#q').value) return;
   d.open ? openKeys.add(d.dataset.key) : openKeys.delete(d.dataset.key);
   store.set('ddgd-board-open', JSON.stringify([...openKeys]));
 }, true);
@@ -178,9 +188,20 @@ try {
   $('#meta').textContent = `Couldn't load board.json (${e.message}). Run the "Sync board" workflow once.`;
 }
 $('#q').addEventListener('input', () => { hideTip(); render(); });
-for (const [id, set] of [['#expand', v => expanded = v], ['#own', v => ownOnly = v]]) {
-  $(id).addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); set(on); render(); });
+// Expand all / Collapse all: acts on the cards currently shown, and is remembered like manual toggles.
+function syncExpandLabel() {
+  const cards = [...document.querySelectorAll('details.game')];
+  $('#expand').textContent = cards.length && cards.every(d => d.open) ? 'Collapse all' : 'Expand all';
 }
+$('#expand').addEventListener('click', () => {
+  const cards = [...document.querySelectorAll('details.game')];
+  const openAll = !cards.every(d => d.open);
+  for (const d of cards) openAll ? openKeys.add(d.dataset.key) : openKeys.delete(d.dataset.key);
+  store.set('ddgd-board-open', JSON.stringify([...openKeys]));
+  render();
+});
+$('#own').addEventListener('click', e => { ownOnly = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', ownOnly); render(); });
+$('#cols').addEventListener('toggle', syncExpandLabel, true);
 </script>
 </body>
 </html>

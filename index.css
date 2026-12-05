@@ -297,13 +297,14 @@ body.no-circuit::before { display: none; }
   margin: var(--s-4) auto 0; padding: 10px var(--gutter);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   background: rgba(7, 11, 24, 0.55);
+  max-width: 100%; overflow: hidden; box-sizing: border-box; /* never let the ticker widen the page */
 }
 .wip-strip:has(.wip-track:empty) { display: none; }
 .wip-label {
   margin: 0; flex: none; font-family: var(--font-mono); font-size: var(--label-size);
   letter-spacing: var(--label-track); text-transform: uppercase; color: var(--cyan);
 }
-.wip-window { overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.wip-window { overflow: hidden; flex: 1 1 0; min-width: 0; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .wip-track { display: flex; gap: var(--s-4); width: max-content; margin: 0; padding: 0; list-style: none; }
 .wip-item a { display: flex; align-items: baseline; gap: 8px; color: var(--text); text-decoration: none; white-space: nowrap; padding: 4px 0; }
 .wip-item a:hover, .wip-item a:focus-visible { color: var(--cyan); }
@@ -315,4 +316,15 @@ body.no-circuit::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .wip-track.is-looping { animation: none; }
   .wip-window { overflow-x: auto; }
+}
+
+/* Portrait screens: a 16:9 frame scaled to 'cover' a tall viewport is zoomed ~4x and unreadable.
+   Show the whole frame width across the top instead, fading into the page below. */
+@media (max-aspect-ratio: 1/1) {
+  .backdrop-layer {
+    background-size: 100% auto;
+    background-position: center top;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(56.25vw - 10vh), transparent calc(56.25vw + 25vh));
+    mask-image: linear-gradient(180deg, #000 0%, #000 calc(56.25vw - 10vh), transparent calc(56.25vw + 25vh));
+  }
 }
